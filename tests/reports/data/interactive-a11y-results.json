@@ -1,0 +1,832 @@
+{
+  "visibleButtons": [
+    {
+      "index": 0,
+      "text": "Toggle Menu",
+      "type": "button",
+      "visible": false,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-nav"
+    },
+    {
+      "index": 1,
+      "text": "All (13)",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": "services-panel"
+    },
+    {
+      "index": 2,
+      "text": "Growth & Ads",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": "services-panel"
+    },
+    {
+      "index": 3,
+      "text": "Web & Mobile",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": "services-panel"
+    },
+    {
+      "index": 4,
+      "text": "Branding & Video",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": "services-panel"
+    },
+    {
+      "index": 5,
+      "text": "AI & Automation",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": "services-panel"
+    },
+    {
+      "index": 6,
+      "text": "Previous service",
+      "type": "button",
+      "visible": true,
+      "disabled": true,
+      "ariaExpanded": null,
+      "ariaControls": null
+    },
+    {
+      "index": 7,
+      "text": "Next service",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": null
+    },
+    {
+      "index": 8,
+      "text": "What is Digital Eyes?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "true",
+      "ariaControls": "faq-panel-0"
+    },
+    {
+      "index": 9,
+      "text": "Can Digital Eyes manage my entire digital marketing?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-1"
+    },
+    {
+      "index": 10,
+      "text": "Do you work with small businesses and startups?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-2"
+    },
+    {
+      "index": 11,
+      "text": "Which locations do you serve?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-3"
+    },
+    {
+      "index": 12,
+      "text": "How much do your digital marketing services cost?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-4"
+    },
+    {
+      "index": 13,
+      "text": "How long does it take to see results?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-5"
+    },
+    {
+      "index": 14,
+      "text": "Can I choose individual digital marketing services?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-6"
+    },
+    {
+      "index": 15,
+      "text": "Do you provide performance reports?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-7"
+    },
+    {
+      "index": 16,
+      "text": "Do you guarantee Google rankings or sales?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-8"
+    },
+    {
+      "index": 17,
+      "text": "How do I get started?",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": "false",
+      "ariaControls": "faq-panel-9"
+    },
+    {
+      "index": 18,
+      "text": "Get a Customised Quotation on WhatsApp",
+      "type": "submit",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": null
+    },
+    {
+      "index": 19,
+      "text": "Privacy Policy",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": null
+    },
+    {
+      "index": 20,
+      "text": "Terms & Conditions",
+      "type": "button",
+      "visible": true,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": null
+    },
+    {
+      "index": 21,
+      "text": "Get Quote",
+      "type": "button",
+      "visible": false,
+      "disabled": false,
+      "ariaExpanded": null,
+      "ariaControls": null
+    }
+  ],
+  "faq": {
+    "totalItems": 10,
+    "allClosedAfterToggleOff": true,
+    "lastAriaAfterCollapse": "false",
+    "remainingOpenRegions": 0,
+    "ariaMissingCount": 0,
+    "items": [
+      {
+        "index": 0,
+        "question": "What is Digital Eyes?",
+        "answerVisibleAfterClick": false,
+        "answerPreview": "",
+        "ariaExpanded": "false",
+        "ariaControls": "faq-panel-0"
+      },
+      {
+        "index": 1,
+        "question": "Can Digital Eyes manage my entire digital marketing?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "Yes. We can work as your extended digital marketing team, ma",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-1"
+      },
+      {
+        "index": 2,
+        "question": "Do you work with small businesses and startups?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "Yes. We provide customised digital marketing solutions for s",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-2"
+      },
+      {
+        "index": 3,
+        "question": "Which locations do you serve?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "We provide digital marketing services in Chennai, Coimbatore",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-3"
+      },
+      {
+        "index": 4,
+        "question": "How much do your digital marketing services cost?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "Our pricing depends on your business requirements, marketing",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-4"
+      },
+      {
+        "index": 5,
+        "question": "How long does it take to see results?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "Results depend on your industry, competition, budget and mar",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-5"
+      },
+      {
+        "index": 6,
+        "question": "Can I choose individual digital marketing services?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "Yes. You can choose individual services or a complete digita",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-6"
+      },
+      {
+        "index": 7,
+        "question": "Do you provide performance reports?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "Our approach includes performance monitoring and communicati",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-7"
+      },
+      {
+        "index": 8,
+        "question": "Do you guarantee Google rankings or sales?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "No agency can guarantee specific Google rankings, sales or a",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-8"
+      },
+      {
+        "index": 9,
+        "question": "How do I get started?",
+        "answerVisibleAfterClick": true,
+        "answerPreview": "Simply connect with us on WhatsApp, share your business requ",
+        "ariaExpanded": "true",
+        "ariaControls": "faq-panel-9"
+      }
+    ]
+  },
+  "form": {
+    "emptyBlockedByNativeRequired": true,
+    "whitespaceBypassedValidation": false,
+    "whitespacePayload": null,
+    "validSubmissionOpenedCount": 1,
+    "validPayload": {
+      "url": "https://wa.me/919840000000?text=Hi%20Digital%20Eyes!%20I'm%20looking%20for%20digital%20marketing%20services%20for%20my%20business.%20I'd%20like%20to%20discuss%20my%20requirements%20and%20get%20a%20customised%20quotation.%0A%0A*Name:* Arun%20Kumar%0A*Service Interested In:* Meta%20Ads%20%E2%80%93%20Facebook%20%26%20Instagram%20Advertising%0A*Requirements:* Looking%20for%20lead%20generation%20in%20Chennai.",
+      "target": "_blank",
+      "features": "noopener,noreferrer"
+    },
+    "confirmationUiText": "Opening WhatsApp...",
+    "contactLinks": {
+      "telHref": "tel:+919840000000",
+      "telText": "+91 98400 00000",
+      "mailtoHref": "mailto:hello@digitaleyes.in",
+      "mailtoText": "hello@digitaleyes.in",
+      "hasPlaceholderNumber": false
+    }
+  },
+  "accessibility": {
+    "lang": "en",
+    "landmarks": {
+      "headerCount": 1,
+      "mainCount": 1,
+      "footerCount": 1
+    },
+    "h1Count": 1,
+    "headingCount": 47,
+    "headingSkip": false,
+    "inputsWithoutLabel": 0,
+    "hasSkipLink": true,
+    "focusStates": [
+      {
+        "tag": "a",
+        "text": "Skip to main content",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "DE DIGITAL EYES. SEE BEYOND. GROW B",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "About",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "Services",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "Process",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "Portfolio",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "FAQ",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "Contact",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "Let's Talk on WhatsApp",
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(61, 245, 166, 0.38) 0px 0px 20px 0px"
+      },
+      {
+        "tag": "a",
+        "text": "Let's Talk on WhatsApp",
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(61, 245, 166, 0.38) 0px 0px 25px 0px"
+      },
+      {
+        "tag": "a",
+        "text": "Explore Our Services",
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "text": "Get to Know Us",
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "boxShadow": "none"
+      }
+    ]
+  },
+  "reducedMotion": {
+    "marqueeMovedUnderReducedMotion": false,
+    "transform1": "none",
+    "transform2": "none",
+    "typewriterChangedUnderReducedMotion": false,
+    "tw1": "Quality Lead Generation",
+    "tw2": "Quality Lead Generation"
+  },
+  "newUxFeatures": {
+    "services": {
+      "desktopTabs": [
+        {
+          "id": "All",
+          "label": "All (13)",
+          "count": 13,
+          "selectedLabel": "All (13)",
+          "matchesExpectedTab": true,
+          "selectedCount": 1,
+          "cardCount": 13,
+          "lastRowFillRatio": 3.58,
+          "hasOrphan": false,
+          "overflow": false
+        },
+        {
+          "id": "Growth & Ads",
+          "label": "Growth & Ads",
+          "count": 5,
+          "selectedLabel": "Growth & Ads",
+          "matchesExpectedTab": true,
+          "selectedCount": 1,
+          "cardCount": 5,
+          "lastRowFillRatio": 1.38,
+          "hasOrphan": false,
+          "overflow": false
+        },
+        {
+          "id": "Web & Mobile",
+          "label": "Web & Mobile",
+          "count": 3,
+          "selectedLabel": "Web & Mobile",
+          "matchesExpectedTab": true,
+          "selectedCount": 1,
+          "cardCount": 3,
+          "lastRowFillRatio": 0.83,
+          "hasOrphan": false,
+          "overflow": false
+        },
+        {
+          "id": "Branding & Video",
+          "label": "Branding & Video",
+          "count": 4,
+          "selectedLabel": "Branding & Video",
+          "matchesExpectedTab": true,
+          "selectedCount": 1,
+          "cardCount": 4,
+          "lastRowFillRatio": 1.1,
+          "hasOrphan": false,
+          "overflow": false
+        },
+        {
+          "id": "AI & Automation",
+          "label": "AI & Automation",
+          "count": 2,
+          "selectedLabel": "AI & Automation",
+          "matchesExpectedTab": true,
+          "selectedCount": 1,
+          "cardCount": 2,
+          "lastRowFillRatio": 0.55,
+          "hasOrphan": false,
+          "overflow": false
+        }
+      ],
+      "mobileTabs": [
+        {
+          "id": "All",
+          "label": "All (13)",
+          "count": 13,
+          "selectedLabel": "All (13)",
+          "matchesExpectedTab": true,
+          "cardCount": 13,
+          "counterText": "1 / 13",
+          "overflow": false
+        },
+        {
+          "id": "Growth & Ads",
+          "label": "Growth & Ads",
+          "count": 5,
+          "selectedLabel": "Growth & Ads",
+          "matchesExpectedTab": true,
+          "cardCount": 5,
+          "counterText": "1 / 5",
+          "overflow": false
+        },
+        {
+          "id": "Web & Mobile",
+          "label": "Web & Mobile",
+          "count": 3,
+          "selectedLabel": "Web & Mobile",
+          "matchesExpectedTab": true,
+          "cardCount": 3,
+          "counterText": "1 / 3",
+          "overflow": false
+        },
+        {
+          "id": "Branding & Video",
+          "label": "Branding & Video",
+          "count": 4,
+          "selectedLabel": "Branding & Video",
+          "matchesExpectedTab": true,
+          "cardCount": 4,
+          "counterText": "1 / 4",
+          "overflow": false
+        },
+        {
+          "id": "AI & Automation",
+          "label": "AI & Automation",
+          "count": 2,
+          "selectedLabel": "AI & Automation",
+          "matchesExpectedTab": true,
+          "cardCount": 2,
+          "counterText": "1 / 2",
+          "overflow": false
+        }
+      ],
+      "scrubWordCount": 6,
+      "spotlightTiltTransform": "perspective(900px) rotateX(2deg) rotateY(2.4deg) translateZ(0px)",
+      "desktopPrefill": {
+        "selectedService": "AI Chatbot and AI Agent for Business Support",
+        "activeElementId": "name"
+      },
+      "mobilePrefill": {
+        "selectedService": "Meta Ads – Facebook & Instagram Advertising",
+        "activeElementId": "name"
+      },
+      "deskErrors": [],
+      "mobErrors": []
+    },
+    "heroAndStickyBar": {
+      "desktopState": {
+        "stickyBarHiddenOnDesktop": true,
+        "canvasWidth": 459,
+        "canvasHeight": 520,
+        "hasMoveAndClickCue": true
+      },
+      "mobileHeroState": {
+        "canvasWidth": 332,
+        "canvasHeight": 250,
+        "hasTapToBlinkCue": true,
+        "overflowAtHero": false
+      },
+      "stickyLifecycle": {
+        "stickyAtMidScroll": true,
+        "stickyBox": {
+          "x": 16,
+          "y": 737,
+          "width": 358,
+          "height": 95
+        },
+        "stickyWithMenuOpen": false,
+        "stickyAfterMenuClose": true,
+        "stickyAtContact": false,
+        "stickyAtFooter": false
+      },
+      "stickyWaHref": "https://wa.me/919840000000?text=Hi%20Digital%20Eyes!%20I'm%20looking%20for%20digital%20marketing%20services%20for%20my%20business.%20I'd%20like%20to%20discuss%20my%20requirements%20and%20get%20a%20customised%20quotation.%0A%0A*Service Interested In:* Google%20Ads",
+      "stickyQuoteResult": {
+        "selectedService": "Google Ads",
+        "activeElementId": "name"
+      },
+      "fallbackEyeState": {
+        "mobileEyeSvgRendered": true,
+        "svgWidth": 179,
+        "svgHeight": 195
+      }
+    },
+    "servicesHorizontalTrack": {
+      "desktop1440": {
+        "initial": {
+          "display": "flex",
+          "scrollWidth": 4660,
+          "clientWidth": 1232,
+          "scrollLeft": 0,
+          "panelWidth": 1232,
+          "trackWidth": 1232,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 340,
+          "maxWidth": 340,
+          "widthDelta": 0,
+          "minHeight": 396,
+          "maxHeight": 396,
+          "heightDelta": 0,
+          "prevDisabled": true,
+          "nextDisabled": false,
+          "counterText": "1 / 13",
+          "progressWidth": "8%"
+        },
+        "afterNext1": {
+          "display": "flex",
+          "scrollWidth": 4660,
+          "clientWidth": 1232,
+          "scrollLeft": 360,
+          "panelWidth": 1232,
+          "trackWidth": 1232,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 340,
+          "maxWidth": 340,
+          "widthDelta": 0,
+          "minHeight": 396,
+          "maxHeight": 396,
+          "heightDelta": 0,
+          "prevDisabled": false,
+          "nextDisabled": false,
+          "counterText": "2 / 13",
+          "progressWidth": "15%"
+        },
+        "afterNext2": {
+          "display": "flex",
+          "scrollWidth": 4660,
+          "clientWidth": 1232,
+          "scrollLeft": 720,
+          "panelWidth": 1232,
+          "trackWidth": 1232,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 340,
+          "maxWidth": 340,
+          "widthDelta": 0,
+          "minHeight": 396,
+          "maxHeight": 396,
+          "heightDelta": 0,
+          "prevDisabled": false,
+          "nextDisabled": false,
+          "counterText": "4 / 13",
+          "progressWidth": "31%"
+        },
+        "afterPrev1": {
+          "display": "flex",
+          "scrollWidth": 4660,
+          "clientWidth": 1232,
+          "scrollLeft": 360,
+          "panelWidth": 1232,
+          "trackWidth": 1232,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 340,
+          "maxWidth": 340,
+          "widthDelta": 0,
+          "minHeight": 396,
+          "maxHeight": 396,
+          "heightDelta": 0,
+          "prevDisabled": false,
+          "nextDisabled": false,
+          "counterText": "2 / 13",
+          "progressWidth": "15%"
+        },
+        "afterFilterTab": {
+          "display": "flex",
+          "scrollWidth": 1780,
+          "clientWidth": 1232,
+          "scrollLeft": 0,
+          "panelWidth": 1232,
+          "trackWidth": 1232,
+          "pageOverflow": false,
+          "cardCount": 5,
+          "minWidth": 340,
+          "maxWidth": 340,
+          "widthDelta": 0,
+          "minHeight": 396,
+          "maxHeight": 396,
+          "heightDelta": 0,
+          "prevDisabled": true,
+          "nextDisabled": false,
+          "counterText": "1 / 5",
+          "progressWidth": "20%"
+        },
+        "afterAllTab": {
+          "display": "flex",
+          "scrollWidth": 4660,
+          "clientWidth": 1232,
+          "scrollLeft": 0,
+          "panelWidth": 1232,
+          "trackWidth": 1232,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 340,
+          "maxWidth": 340,
+          "widthDelta": 0,
+          "minHeight": 396,
+          "maxHeight": 396,
+          "heightDelta": 0,
+          "prevDisabled": true,
+          "nextDisabled": false,
+          "counterText": "1 / 13",
+          "progressWidth": "8%"
+        },
+        "errors": []
+      },
+      "mobile390": {
+        "initial": {
+          "display": "flex",
+          "scrollWidth": 4451,
+          "clientWidth": 350,
+          "scrollLeft": 0,
+          "panelWidth": 350,
+          "trackWidth": 350,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 328,
+          "maxWidth": 328,
+          "widthDelta": 0,
+          "minHeight": 380,
+          "maxHeight": 380,
+          "heightDelta": 0,
+          "prevDisabled": true,
+          "nextDisabled": false,
+          "counterText": "1 / 13",
+          "progressWidth": "8%"
+        },
+        "afterNext1": {
+          "display": "flex",
+          "scrollWidth": 4451,
+          "clientWidth": 350,
+          "scrollLeft": 344,
+          "panelWidth": 350,
+          "trackWidth": 350,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 328,
+          "maxWidth": 328,
+          "widthDelta": 0,
+          "minHeight": 380,
+          "maxHeight": 380,
+          "heightDelta": 0,
+          "prevDisabled": false,
+          "nextDisabled": false,
+          "counterText": "2 / 13",
+          "progressWidth": "15%"
+        },
+        "afterNext2": {
+          "display": "flex",
+          "scrollWidth": 4451,
+          "clientWidth": 350,
+          "scrollLeft": 687,
+          "panelWidth": 350,
+          "trackWidth": 350,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 328,
+          "maxWidth": 328,
+          "widthDelta": 0,
+          "minHeight": 380,
+          "maxHeight": 380,
+          "heightDelta": 0,
+          "prevDisabled": false,
+          "nextDisabled": false,
+          "counterText": "3 / 13",
+          "progressWidth": "23%"
+        },
+        "afterPrev1": {
+          "display": "flex",
+          "scrollWidth": 4451,
+          "clientWidth": 350,
+          "scrollLeft": 344,
+          "panelWidth": 350,
+          "trackWidth": 350,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 328,
+          "maxWidth": 328,
+          "widthDelta": 0,
+          "minHeight": 380,
+          "maxHeight": 380,
+          "heightDelta": 0,
+          "prevDisabled": false,
+          "nextDisabled": false,
+          "counterText": "2 / 13",
+          "progressWidth": "15%"
+        },
+        "afterFilterTab": {
+          "display": "flex",
+          "scrollWidth": 1702,
+          "clientWidth": 350,
+          "scrollLeft": 0,
+          "panelWidth": 350,
+          "trackWidth": 350,
+          "pageOverflow": false,
+          "cardCount": 5,
+          "minWidth": 328,
+          "maxWidth": 328,
+          "widthDelta": 0,
+          "minHeight": 380,
+          "maxHeight": 380,
+          "heightDelta": 0,
+          "prevDisabled": true,
+          "nextDisabled": false,
+          "counterText": "1 / 5",
+          "progressWidth": "20%"
+        },
+        "afterAllTab": {
+          "display": "flex",
+          "scrollWidth": 4451,
+          "clientWidth": 350,
+          "scrollLeft": 0,
+          "panelWidth": 350,
+          "trackWidth": 350,
+          "pageOverflow": false,
+          "cardCount": 13,
+          "minWidth": 328,
+          "maxWidth": 328,
+          "widthDelta": 0,
+          "minHeight": 380,
+          "maxHeight": 380,
+          "heightDelta": 0,
+          "prevDisabled": true,
+          "nextDisabled": false,
+          "counterText": "1 / 13",
+          "progressWidth": "8%"
+        },
+        "errors": []
+      }
+    }
+  }
+}

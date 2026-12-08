@@ -1,0 +1,373 @@
+{
+  "headerLinks": [
+    {
+      "text": "DE DIGITAL EYES. SEE BEYOND. GROW BEYOND.",
+      "href": "#",
+      "targetExists": true
+    },
+    {
+      "text": "About",
+      "href": "#about",
+      "targetExists": true
+    },
+    {
+      "text": "Services",
+      "href": "#services",
+      "targetExists": true
+    },
+    {
+      "text": "Process",
+      "href": "#process",
+      "targetExists": true
+    },
+    {
+      "text": "Portfolio",
+      "href": "#portfolio",
+      "targetExists": true
+    },
+    {
+      "text": "FAQ",
+      "href": "#faq",
+      "targetExists": true
+    },
+    {
+      "text": "Contact",
+      "href": "#contact",
+      "targetExists": true
+    },
+    {
+      "text": "Let's Talk on WhatsApp",
+      "href": "#contact",
+      "targetExists": true
+    }
+  ],
+  "mobileMenu": {
+    "mobileLinksCount": 7,
+    "closedAfterLinkClick": true,
+    "closedAfterEscape": true,
+    "closedAfterOutsideClick": true,
+    "ariaExpandedPresent": true
+  },
+  "allAnchors": [
+    {
+      "text": "Skip to main content",
+      "href": "#main-content",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "DE DIGITAL EYES. SEE BEYOND. GROW BEYOND.",
+      "href": "#",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "About",
+      "href": "#about",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "Services",
+      "href": "#services",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "Process",
+      "href": "#process",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "Portfolio",
+      "href": "#portfolio",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "FAQ",
+      "href": "#faq",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "Contact",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "Let's Talk on WhatsApp",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "header"
+    },
+    {
+      "text": "Let's Talk on WhatsApp",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Explore Our Services",
+      "href": "#services",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Get to Know Us",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Let's Solve Your Marketing Challenges",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Find the Right Solution",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Discuss Your Business",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Explore Our Portfolio",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Ask Your Question",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "+91 98400 00000",
+      "href": "tel:+919840000000",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "hello@digitaleyes.in",
+      "href": "mailto:hello@digitaleyes.in",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "Home",
+      "href": "#home",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "About Us",
+      "href": "#about",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "Our Services",
+      "href": "#services",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "Portfolio",
+      "href": "#portfolio",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "FAQ",
+      "href": "#faq",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "Contact Us",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/digitaleyes.in/",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/digitaleyes.in/",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/digital-eyes-in/",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/@digitaleyesin",
+      "targetExists": true,
+      "location": "footer"
+    },
+    {
+      "text": "Chat on WhatsApp",
+      "href": "https://wa.me/919840000000?text=Hi%20Digital%20Eyes!%20I'm%20looking%20for%20digital%20marketing%20services%20for%20my%20business.%20I'd%20like%20to%20discuss%20my%20requirements%20and%20get%20a%20customised%20quotation.%0A%0A*Service Interested In:* Local%20SEO%20%26%20Google%20Business%20Profile",
+      "targetExists": true,
+      "location": "main"
+    }
+  ],
+  "footer": {
+    "columns": 4,
+    "quickLinksCount": 10,
+    "quickLinks": [
+      {
+        "text": "Home",
+        "href": "#home"
+      },
+      {
+        "text": "About Us",
+        "href": "#about"
+      },
+      {
+        "text": "Our Services",
+        "href": "#services"
+      },
+      {
+        "text": "Portfolio",
+        "href": "#portfolio"
+      },
+      {
+        "text": "FAQ",
+        "href": "#faq"
+      },
+      {
+        "text": "Contact Us",
+        "href": "#contact"
+      },
+      {
+        "text": "",
+        "href": "https://www.instagram.com/digitaleyes.in/"
+      },
+      {
+        "text": "",
+        "href": "https://www.facebook.com/digitaleyes.in/"
+      },
+      {
+        "text": "",
+        "href": "https://www.linkedin.com/company/digital-eyes-in/"
+      },
+      {
+        "text": "",
+        "href": "https://www.youtube.com/@digitaleyesin"
+      }
+    ],
+    "socialLinks": 4,
+    "socialSvgs": 4,
+    "socialText": "Follow Us",
+    "legalSpans": [],
+    "legalLinks": 2,
+    "hasPlaceholderPhone": false,
+    "telLinks": 1,
+    "mailtoLinks": 1,
+    "legalModals": {
+      "privacyDialogVisible": true,
+      "privacyTitle": "Privacy Policy",
+      "closedAfterEsc": true,
+      "termsDialogVisible": true,
+      "termsTitle": "Terms & Conditions",
+      "closedAfterCloseBtn": true
+    }
+  }
+}

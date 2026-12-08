@@ -1,0 +1,1963 @@
+{
+  "viewports": [
+    {
+      "category": "Mobile",
+      "name": "Mobile XS (iPhone SE 1st)",
+      "width": 320,
+      "height": 568,
+      "screenshot": "homepage_320x568.png",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "scrollHeight": 17212,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 280,
+        "height": 155.5,
+        "top": 150,
+        "right": 300,
+        "bottom": 305.5,
+        "left": 20
+      },
+      "headerHeight": 69,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 326,
+          "right": 553,
+          "vw": 320
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 326,
+          "right": 553,
+          "vw": 320
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 326,
+          "right": 498,
+          "vw": 320
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 611,
+          "right": 837,
+          "vw": 320
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 611,
+          "right": 837,
+          "vw": 320
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 611,
+          "right": 783,
+          "vw": 320
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 895,
+          "right": 1122,
+          "vw": 320
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 895,
+          "right": 1122,
+          "vw": 320
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 895,
+          "right": 1068,
+          "vw": 320
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1180,
+          "right": 1407,
+          "vw": 320
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Mobile",
+      "name": "Mobile S (Android)",
+      "width": 360,
+      "height": 640,
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "scrollHeight": 15574,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 320,
+        "height": 155.5,
+        "top": 150,
+        "right": 340,
+        "bottom": 305.5,
+        "left": 20
+      },
+      "headerHeight": 80,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 359,
+          "right": 620,
+          "vw": 360
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 359,
+          "right": 620,
+          "vw": 360
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 359,
+          "right": 532,
+          "vw": 360
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 678,
+          "right": 938,
+          "vw": 360
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 678,
+          "right": 938,
+          "vw": 360
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 678,
+          "right": 850,
+          "vw": 360
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 996,
+          "right": 1257,
+          "vw": 360
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 996,
+          "right": 1257,
+          "vw": 360
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 996,
+          "right": 1169,
+          "vw": 360
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1315,
+          "right": 1575,
+          "vw": 360
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Mobile",
+      "name": "Mobile (iPhone SE/8)",
+      "width": 375,
+      "height": 667,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "scrollHeight": 15358,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 335,
+        "height": 116.625,
+        "top": 150,
+        "right": 355,
+        "bottom": 266.625,
+        "left": 20
+      },
+      "headerHeight": 80,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 372,
+          "right": 645,
+          "vw": 375
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 372,
+          "right": 645,
+          "vw": 375
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 372,
+          "right": 545,
+          "vw": 375
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 703,
+          "right": 976,
+          "vw": 375
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 703,
+          "right": 976,
+          "vw": 375
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 703,
+          "right": 876,
+          "vw": 375
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1034,
+          "right": 1307,
+          "vw": 375
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1034,
+          "right": 1307,
+          "vw": 375
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1034,
+          "right": 1207,
+          "vw": 375
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1365,
+          "right": 1638,
+          "vw": 375
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Mobile",
+      "name": "Mobile (iPhone 13/14)",
+      "width": 390,
+      "height": 844,
+      "screenshot": "homepage_390x844.png",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "scrollHeight": 15028,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 350,
+        "height": 116.625,
+        "top": 150,
+        "right": 370,
+        "bottom": 266.625,
+        "left": 20
+      },
+      "headerHeight": 80,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 385,
+          "right": 670,
+          "vw": 390
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 385,
+          "right": 670,
+          "vw": 390
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 385,
+          "right": 557,
+          "vw": 390
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 728,
+          "right": 1014,
+          "vw": 390
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 728,
+          "right": 1014,
+          "vw": 390
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 728,
+          "right": 901,
+          "vw": 390
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1072,
+          "right": 1357,
+          "vw": 390
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1072,
+          "right": 1357,
+          "vw": 390
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1072,
+          "right": 1244,
+          "vw": 390
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1415,
+          "right": 1701,
+          "vw": 390
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Mobile",
+      "name": "Mobile (iPhone 15/16)",
+      "width": 393,
+      "height": 852,
+      "innerWidth": 393,
+      "scrollWidth": 393,
+      "bodyScrollWidth": 393,
+      "scrollHeight": 14943,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 353,
+        "height": 116.625,
+        "top": 150,
+        "right": 373,
+        "bottom": 266.625,
+        "left": 20
+      },
+      "headerHeight": 80,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 387,
+          "right": 675,
+          "vw": 393
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 387,
+          "right": 675,
+          "vw": 393
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 387,
+          "right": 560,
+          "vw": 393
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 733,
+          "right": 1021,
+          "vw": 393
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 733,
+          "right": 1021,
+          "vw": 393
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 733,
+          "right": 906,
+          "vw": 393
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1079,
+          "right": 1367,
+          "vw": 393
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1079,
+          "right": 1367,
+          "vw": 393
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1079,
+          "right": 1252,
+          "vw": 393
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1425,
+          "right": 1714,
+          "vw": 393
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Mobile",
+      "name": "Mobile (iPhone XR/11)",
+      "width": 414,
+      "height": 896,
+      "innerWidth": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "scrollHeight": 14469,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 374,
+        "height": 116.625,
+        "top": 150,
+        "right": 394,
+        "bottom": 266.625,
+        "left": 20
+      },
+      "headerHeight": 80,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 397,
+          "right": 695,
+          "vw": 414
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 397,
+          "right": 695,
+          "vw": 414
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 397,
+          "right": 570,
+          "vw": 414
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 753,
+          "right": 1051,
+          "vw": 414
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 753,
+          "right": 1051,
+          "vw": 414
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 753,
+          "right": 926,
+          "vw": 414
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1109,
+          "right": 1407,
+          "vw": 414
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1109,
+          "right": 1407,
+          "vw": 414
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1109,
+          "right": 1282,
+          "vw": 414
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1465,
+          "right": 1763,
+          "vw": 414
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Mobile",
+      "name": "Mobile L (iPhone Pro Max)",
+      "width": 430,
+      "height": 932,
+      "innerWidth": 430,
+      "scrollWidth": 430,
+      "bodyScrollWidth": 430,
+      "scrollHeight": 14253,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 390,
+        "height": 77.75,
+        "top": 150,
+        "right": 410,
+        "bottom": 227.75,
+        "left": 20
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 397,
+          "right": 695,
+          "vw": 430
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 397,
+          "right": 695,
+          "vw": 430
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 397,
+          "right": 570,
+          "vw": 430
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 753,
+          "right": 1051,
+          "vw": 430
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 753,
+          "right": 1051,
+          "vw": 430
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 753,
+          "right": 926,
+          "vw": 430
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1109,
+          "right": 1407,
+          "vw": 430
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1109,
+          "right": 1407,
+          "vw": 430
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1109,
+          "right": 1282,
+          "vw": 430
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1465,
+          "right": 1763,
+          "vw": 430
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Tablet",
+      "name": "Tablet S (Portrait)",
+      "width": 600,
+      "height": 960,
+      "innerWidth": 600,
+      "scrollWidth": 600,
+      "bodyScrollWidth": 600,
+      "scrollHeight": 12432,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 20,
+        "y": 150,
+        "width": 560,
+        "height": 77.75,
+        "top": 150,
+        "right": 580,
+        "bottom": 227.75,
+        "left": 20
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Search Engine Optimisation (SEO)",
+          "left": 397,
+          "right": 695,
+          "vw": 600
+        },
+        {
+          "tag": "P",
+          "text": "Get discovered by the right audience. Ou",
+          "left": 397,
+          "right": 695,
+          "vw": 600
+        },
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 753,
+          "right": 1051,
+          "vw": 600
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 753,
+          "right": 1051,
+          "vw": 600
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 753,
+          "right": 926,
+          "vw": 600
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1109,
+          "right": 1407,
+          "vw": 600
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1109,
+          "right": 1407,
+          "vw": 600
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1109,
+          "right": 1282,
+          "vw": 600
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1465,
+          "right": 1763,
+          "vw": 600
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1465,
+          "right": 1763,
+          "vw": 600
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Tablet",
+      "name": "Tablet (iPad Mini/Portrait)",
+      "width": 768,
+      "height": 1024,
+      "screenshot": "homepage_768x1024.png",
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "scrollHeight": 12563,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 24,
+        "y": 170,
+        "width": 720,
+        "height": 103.65625,
+        "top": 170,
+        "right": 744,
+        "bottom": 273.65625,
+        "left": 24
+      },
+      "headerHeight": 70,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 773,
+          "right": 1055,
+          "vw": 768
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 773,
+          "right": 1055,
+          "vw": 768
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 773,
+          "right": 946,
+          "vw": 768
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1133,
+          "right": 1415,
+          "vw": 768
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1133,
+          "right": 1415,
+          "vw": 768
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1133,
+          "right": 1306,
+          "vw": 768
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1493,
+          "right": 1775,
+          "vw": 768
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1493,
+          "right": 1775,
+          "vw": 768
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1493,
+          "right": 1666,
+          "vw": 768
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1853,
+          "right": 2135,
+          "vw": 768
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Tablet",
+      "name": "Tablet (iPad Air)",
+      "width": 820,
+      "height": 1180,
+      "innerWidth": 820,
+      "scrollWidth": 820,
+      "bodyScrollWidth": 820,
+      "scrollHeight": 12359,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 24,
+        "y": 170,
+        "width": 772,
+        "height": 103.65625,
+        "top": 170,
+        "right": 796,
+        "bottom": 273.65625,
+        "left": 24
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": false,
+      "hamburgerVisible": true,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 773,
+          "right": 1055,
+          "vw": 820
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 773,
+          "right": 1055,
+          "vw": 820
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 773,
+          "right": 946,
+          "vw": 820
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1133,
+          "right": 1415,
+          "vw": 820
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1133,
+          "right": 1415,
+          "vw": 820
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1133,
+          "right": 1306,
+          "vw": 820
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1493,
+          "right": 1775,
+          "vw": 820
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1493,
+          "right": 1775,
+          "vw": 820
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1493,
+          "right": 1666,
+          "vw": 820
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1853,
+          "right": 2135,
+          "vw": 820
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Tablet",
+      "name": "Tablet (iPad Landscape)",
+      "width": 1024,
+      "height": 768,
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "scrollHeight": 11284,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 24,
+        "y": 170,
+        "width": 549.328125,
+        "height": 259.1875,
+        "top": 170,
+        "right": 573.328125,
+        "bottom": 429.1875,
+        "left": 24
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 773,
+          "right": 1055,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 773,
+          "right": 1055,
+          "vw": 1024
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1133,
+          "right": 1415,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1133,
+          "right": 1415,
+          "vw": 1024
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1133,
+          "right": 1306,
+          "vw": 1024
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1493,
+          "right": 1775,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1493,
+          "right": 1775,
+          "vw": 1024
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1493,
+          "right": 1666,
+          "vw": 1024
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1853,
+          "right": 2135,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 1853,
+          "right": 2135,
+          "vw": 1024
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Laptop",
+      "name": "Laptop XS",
+      "width": 1024,
+      "height": 768,
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "scrollHeight": 11284,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 24,
+        "y": 170,
+        "width": 549.328125,
+        "height": 259.1875,
+        "top": 170,
+        "right": 573.328125,
+        "bottom": 429.1875,
+        "left": 24
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Meta Ads – Facebook & Instagram Advertis",
+          "left": 773,
+          "right": 1055,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Turn scrolling into business opportuniti",
+          "left": 773,
+          "right": 1055,
+          "vw": 1024
+        },
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1133,
+          "right": 1415,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1133,
+          "right": 1415,
+          "vw": 1024
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1133,
+          "right": 1306,
+          "vw": 1024
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1493,
+          "right": 1775,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1493,
+          "right": 1775,
+          "vw": 1024
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1493,
+          "right": 1666,
+          "vw": 1024
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1853,
+          "right": 2135,
+          "vw": 1024
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 1853,
+          "right": 2135,
+          "vw": 1024
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Laptop",
+      "name": "Laptop HD",
+      "width": 1280,
+      "height": 720,
+      "screenshot": "homepage_1280x720.png",
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "scrollHeight": 10341,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 24,
+        "y": 170,
+        "width": 698.65625,
+        "height": 134.78125,
+        "top": 170,
+        "right": 722.65625,
+        "bottom": 304.78125,
+        "left": 24
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1133,
+          "right": 1415,
+          "vw": 1280
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1133,
+          "right": 1415,
+          "vw": 1280
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1133,
+          "right": 1306,
+          "vw": 1280
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1493,
+          "right": 1775,
+          "vw": 1280
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1493,
+          "right": 1775,
+          "vw": 1280
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1493,
+          "right": 1666,
+          "vw": 1280
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1853,
+          "right": 2135,
+          "vw": 1280
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 1853,
+          "right": 2135,
+          "vw": 1280
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1853,
+          "right": 2026,
+          "vw": 1280
+        },
+        {
+          "tag": "H3",
+          "text": "E-commerce Website Development",
+          "left": 2213,
+          "right": 2495,
+          "vw": 1280
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Laptop",
+      "name": "Laptop Standard",
+      "width": 1366,
+      "height": 768,
+      "innerWidth": 1366,
+      "scrollWidth": 1366,
+      "bodyScrollWidth": 1366,
+      "scrollHeight": 10341,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 67,
+        "y": 170,
+        "width": 698.65625,
+        "height": 134.78125,
+        "top": 170,
+        "right": 765.65625,
+        "bottom": 304.78125,
+        "left": 67
+      },
+      "headerHeight": 79,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1176,
+          "right": 1458,
+          "vw": 1366
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1176,
+          "right": 1458,
+          "vw": 1366
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1536,
+          "right": 1818,
+          "vw": 1366
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1536,
+          "right": 1818,
+          "vw": 1366
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1536,
+          "right": 1709,
+          "vw": 1366
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1896,
+          "right": 2178,
+          "vw": 1366
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 1896,
+          "right": 2178,
+          "vw": 1366
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1896,
+          "right": 2069,
+          "vw": 1366
+        },
+        {
+          "tag": "H3",
+          "text": "E-commerce Website Development",
+          "left": 2256,
+          "right": 2538,
+          "vw": 1366
+        },
+        {
+          "tag": "P",
+          "text": "Transform your business into an online s",
+          "left": 2256,
+          "right": 2538,
+          "vw": 1366
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Laptop",
+      "name": "Laptop MacBook",
+      "width": 1440,
+      "height": 900,
+      "screenshot": "homepage_1440x900.png",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "scrollHeight": 10389,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 104,
+        "y": 193.734375,
+        "width": 698.65625,
+        "height": 134.78125,
+        "top": 193.734375,
+        "right": 802.65625,
+        "bottom": 328.515625,
+        "left": 104
+      },
+      "headerHeight": 70,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1213,
+          "right": 1495,
+          "vw": 1440
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1213,
+          "right": 1495,
+          "vw": 1440
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1573,
+          "right": 1855,
+          "vw": 1440
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1573,
+          "right": 1855,
+          "vw": 1440
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1573,
+          "right": 1746,
+          "vw": 1440
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1933,
+          "right": 2215,
+          "vw": 1440
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 1933,
+          "right": 2215,
+          "vw": 1440
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1933,
+          "right": 2106,
+          "vw": 1440
+        },
+        {
+          "tag": "H3",
+          "text": "E-commerce Website Development",
+          "left": 2293,
+          "right": 2575,
+          "vw": 1440
+        },
+        {
+          "tag": "P",
+          "text": "Transform your business into an online s",
+          "left": 2293,
+          "right": 2575,
+          "vw": 1440
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Desktop",
+      "name": "Desktop (Scaled 1536)",
+      "width": 1536,
+      "height": 864,
+      "innerWidth": 1536,
+      "scrollWidth": 1536,
+      "bodyScrollWidth": 1536,
+      "scrollHeight": 10353,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 152,
+        "y": 175.734375,
+        "width": 698.65625,
+        "height": 134.78125,
+        "top": 175.734375,
+        "right": 850.65625,
+        "bottom": 310.515625,
+        "left": 152
+      },
+      "headerHeight": 79,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Google Ads",
+          "left": 1261,
+          "right": 1543,
+          "vw": 1536
+        },
+        {
+          "tag": "P",
+          "text": "Connect with customers actively searchin",
+          "left": 1261,
+          "right": 1543,
+          "vw": 1536
+        },
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1621,
+          "right": 1903,
+          "vw": 1536
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1621,
+          "right": 1903,
+          "vw": 1536
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1621,
+          "right": 1794,
+          "vw": 1536
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 1981,
+          "right": 2263,
+          "vw": 1536
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 1981,
+          "right": 2263,
+          "vw": 1536
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1981,
+          "right": 2154,
+          "vw": 1536
+        },
+        {
+          "tag": "H3",
+          "text": "E-commerce Website Development",
+          "left": 2341,
+          "right": 2623,
+          "vw": 1536
+        },
+        {
+          "tag": "P",
+          "text": "Transform your business into an online s",
+          "left": 2341,
+          "right": 2623,
+          "vw": 1536
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Desktop",
+      "name": "Desktop HD+",
+      "width": 1600,
+      "height": 900,
+      "innerWidth": 1600,
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "scrollHeight": 10389,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 184,
+        "y": 193.734375,
+        "width": 698.65625,
+        "height": 134.78125,
+        "top": 193.734375,
+        "right": 882.65625,
+        "bottom": 328.515625,
+        "left": 184
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1653,
+          "right": 1935,
+          "vw": 1600
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1653,
+          "right": 1935,
+          "vw": 1600
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1653,
+          "right": 1826,
+          "vw": 1600
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 2013,
+          "right": 2295,
+          "vw": 1600
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 2013,
+          "right": 2295,
+          "vw": 1600
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 2013,
+          "right": 2186,
+          "vw": 1600
+        },
+        {
+          "tag": "H3",
+          "text": "E-commerce Website Development",
+          "left": 2373,
+          "right": 2655,
+          "vw": 1600
+        },
+        {
+          "tag": "P",
+          "text": "Transform your business into an online s",
+          "left": 2373,
+          "right": 2655,
+          "vw": 1600
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 2373,
+          "right": 2546,
+          "vw": 1600
+        },
+        {
+          "tag": "H3",
+          "text": "Lead Generation",
+          "left": 2733,
+          "right": 3015,
+          "vw": 1600
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Desktop",
+      "name": "Desktop FHD",
+      "width": 1920,
+      "height": 1080,
+      "screenshot": "homepage_1920x1080.png",
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "scrollHeight": 10569,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 344,
+        "y": 283.734375,
+        "width": 698.65625,
+        "height": 134.78125,
+        "top": 283.734375,
+        "right": 1042.65625,
+        "bottom": 418.515625,
+        "left": 344
+      },
+      "headerHeight": 77,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Social Media Management",
+          "left": 1813,
+          "right": 2095,
+          "vw": 1920
+        },
+        {
+          "tag": "P",
+          "text": "Build a brand that people remember. From",
+          "left": 1813,
+          "right": 2095,
+          "vw": 1920
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 1813,
+          "right": 1986,
+          "vw": 1920
+        },
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 2173,
+          "right": 2455,
+          "vw": 1920
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 2173,
+          "right": 2455,
+          "vw": 1920
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 2173,
+          "right": 2346,
+          "vw": 1920
+        },
+        {
+          "tag": "H3",
+          "text": "E-commerce Website Development",
+          "left": 2533,
+          "right": 2815,
+          "vw": 1920
+        },
+        {
+          "tag": "P",
+          "text": "Transform your business into an online s",
+          "left": 2533,
+          "right": 2815,
+          "vw": 1920
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 2533,
+          "right": 2706,
+          "vw": 1920
+        },
+        {
+          "tag": "H3",
+          "text": "Lead Generation",
+          "left": 2893,
+          "right": 3175,
+          "vw": 1920
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "category": "Desktop",
+      "name": "Desktop QHD",
+      "width": 2560,
+      "height": 1440,
+      "innerWidth": 2560,
+      "scrollWidth": 2560,
+      "bodyScrollWidth": 2560,
+      "scrollHeight": 10929,
+      "h1Visible": true,
+      "h1Rect": {
+        "x": 664,
+        "y": 463.734375,
+        "width": 698.65625,
+        "height": 134.78125,
+        "top": 463.734375,
+        "right": 1362.65625,
+        "bottom": 598.515625,
+        "left": 664
+      },
+      "headerHeight": 81,
+      "desktopNavVisible": true,
+      "hamburgerVisible": false,
+      "canvasVisible": true,
+      "overflowingElements": [
+        {
+          "tag": "H3",
+          "text": "Website Design & Development",
+          "left": 2493,
+          "right": 2775,
+          "vw": 2560
+        },
+        {
+          "tag": "P",
+          "text": "Your website is your digital first impre",
+          "left": 2493,
+          "right": 2775,
+          "vw": 2560
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 2493,
+          "right": 2666,
+          "vw": 2560
+        },
+        {
+          "tag": "H3",
+          "text": "E-commerce Website Development",
+          "left": 2853,
+          "right": 3135,
+          "vw": 2560
+        },
+        {
+          "tag": "P",
+          "text": "Transform your business into an online s",
+          "left": 2853,
+          "right": 3135,
+          "vw": 2560
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 2853,
+          "right": 3026,
+          "vw": 2560
+        },
+        {
+          "tag": "H3",
+          "text": "Lead Generation",
+          "left": 3213,
+          "right": 3495,
+          "vw": 2560
+        },
+        {
+          "tag": "P",
+          "text": "More than just leads — meaningful busine",
+          "left": 3213,
+          "right": 3495,
+          "vw": 2560
+        },
+        {
+          "tag": "A",
+          "text": "Find the Right Solution",
+          "left": 3213,
+          "right": 3386,
+          "vw": 2560
+        },
+        {
+          "tag": "H3",
+          "text": "Video Editing & AI Video Creation",
+          "left": 3573,
+          "right": 3855,
+          "vw": 2560
+        }
+      ],
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "zoom": [
+    {
+      "zoomPercent": 80,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "headerHeight": 64,
+      "h1Height": 108
+    },
+    {
+      "zoomPercent": 100,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "headerHeight": 81,
+      "h1Height": 135
+    },
+    {
+      "zoomPercent": 125,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "headerHeight": 101,
+      "h1Height": 253
+    },
+    {
+      "zoomPercent": 150,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "headerHeight": 121,
+      "h1Height": 404
+    }
+  ]
+}

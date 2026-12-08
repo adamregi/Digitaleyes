@@ -1,0 +1,410 @@
+{
+  "sections1440": [
+    {
+      "index": 0,
+      "tag": "section",
+      "id": "home",
+      "top": 0,
+      "bottom": 900,
+      "height": 900,
+      "width": 1440,
+      "paddingTop": "112px",
+      "paddingBottom": "0px",
+      "opacity": 1
+    },
+    {
+      "index": 1,
+      "tag": "section",
+      "id": "about",
+      "top": 900,
+      "bottom": 2967,
+      "height": 2067,
+      "width": 1440,
+      "paddingTop": "128px",
+      "paddingBottom": "128px",
+      "opacity": 1,
+      "gapFromPrevious": 0
+    },
+    {
+      "index": 2,
+      "tag": "section",
+      "id": "services",
+      "top": 2967,
+      "bottom": 3999,
+      "height": 1032,
+      "width": 1440,
+      "paddingTop": "128px",
+      "paddingBottom": "128px",
+      "opacity": 1,
+      "gapFromPrevious": 0
+    },
+    {
+      "index": 3,
+      "tag": "section",
+      "id": "process",
+      "top": 3999,
+      "bottom": 6059,
+      "height": 2060,
+      "width": 1440,
+      "paddingTop": "128px",
+      "paddingBottom": "128px",
+      "opacity": 1,
+      "gapFromPrevious": 0
+    },
+    {
+      "index": 4,
+      "tag": "section",
+      "id": "portfolio",
+      "top": 6059,
+      "bottom": 7865,
+      "height": 1806,
+      "width": 1440,
+      "paddingTop": "128px",
+      "paddingBottom": "128px",
+      "opacity": 1,
+      "gapFromPrevious": 0
+    },
+    {
+      "index": 5,
+      "tag": "section",
+      "id": "faq",
+      "top": 7865,
+      "bottom": 9028,
+      "height": 1163,
+      "width": 1440,
+      "paddingTop": "128px",
+      "paddingBottom": "128px",
+      "opacity": 1,
+      "gapFromPrevious": 0
+    },
+    {
+      "index": 6,
+      "tag": "section",
+      "id": "contact",
+      "top": 9028,
+      "bottom": 9967,
+      "height": 939,
+      "width": 1440,
+      "paddingTop": "128px",
+      "paddingBottom": "128px",
+      "opacity": 1,
+      "gapFromPrevious": 0
+    },
+    {
+      "index": 7,
+      "tag": "footer",
+      "id": "footer",
+      "top": 9967,
+      "bottom": 10389,
+      "height": 422,
+      "width": 1440,
+      "paddingTop": "64px",
+      "paddingBottom": "40px",
+      "opacity": 1,
+      "gapFromPrevious": 0
+    }
+  ],
+  "splitTextRevealAtLoad": [
+    {
+      "word": "You",
+      "opacity": 1,
+      "transform": "none"
+    },
+    {
+      "word": "Run",
+      "opacity": 1,
+      "transform": "none"
+    },
+    {
+      "word": "Your",
+      "opacity": 1,
+      "transform": "none"
+    },
+    {
+      "word": "Business.",
+      "opacity": 1,
+      "transform": "none"
+    }
+  ],
+  "padding390": [
+    {
+      "index": 0,
+      "parentTag": "header",
+      "parentId": "header",
+      "headingPreview": "",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 flex items-center justify-between"
+    },
+    {
+      "index": 1,
+      "parentTag": "section",
+      "parentId": "home",
+      "headingPreview": "You Run Your Business. We Grow It D",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 w-full my-auto pb-10 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10"
+    },
+    {
+      "index": 2,
+      "parentTag": "section",
+      "parentId": "about",
+      "headingPreview": "More Than an Agency. Your Digital G",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 space-y-16 sm:space-y-24"
+    },
+    {
+      "index": 3,
+      "parentTag": "section",
+      "parentId": "services",
+      "headingPreview": "Everything You Need to Grow Digital",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 space-y-8 sm:space-y-10"
+    },
+    {
+      "index": 4,
+      "parentTag": "section",
+      "parentId": "process",
+      "headingPreview": "One Team. Endless Possibilities.",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 space-y-16 sm:space-y-24"
+    },
+    {
+      "index": 5,
+      "parentTag": "section",
+      "parentId": "portfolio",
+      "headingPreview": "Different Industries. One Growth Mi",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6"
+    },
+    {
+      "index": 6,
+      "parentTag": "section",
+      "parentId": "portfolio",
+      "headingPreview": "",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 flex flex-wrap gap-3"
+    },
+    {
+      "index": 7,
+      "parentTag": "section",
+      "parentId": "portfolio",
+      "headingPreview": "",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2"
+    },
+    {
+      "index": 8,
+      "parentTag": "section",
+      "parentId": "portfolio",
+      "headingPreview": "Ideas in Action. Strategies With Pu",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6"
+    },
+    {
+      "index": 9,
+      "parentTag": "section",
+      "parentId": "faq",
+      "headingPreview": "Frequently Asked Questions",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6"
+    },
+    {
+      "index": 10,
+      "parentTag": "section",
+      "parentId": "contact",
+      "headingPreview": "Your Search for the Right Digital M",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-5xl mx-auto px-5 sm:px-6 relative z-10 space-y-12 sm:space-y-16"
+    },
+    {
+      "index": 11,
+      "parentTag": "footer",
+      "parentId": "footer",
+      "headingPreview": "Quick Links",
+      "paddingLeft": 20,
+      "paddingRight": 20,
+      "className": "max-w-7xl mx-auto px-5 sm:px-6 space-y-10 sm:space-y-12"
+    }
+  ],
+  "grids": {
+    "desktop": {
+      "servicesLg": {
+        "totalCards": 13,
+        "columnsPerRow": [
+          13
+        ],
+        "lastRowCount": 13,
+        "maxColumns": 13,
+        "lastRowFillRatio": 3.59,
+        "hasOrphan": false,
+        "minHeight": 396,
+        "maxHeight": 396,
+        "heightDelta": 0
+      },
+      "whyChooseLg": {
+        "totalCards": 8,
+        "columnsPerRow": [
+          4,
+          4
+        ],
+        "lastRowCount": 4,
+        "maxColumns": 4,
+        "lastRowFillRatio": 0.95,
+        "hasOrphan": false,
+        "minHeight": 207,
+        "maxHeight": 230,
+        "heightDelta": 23
+      },
+      "processStepsLg": {
+        "totalCards": 5,
+        "columnsPerRow": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastRowCount": 1,
+        "maxColumns": 1,
+        "lastRowFillRatio": 1,
+        "hasOrphan": false,
+        "minHeight": 141,
+        "maxHeight": 141,
+        "heightDelta": 0
+      },
+      "portfolioLg": {
+        "totalCards": 8,
+        "columnsPerRow": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "lastRowCount": 2,
+        "maxColumns": 2,
+        "lastRowFillRatio": 0.98,
+        "hasOrphan": false,
+        "minHeight": 106,
+        "maxHeight": 106,
+        "heightDelta": 0
+      }
+    },
+    "tablet": {
+      "servicesMd": {
+        "totalCards": 13,
+        "columnsPerRow": [
+          13
+        ],
+        "lastRowCount": 13,
+        "maxColumns": 13,
+        "lastRowFillRatio": 6.14,
+        "hasOrphan": false
+      },
+      "processStepsMd": {
+        "totalCards": 5,
+        "columnsPerRow": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastRowCount": 1,
+        "maxColumns": 1,
+        "lastRowFillRatio": 1,
+        "hasOrphan": false
+      }
+    }
+  },
+  "anchorScroll": [
+    {
+      "hash": "#about",
+      "headerBottom": 70,
+      "sectionTop": 74,
+      "firstHeadingTop": 209,
+      "isHeadingCoveredByHeader": false
+    },
+    {
+      "hash": "#services",
+      "headerBottom": 70,
+      "sectionTop": 77,
+      "firstHeadingTop": 206,
+      "isHeadingCoveredByHeader": false
+    },
+    {
+      "hash": "#process",
+      "headerBottom": 70,
+      "sectionTop": 82,
+      "firstHeadingTop": 217,
+      "isHeadingCoveredByHeader": false
+    },
+    {
+      "hash": "#portfolio",
+      "headerBottom": 70,
+      "sectionTop": 75,
+      "firstHeadingTop": 204,
+      "isHeadingCoveredByHeader": false
+    },
+    {
+      "hash": "#faq",
+      "headerBottom": 70,
+      "sectionTop": 76,
+      "firstHeadingTop": 205,
+      "isHeadingCoveredByHeader": false
+    },
+    {
+      "hash": "#contact",
+      "headerBottom": 70,
+      "sectionTop": 74,
+      "firstHeadingTop": 205,
+      "isHeadingCoveredByHeader": false
+    }
+  ],
+  "canvasBreakpoints": [
+    {
+      "width": 390,
+      "height": 844,
+      "expectVisible": true,
+      "canvasExists": true,
+      "canvasWidth": 332,
+      "canvasHeight": 250,
+      "overflow": false
+    },
+    {
+      "width": 1023,
+      "height": 768,
+      "expectVisible": true,
+      "canvasExists": true,
+      "canvasWidth": 949,
+      "canvasHeight": 340,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "expectVisible": true,
+      "canvasExists": true,
+      "canvasWidth": 353,
+      "canvasHeight": 520,
+      "overflow": false
+    }
+  ],
+  "hero3dTextCheck": {
+    "text": "We Grow It Digitally.",
+    "color": "rgba(0, 0, 0, 0)",
+    "webkitTextFillColor": "rgba(0, 0, 0, 0)",
+    "backgroundClip": "text",
+    "webkitBackgroundClip": "text",
+    "textShadow": "none"
+  }
+}

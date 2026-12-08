@@ -1,0 +1,149 @@
+{
+  "stickyChecks": {
+    "about": {
+      "sectionTop": 900,
+      "sectionBottom": 2967,
+      "gridHeight": 1370,
+      "stickyHeight": 497,
+      "position": "sticky",
+      "topCss": "112px",
+      "badOverflowAncestors": [],
+      "travel": 873,
+      "midScroll": {
+        "top": 112,
+        "bottom": 609,
+        "scrollY": 1293
+      },
+      "lateScroll": {
+        "top": 112,
+        "bottom": 609,
+        "scrollY": 1598
+      },
+      "actuallyStuck": true
+    },
+    "services": {
+      "sectionTop": 2967,
+      "sectionBottom": 5691,
+      "gridHeight": 2467,
+      "stickyHeight": 552,
+      "position": "sticky",
+      "topCss": "112px",
+      "badOverflowAncestors": [],
+      "travel": 1915,
+      "midScroll": {
+        "top": 112,
+        "bottom": 664,
+        "scrollY": 3829
+      },
+      "lateScroll": {
+        "top": 112,
+        "bottom": 664,
+        "scrollY": 4499
+      },
+      "actuallyStuck": true
+    },
+    "faq": {
+      "sectionTop": 9557,
+      "sectionBottom": 10720,
+      "gridHeight": 906,
+      "stickyHeight": 310,
+      "position": "sticky",
+      "topCss": "112px",
+      "badOverflowAncestors": [],
+      "travel": 596,
+      "midScroll": {
+        "top": 112,
+        "bottom": 422,
+        "scrollY": 9825
+      },
+      "lateScroll": {
+        "top": 112,
+        "bottom": 422,
+        "scrollY": 10034
+      },
+      "actuallyStuck": true
+    }
+  },
+  "timelineScrub": {
+    "timelineBounds": {
+      "top": 6790,
+      "bottom": 7623,
+      "height": 833
+    },
+    "scaleBefore": 0,
+    "scaleMid": 0.45,
+    "scaleAfter": 1,
+    "scrubsProgressively": true
+  },
+  "industriesRibbonScrub": {
+    "ribbonStart": 28,
+    "ribbonMid": 2.46,
+    "ribbonEnd": -28,
+    "scrubbedHorizontally": true
+  },
+  "painPointsInteractive": {
+    "painCount": 7,
+    "fourthPressed": "true",
+    "firstPressed": "false",
+    "solutionVisible": true,
+    "passed": true
+  },
+  "opacityZeroCheck": {
+    "totalChecked": 156,
+    "stuckCount": 0,
+    "stuck": []
+  },
+  "lenisAnchorSync": [
+    {
+      "hash": "#about",
+      "sectionTop": 73,
+      "headerBottom": 70,
+      "headingOpacity": 1,
+      "headingTop": 244
+    },
+    {
+      "hash": "#services",
+      "sectionTop": 74,
+      "headerBottom": 70,
+      "headingOpacity": 1,
+      "headingTop": 239
+    },
+    {
+      "hash": "#process",
+      "sectionTop": 74,
+      "headerBottom": 70,
+      "headingOpacity": 1,
+      "headingTop": 227
+    },
+    {
+      "hash": "#portfolio",
+      "sectionTop": 74,
+      "headerBottom": 70,
+      "headingOpacity": 1,
+      "headingTop": 231
+    },
+    {
+      "hash": "#faq",
+      "sectionTop": 74,
+      "headerBottom": 70,
+      "headingOpacity": 1,
+      "headingTop": 239
+    },
+    {
+      "hash": "#contact",
+      "sectionTop": 73,
+      "headerBottom": 70,
+      "headingOpacity": 1,
+      "headingTop": 236
+    }
+  ],
+  "reducedMotionGsap": {
+    "railTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "ribbonTransform": "none",
+    "allPainOpaque": true,
+    "allServicesOpaque": true,
+    "allFaqOpaque": true
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

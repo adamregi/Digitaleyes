@@ -1,0 +1,652 @@
+{
+  "typography": {
+    "loadedFonts": [
+      {
+        "family": "Inter",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Space Grotesk",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Space Grotesk",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "samples": {
+      "body": {
+        "selector": "body",
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": "400",
+        "color": "rgb(238, 242, 246)"
+      },
+      "h1": {
+        "selector": "h1",
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "62.4px",
+        "lineHeight": "67.392px",
+        "fontWeight": "700",
+        "color": "rgb(238, 242, 246)"
+      },
+      "h2": {
+        "selector": "#about h2",
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "48px",
+        "lineHeight": "53.76px",
+        "fontWeight": "700",
+        "color": "rgb(238, 242, 246)"
+      },
+      "h3": {
+        "selector": "#services h3",
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": "600",
+        "color": "rgb(238, 242, 246)"
+      },
+      "tagline": {
+        "selector": "header a span.uppercase",
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "10px",
+        "lineHeight": "12.5px",
+        "fontWeight": "400",
+        "color": "oklab(0.959251 -0.0025413 -0.00634545 / 0.75)"
+      },
+      "footerCopyright": {
+        "selector": "footer p.leading-relaxed, footer > div > div:last-child p",
+        "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22.75px",
+        "fontWeight": "400",
+        "color": "oklab(0.959251 -0.0025413 -0.00634545 / 0.75)"
+      }
+    }
+  },
+  "contrastFailures": [],
+  "contrastSample": [
+    {
+      "text": "Skip to main content",
+      "tag": "a",
+      "section": "root",
+      "fontSize": "16px",
+      "fontWeight": 400,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "DE",
+      "tag": "span",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 700,
+      "fg": "rgb(11,20,38)",
+      "bg": "rgb(61,245,166)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "DIGITAL EYES",
+      "tag": "span",
+      "section": "header",
+      "fontSize": "18px",
+      "fontWeight": 700,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": ".",
+      "tag": "span",
+      "section": "header",
+      "fontSize": "18px",
+      "fontWeight": 700,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Let's Talk on WhatsApp",
+      "tag": "a",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 600,
+      "fg": "rgb(11,20,38)",
+      "bg": "rgb(61,245,166)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Your Dedicated Digital Growth Partner",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "14px",
+      "fontWeight": 400,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "You",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "62.4px",
+      "fontWeight": 700,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "text": "Run",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "62.4px",
+      "fontWeight": 700,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "text": "Your",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "62.4px",
+      "fontWeight": 700,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "text": "Business.",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "62.4px",
+      "fontWeight": 700,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "text": "AI",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "16px",
+      "fontWeight": 600,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "One Team. Complete Digital Solutions.",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "14px",
+      "fontWeight": 600,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Let's Talk on WhatsApp",
+      "tag": "a",
+      "section": "home",
+      "fontSize": "16px",
+      "fontWeight": 600,
+      "fg": "rgb(11,20,38)",
+      "bg": "rgb(61,245,166)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Explore Our Services",
+      "tag": "a",
+      "section": "home",
+      "fontSize": "16px",
+      "fontWeight": 500,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "13+",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "20px",
+      "fontWeight": 700,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "text": "360°",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "20px",
+      "fontWeight": 700,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "text": "TN",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "20px",
+      "fontWeight": 700,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 3,
+      "pass": true
+    },
+    {
+      "text": "Move & Click",
+      "tag": "span",
+      "section": "home",
+      "fontSize": "11px",
+      "fontWeight": 500,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "About Us",
+      "tag": "span",
+      "section": "about",
+      "fontSize": "12px",
+      "fontWeight": 600,
+      "fg": "rgb(61,245,166)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 12.97,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "More",
+      "tag": "span",
+      "section": "about",
+      "fontSize": "48px",
+      "fontWeight": 700,
+      "fg": "rgb(238,242,246)",
+      "bg": "rgb(11,20,38)",
+      "contrastRatio": 16.34,
+      "required": 3,
+      "pass": true
+    }
+  ],
+  "assets": {
+    "imgCount": 0,
+    "brokenImgs": [],
+    "svgCount": 89,
+    "canvasCount": 1,
+    "canvasRect": {
+      "x": 863.65625,
+      "y": 206.75,
+      "width": 459.34375,
+      "height": 520,
+      "top": 206.75,
+      "right": 1323,
+      "bottom": 726.75,
+      "left": 863.65625
+    },
+    "webglAvailable": true
+  },
+  "network": {
+    "requests": [
+      {
+        "url": "http://localhost:5173/",
+        "status": 200,
+        "resourceType": "document",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/main.jsx?t=1796746767651",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/@react-refresh",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/@vite/client",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/index.css?t=1796746767651",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/App.jsx?t=1796745707208",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/lenis.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/MotionPrimitives.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/Navbar.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/Hero.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/gsap.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/gsap_ScrollTrigger.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/About.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/Process.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/Services.jsx?t=1796745707208",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/FAQ.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/IndustriesAndPortfolio.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/client-C1y7lYF5.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/constants/services.js",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/Footer.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/MobileStickyBar.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/hooks/usePrefersReducedMotion.js",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/ContactWhatsApp.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/MobileEyeVisual.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/SpotlightCard.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/scheduler-e2k6Nw0Q.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        "status": 200,
+        "resourceType": "stylesheet",
+        "isExternal": true
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom-DOTDqbqz.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/jsx-runtime-BXIddw3J.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/lucide-react.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/HeroAgent3D.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "status": 200,
+        "resourceType": "font",
+        "isExternal": true
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "status": 200,
+        "resourceType": "font",
+        "isExternal": true
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/@react-three_fiber.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/three.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/@react-three_drei.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-three-fiber.esm-CTcl8Gyi.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=81381a39",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      }
+    ],
+    "errors400Plus": [],
+    "failedRequests": [],
+    "externalRequests": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        "status": 200,
+        "resourceType": "stylesheet",
+        "isExternal": true
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "status": 200,
+        "resourceType": "font",
+        "isExternal": true
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "status": 200,
+        "resourceType": "font",
+        "isExternal": true
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "performance": {
+    "ttfbMs": 14,
+    "domContentLoadedMs": 456,
+    "loadEventMs": 458,
+    "fcpMs": 1296,
+    "lcpMs": 7044,
+    "cls": 0.0083
+  }
+}
