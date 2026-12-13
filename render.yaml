@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: digitaleyes-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: WHATSAPP_NUMBER
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
