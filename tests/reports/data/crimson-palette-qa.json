@@ -1,0 +1,283 @@
+{
+  "timestamp": "2026-12-12T06:46:49.443Z",
+  "mode": "headed",
+  "viewports": {
+    "390x844": {
+      "overflow": {
+        "scrollWidth": 382,
+        "innerWidth": 390,
+        "hasOverflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "http400Plus": [],
+      "hero3d": {
+        "canvasCount": 1,
+        "box": {
+          "x": 20.80000114440918,
+          "y": 725.9750366210938,
+          "width": 340.80000495910645,
+          "height": 220
+        },
+        "byteLenAt0": 49433,
+        "byteLenAt180": 49898,
+        "pixelsChangedOnScroll": true,
+        "webglAvailable": true
+      },
+      "surfaces": {
+        "home": "rgb(126, 16, 13)",
+        "about": "rgb(254, 254, 254)",
+        "services": "rgb(247, 241, 241)",
+        "process": "rgb(126, 16, 13)",
+        "portfolio": "rgb(254, 254, 254)",
+        "faq": "rgb(247, 241, 241)",
+        "contact": "rgb(126, 16, 13)",
+        "header": "oklab(0.381577 0.126509 0.0683657 / 0.96)",
+        "footer": "rgb(126, 16, 13)"
+      },
+      "contrast": {
+        "totalChecked": 336,
+        "failureCount": 0,
+        "failures": [],
+        "sectionSummary": {
+          "root": {
+            "checked": 4,
+            "failures": 0,
+            "minRatio": 9.41,
+            "surfaces": [
+              "rgb(126,16,13)",
+              "rgb(94,11,9)",
+              "rgb(254,246,80)"
+            ]
+          },
+          "header": {
+            "checked": 3,
+            "failures": 0,
+            "minRatio": 9.41,
+            "surfaces": [
+              "rgb(94,11,9)",
+              "rgb(126,16,13)"
+            ]
+          },
+          "home": {
+            "checked": 30,
+            "failures": 0,
+            "minRatio": 7.86,
+            "surfaces": [
+              "rgb(126,16,13)",
+              "rgb(254,246,80)",
+              "rgb(94,11,9)"
+            ]
+          },
+          "about": {
+            "checked": 45,
+            "failures": 0,
+            "minRatio": 9.56,
+            "surfaces": [
+              "rgb(254,254,254)",
+              "rgb(126,16,13)",
+              "rgb(247,241,241)"
+            ]
+          },
+          "services": {
+            "checked": 69,
+            "failures": 0,
+            "minRatio": 9.41,
+            "surfaces": [
+              "rgb(247,241,241)",
+              "rgb(126,16,13)",
+              "rgb(254,254,254)",
+              "rgb(254,246,80)"
+            ]
+          },
+          "process": {
+            "checked": 61,
+            "failures": 0,
+            "minRatio": 7.16,
+            "surfaces": [
+              "rgb(126,16,13)",
+              "rgb(94,11,9)"
+            ]
+          },
+          "portfolio": {
+            "checked": 58,
+            "failures": 0,
+            "minRatio": 10.59,
+            "surfaces": [
+              "rgb(254,254,254)",
+              "rgb(247,241,241)",
+              "rgb(126,16,13)"
+            ]
+          },
+          "faq": {
+            "checked": 17,
+            "failures": 0,
+            "minRatio": 9.56,
+            "surfaces": [
+              "rgb(247,241,241)",
+              "rgb(126,16,13)",
+              "rgb(254,254,254)"
+            ]
+          },
+          "contact": {
+            "checked": 24,
+            "failures": 0,
+            "minRatio": 7.86,
+            "surfaces": [
+              "rgb(126,16,13)",
+              "rgb(94,11,9)",
+              "rgb(254,246,80)"
+            ]
+          },
+          "footer": {
+            "checked": 25,
+            "failures": 0,
+            "minRatio": 7.86,
+            "surfaces": [
+              "rgb(94,11,9)",
+              "rgb(126,16,13)"
+            ]
+          }
+        }
+      }
+    },
+    "1440x900": {
+      "overflow": {
+        "scrollWidth": 1432,
+        "innerWidth": 1440,
+        "hasOverflow": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "http400Plus": [],
+      "hero3d": {
+        "canvasCount": 1,
+        "box": {
+          "x": 847.4625244140625,
+          "y": 217.1999969482422,
+          "width": 483.737548828125,
+          "height": 500.00001525878906
+        },
+        "byteLenAt0": 162610,
+        "byteLenAt180": 160639,
+        "pixelsChangedOnScroll": true,
+        "webglAvailable": true
+      },
+      "surfaces": {
+        "home": "rgb(126, 16, 13)",
+        "about": "rgb(254, 254, 254)",
+        "services": "rgb(247, 241, 241)",
+        "process": "rgb(126, 16, 13)",
+        "portfolio": "rgb(254, 254, 254)",
+        "faq": "rgb(247, 241, 241)",
+        "contact": "rgb(126, 16, 13)",
+        "header": "oklab(0.381577 0.126509 0.0683657 / 0.543981)",
+        "footer": "rgb(126, 16, 13)"
+      },
+      "contrast": {
+        "totalChecked": 340,
+        "failureCount": 0,
+        "failures": [],
+        "sectionSummary": {
+          "root": {
+            "checked": 1,
+            "failures": 0,
+            "minRatio": 10.59,
+            "surfaces": [
+              "rgb(126,16,13)"
+            ]
+          },
+          "header": {
+            "checked": 11,
+            "failures": 0,
+            "minRatio": 7.86,
+            "surfaces": [
+              "rgb(94,11,9)",
+              "rgb(126,16,13)",
+              "rgb(254,246,80)"
+            ]
+          },
+          "home": {
+            "checked": 30,
+            "failures": 0,
+            "minRatio": 7.86,
+            "surfaces": [
+              "rgb(126,16,13)",
+              "rgb(254,246,80)",
+              "rgb(94,11,9)"
+            ]
+          },
+          "about": {
+            "checked": 45,
+            "failures": 0,
+            "minRatio": 9.56,
+            "surfaces": [
+              "rgb(254,254,254)",
+              "rgb(126,16,13)",
+              "rgb(247,241,241)"
+            ]
+          },
+          "services": {
+            "checked": 69,
+            "failures": 0,
+            "minRatio": 9.01,
+            "surfaces": [
+              "rgb(247,241,241)",
+              "rgb(126,16,13)",
+              "rgb(254,254,254)",
+              "rgb(254,246,80)"
+            ]
+          },
+          "process": {
+            "checked": 61,
+            "failures": 0,
+            "minRatio": 7.19,
+            "surfaces": [
+              "rgb(126,16,13)",
+              "rgb(94,11,9)"
+            ]
+          },
+          "portfolio": {
+            "checked": 57,
+            "failures": 0,
+            "minRatio": 10.59,
+            "surfaces": [
+              "rgb(254,254,254)",
+              "rgb(247,241,241)",
+              "rgb(126,16,13)"
+            ]
+          },
+          "faq": {
+            "checked": 17,
+            "failures": 0,
+            "minRatio": 9.56,
+            "surfaces": [
+              "rgb(247,241,241)",
+              "rgb(126,16,13)",
+              "rgb(254,254,254)"
+            ]
+          },
+          "contact": {
+            "checked": 24,
+            "failures": 0,
+            "minRatio": 7.86,
+            "surfaces": [
+              "rgb(126,16,13)",
+              "rgb(94,11,9)",
+              "rgb(254,246,80)"
+            ]
+          },
+          "footer": {
+            "checked": 25,
+            "failures": 0,
+            "minRatio": 7.86,
+            "surfaces": [
+              "rgb(94,11,9)",
+              "rgb(126,16,13)"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

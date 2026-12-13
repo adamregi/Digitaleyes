@@ -1,0 +1,99 @@
+{
+  "hero3dScroll": {
+    "mobile390": {
+      "width": 348,
+      "height": 250,
+      "stickyVisibleAt0": null,
+      "scrollYAfterScroll": 320,
+      "canvasBufferChangedOnScroll": true,
+      "beforeBytes": 46220,
+      "afterBytes": 47702
+    },
+    "desktop1440": {
+      "width": 483,
+      "height": 520,
+      "scrollYAfterScroll": 213,
+      "canvasBufferChangedOnScroll": true,
+      "beforeBytes": 147615,
+      "afterBytes": 144799
+    }
+  },
+  "contrastBySection": {
+    "root": {
+      "checked": 1,
+      "passed": 1,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 17.01
+    },
+    "header": {
+      "checked": 11,
+      "passed": 11,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 7.38
+    },
+    "home": {
+      "checked": 16,
+      "passed": 16,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 7.38
+    },
+    "about": {
+      "checked": 42,
+      "passed": 42,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 5.03
+    },
+    "services": {
+      "checked": 75,
+      "passed": 75,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 4.56
+    },
+    "process": {
+      "checked": 54,
+      "passed": 54,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 7.3
+    },
+    "portfolio": {
+      "checked": 57,
+      "passed": 57,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 5.03
+    },
+    "faq": {
+      "checked": 17,
+      "passed": 17,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 4.56
+    },
+    "contact": {
+      "checked": 20,
+      "passed": 20,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 7.38
+    },
+    "footer": {
+      "checked": 18,
+      "passed": 18,
+      "failed": 0,
+      "failures": [],
+      "minRatio": 10.54
+    }
+  },
+  "screenshots": [
+    "redesign_mobile_hero_390x844.png",
+    "redesign_mobile_services_390x844.png",
+    "redesign_desktop_hero_1440x900.png",
+    "redesign_desktop_about_1440x900.png"
+  ]
+}

@@ -179,7 +179,15 @@ describe('Typography, Color Contrast, Assets, Network & Performance Audit', () =
     assert.equal(auditData.pageErrors.length, 0, `Uncaught page errors: ${auditData.pageErrors.join('; ')}`);
     assert.equal(auditData.network.errors400Plus.length, 0, `HTTP >=400 errors: ${JSON.stringify(auditData.network.errors400Plus)}`);
     assert.equal(auditData.assets.brokenImgs.length, 0, 'No broken <img> elements');
-    assert.ok(auditData.typography.loadedFonts.length > 0, 'Google Fonts (Inter/Space Grotesk) should load');
+    assert.ok(auditData.typography.loadedFonts.length > 0, 'Google Fonts (Plus Jakarta Sans / Inter) should load');
+    assert.ok(
+      auditData.typography.loadedFonts.some((f) => f.family.includes('Plus Jakarta Sans')),
+      'Plus Jakarta Sans display font must be loaded'
+    );
+    assert.ok(
+      auditData.typography.loadedFonts.some((f) => f.family.includes('Inter')),
+      'Inter body font must be loaded'
+    );
     assert.equal(
       externalHdrRequests.length,
       0,
@@ -223,7 +231,7 @@ describe('Typography, Color Contrast, Assets, Network & Performance Audit', () =
           if (bg && bg.a > 0) layers.unshift(bg);
           curr = curr.parentElement;
         }
-        let result = { r: 11, g: 20, b: 38, a: 1 }; // #0B1426 base
+        let result = { r: 8, g: 7, b: 11, a: 1 }; // #08070B Obsidian base
         for (const layer of layers) {
           result = composite(layer, result);
         }

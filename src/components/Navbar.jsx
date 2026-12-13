@@ -1,14 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
+import { MagneticButton } from './MotionPrimitives';
+import { MOTION } from '../constants/motion';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '#about', num: '01' },
+  { label: 'Services', href: '#services', num: '02' },
+  { label: 'Process', href: '#process', num: '03' },
+  { label: 'Portfolio', href: '#portfolio', num: '04' },
+  { label: 'FAQ', href: '#faq', num: '05' },
+  { label: 'Contact', href: '#contact', num: '06' },
 ];
 
 export default function Navbar({ onMobileOpenChange }) {
@@ -16,6 +19,7 @@ export default function Navbar({ onMobileOpenChange }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef(null);
   const toggleBtnRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     onMobileOpenChange?.(mobileOpen);
@@ -54,28 +58,28 @@ export default function Navbar({ onMobileOpenChange }) {
   return (
     <motion.header
       ref={headerRef}
-      initial={{ y: -24, opacity: 0 }}
+      initial={reducedMotion ? false : { y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      transition={{ duration: MOTION.durations.base, ease: MOTION.ease.framer }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0B1426]/90 backdrop-blur-xl border-b border-[#EEF2F6]/15 py-3.5'
-          : 'bg-transparent py-5'
+        scrolled || mobileOpen
+          ? 'bg-[#08070B]/95 backdrop-blur-md border-b border-[#2A2738] py-3'
+          : 'bg-transparent py-4 sm:py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 flex items-center justify-between">
+      <div className="fluid-container flex items-center justify-between">
         <a
           href="#"
-          className="flex items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-4 rounded-lg"
+          className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-4 rounded-lg"
         >
-          <span className="w-9 h-9 rounded-lg bg-[#3DF5A6] flex items-center justify-center font-display font-bold text-[#0B1426] text-sm tracking-tight shadow-[0_0_20px_rgba(61,245,166,0.45)] group-hover:scale-105 transition-transform">
+          <span className="w-9 h-9 rounded-lg bg-[#111017] border border-[#F32E35] flex items-center justify-center font-display font-bold text-[#FEFEFE] text-sm tracking-tight group-hover:border-[#4E50DE] transition-colors">
             DE
           </span>
           <div className="leading-tight">
-            <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[#EEF2F6] block">
-              DIGITAL EYES<span className="text-[#3DF5A6]">.</span>
+            <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[#FEFEFE] block">
+              DIGITAL EYES<span className="text-[#F32E35]">.</span>
             </span>
-            <span className="text-[10px] tracking-widest uppercase text-[#EEF2F6]/75 hidden sm:block">
+            <span className="text-[10px] tracking-[0.16em] uppercase text-[#B4B2C2] hidden sm:block">
               See Beyond. Grow Beyond.
             </span>
           </div>
@@ -86,7 +90,7 @@ export default function Navbar({ onMobileOpenChange }) {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-[#EEF2F6]/85 hover:text-[#3DF5A6] transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-[#3DF5A6] hover:after:w-full after:transition-all after:duration-300 focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-4 rounded-sm"
+              className="text-sm font-medium text-[#B4B2C2] hover:text-[#FEFEFE] transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-[#F32E35] hover:after:w-full after:transition-all after:duration-300 focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-4 rounded-sm"
             >
               {link.label}
             </a>
@@ -94,55 +98,85 @@ export default function Navbar({ onMobileOpenChange }) {
         </nav>
 
         <div className="hidden lg:flex items-center gap-4">
-          <a
+          <MagneticButton
+            as="a"
+            variant="primary"
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#3DF5A6] hover:bg-[#5CF7B4] text-[#0B1426] text-sm font-semibold transition-all shadow-[0_0_20px_rgba(61,245,166,0.38)] hover:shadow-[0_0_28px_rgba(61,245,166,0.62)] focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2"
           >
-            <MessageCircle className="w-4 h-4" />
-            Let&apos;s Talk on WhatsApp
-          </a>
+            <MessageCircle className="w-4 h-4 shrink-0" />
+            <span>Let&apos;s Talk on WhatsApp</span>
+          </MagneticButton>
         </div>
 
+        {/* Morphing 2-Line Architectural Hamburger Button (44x44 tap target) */}
         <button
           ref={toggleBtnRef}
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden p-2 text-[#EEF2F6]/85 hover:text-[#EEF2F6] focus-visible:outline-2 focus-visible:outline-[#3DF5A6] rounded-lg"
+          className="lg:hidden w-11 h-11 -mr-2 flex flex-col items-center justify-center gap-1.5 text-[#FEFEFE] focus-visible:outline-2 focus-visible:outline-[#4E50DE] rounded-lg cursor-pointer"
           aria-label="Toggle Menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <span
+            className={`w-6 h-[1.5px] bg-[#FEFEFE] transition-transform duration-300 origin-center ${
+              mobileOpen ? 'translate-y-[4px] rotate-45' : ''
+            }`}
+          />
+          <span
+            className={`w-6 h-[1.5px] bg-[#F32E35] transition-transform duration-300 origin-center ${
+              mobileOpen ? '-translate-y-[3.5px] -rotate-45 bg-[#FEFEFE]' : ''
+            }`}
+          />
         </button>
       </div>
 
+      {/* Composed Full-Screen Editorial Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden overflow-hidden bg-[#0B1426]/95 backdrop-blur-xl border-b border-[#EEF2F6]/15 px-5 sm:px-6 py-4 space-y-3"
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: reducedMotion ? 0 : MOTION.durations.fast, ease: MOTION.ease.framer }}
+            className="lg:hidden overflow-hidden bg-[#08070B] border-t border-[#2A2738]"
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block py-2 text-base text-[#EEF2F6]/85 hover:text-[#3DF5A6]"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center w-full gap-1.5 px-4 py-2.5 rounded-full bg-[#3DF5A6] hover:bg-[#5CF7B4] text-[#0B1426] text-sm font-semibold"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Let&apos;s Talk on WhatsApp
-            </a>
+            <div className="px-5 py-6 flex flex-col justify-between min-h-[calc(100dvh-68px)] max-h-[calc(100dvh-68px)] overflow-y-auto">
+              <div className="divide-y divide-[#2A2738] border-b border-[#2A2738]">
+                {navLinks.map((link, idx) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    initial={reducedMotion ? false : { x: -12, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ duration: MOTION.durations.fast, delay: reducedMotion ? 0 : idx * MOTION.stagger.tight }}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between py-4 min-h-[52px] text-lg font-display font-semibold text-[#FEFEFE] active:text-[#F32E35] transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    <span className="text-xs font-medium text-[#8B8DF2] tabular-nums">
+                      {link.num}
+                    </span>
+                  </motion.a>
+                ))}
+              </div>
+
+              <div className="pt-6 pb-4 space-y-4">
+                <p className="text-xs text-[#B4B2C2]">
+                  Serving Chennai, Coimbatore &amp; Across Tamil Nadu.
+                </p>
+                <a
+                  href="#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-primary-gradient inline-flex items-center justify-center w-full gap-2 px-5 py-3.5 rounded-lg text-sm font-semibold"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>Let&apos;s Talk on WhatsApp</span>
+                </a>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

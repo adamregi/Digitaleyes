@@ -1,0 +1,639 @@
+- generic [ref=e3]:
+  - link "Skip to main content" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "DE DIGITAL EYES. See Beyond. Grow Beyond." [ref=e7] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e8]: DE
+        - generic [ref=e9]:
+          - generic [ref=e10]: DIGITAL EYES.
+          - generic [ref=e11]: See Beyond. Grow Beyond.
+      - navigation [ref=e12]:
+        - link "About" [ref=e13] [cursor=pointer]:
+          - /url: "#about"
+        - link "Services" [ref=e14] [cursor=pointer]:
+          - /url: "#services"
+        - link "Process" [ref=e15] [cursor=pointer]:
+          - /url: "#process"
+        - link "Portfolio" [ref=e16] [cursor=pointer]:
+          - /url: "#portfolio"
+        - link "FAQ" [ref=e17] [cursor=pointer]:
+          - /url: "#faq"
+        - link "Contact" [ref=e18] [cursor=pointer]:
+          - /url: "#contact"
+      - link "Let's Talk on WhatsApp" [ref=e20] [cursor=pointer]:
+        - /url: "#contact"
+  - main [ref=e23]:
+    - generic [ref=e24]:
+      - generic [ref=e27]:
+        - paragraph [ref=e28]: Your Dedicated Digital Growth Partner
+        - heading "You Run Your Business. We Grow It Digitally." [level=1] [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]: You
+            - generic [ref=e34]: Run
+            - generic [ref=e37]: Your
+            - generic [ref=e40]: Business.
+          - text: We Grow It Digitally.
+        - paragraph [ref=e43]:
+          - text: Build a stronger brand, reach the right customers and generate quality leads with
+          - strong [ref=e44]: Digital Eyes
+          - text: . We bring strategy, creativity and technology together to help your business grow in the digital world.
+        - paragraph [ref=e45]: One Team. Complete Digital Solutions.
+        - generic [ref=e46]:
+          - link "Let's Talk on WhatsApp" [ref=e47] [cursor=pointer]:
+            - /url: "#contact"
+          - link "Explore Our Services" [ref=e50] [cursor=pointer]:
+            - /url: "#services"
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e56]: 13+
+              - generic [ref=e57]: Digital Capabilities
+            - generic [ref=e58]:
+              - generic [ref=e59]: 360°
+              - generic [ref=e60]: Strategy to Execution
+            - generic [ref=e61]:
+              - generic [ref=e62]: TN
+              - generic [ref=e63]: Chennai & Coimbatore
+          - generic [ref=e64]: Serving Chennai, Coimbatore & Across Tamil Nadu.
+      - generic [ref=e82]:
+        - generic [ref=e83]: Local SEO & Google Business Profile
+        - generic [ref=e85]: Search Engine Optimisation (SEO)
+        - generic [ref=e87]: Meta Ads – Facebook & Instagram Advertising
+        - generic [ref=e89]: Google Ads
+        - generic [ref=e91]: Social Media Management
+        - generic [ref=e93]: Website Design & Development
+        - generic [ref=e95]: E-commerce Website Development
+        - generic [ref=e97]: Lead Generation
+        - generic [ref=e99]: Video Editing & AI Video Creation
+        - generic [ref=e101]: Personal Branding
+        - generic [ref=e103]: Graphic Design
+        - generic [ref=e105]: AI Chatbot and AI Agent for Business Support
+        - generic [ref=e107]: Mobile App Development
+    - generic [ref=e110]:
+      - generic [ref=e111]:
+        - generic [ref=e112]:
+          - paragraph [ref=e113]: About Us
+          - heading "More Than an Agency. Your Digital Growth Team." [level=2] [ref=e114]
+          - paragraph [ref=e116]: Finding the right digital marketing team shouldn't be a challenge.
+          - link "Get to Know Us" [ref=e118] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e121]:
+          - generic [ref=e122]:
+            - paragraph [ref=e123]:
+              - strong [ref=e124]: Digital Eyes
+              - text: is a full-service digital marketing agency dedicated to helping businesses establish a powerful online presence, connect with the right audience and unlock new growth opportunities.
+            - paragraph [ref=e125]: We understand that business owners often struggle to find reliable marketing professionals, manage multiple freelancers and achieve meaningful results from their digital investments.
+            - paragraph [ref=e126]: That's why we bring everything your business needs under one roof. From strategic marketing and performance advertising to website development, creative design and AI-powered content, we provide customised solutions aligned with your business goals.
+            - paragraph [ref=e127]:
+              - text: Whether you're a startup, a growing business or an established brand, we work as an extension of your team.
+              - generic [ref=e128]:
+                - generic [ref=e129]: You
+                - generic [ref=e131]: focus
+                - generic [ref=e133]: "on"
+                - generic [ref=e135]: running
+                - generic [ref=e137]: your
+                - generic [ref=e139]: business.
+                - generic [ref=e141]: We'll
+                - generic [ref=e143]: focus
+                - generic [ref=e145]: "on"
+                - generic [ref=e147]: your
+                - generic [ref=e149]: digital
+                - generic [ref=e151]: growth.
+          - generic [ref=e153]:
+            - generic [ref=e154]:
+              - heading "Great Business. Struggling With Digital Marketing?" [level=3] [ref=e155]:
+                - generic [ref=e156]:
+                  - generic [ref=e157]: Great
+                  - generic [ref=e160]: Business.
+                  - generic [ref=e163]: Struggling
+                  - generic [ref=e166]: With
+                  - generic [ref=e169]: Digital
+                  - generic [ref=e172]: Marketing?
+              - paragraph [ref=e175]: Running a business is already a full-time responsibility. Managing your digital marketing shouldn't become another challenge.
+            - generic [ref=e176]:
+              - button "Struggling to find a reliable digital marketing team? One dedicated team accountable for strategy, execution, and reporting." [pressed] [ref=e177] [cursor=pointer]:
+                - generic [ref=e179]:
+                  - generic [ref=e180]: Struggling to find a reliable digital marketing team?
+                  - generic [ref=e181]: One dedicated team accountable for strategy, execution, and reporting.
+              - button "Spending money on advertisements without getting quality leads?" [ref=e188] [cursor=pointer]
+              - button "Not getting enough visibility on Google?" [ref=e194] [cursor=pointer]
+              - button "Finding it difficult to manage social media consistently?" [ref=e200] [cursor=pointer]
+              - button "Having a website that doesn't generate enquiries?" [ref=e206] [cursor=pointer]
+              - button "Tired of coordinating with multiple freelancers?" [ref=e212] [cursor=pointer]
+              - button "Unsure which digital marketing strategy works for your business?" [ref=e218] [cursor=pointer]
+            - generic [ref=e224]:
+              - paragraph [ref=e225]: One reliable team. One clear strategy. Complete digital marketing support.
+              - link "Let's Solve Your Marketing Challenges" [ref=e226] [cursor=pointer]:
+                - /url: "#contact"
+      - generic [ref=e229]:
+        - generic [ref=e230]:
+          - generic [ref=e231]: "01"
+          - heading "Our Mission" [level=3] [ref=e232]
+          - paragraph [ref=e233]: To empower businesses with reliable, creative and performance-focused digital marketing solutions that simplify their journey towards online growth.
+        - generic [ref=e234]:
+          - generic [ref=e235]: "02"
+          - heading "Our Vision" [level=3] [ref=e236]
+          - paragraph [ref=e237]: To become a trusted digital growth partner for businesses across Tamil Nadu and beyond, helping brands unlock their full digital potential through creativity, technology and strategic marketing.
+        - generic [ref=e238]:
+          - generic [ref=e239]:
+            - generic [ref=e240]: "03"
+            - heading "Our Philosophy" [level=3] [ref=e241]
+          - paragraph [ref=e242]: Digital marketing is not just about being seen. It's about being discovered by the right people, building meaningful connections and creating opportunities for business growth. We believe in creativity with purpose, strategies backed by data and partnerships built on trust.
+    - generic [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - paragraph [ref=e248]: Our Services
+          - heading "Everything You Need to Grow Digitally." [level=2] [ref=e249]:
+            - generic [ref=e250]:
+              - generic [ref=e251]: Everything
+              - generic [ref=e254]: You
+              - generic [ref=e257]: Need
+              - generic [ref=e260]: to
+            - text: Grow Digitally.
+          - paragraph [ref=e264]:
+            - generic [ref=e265]:
+              - generic [ref=e266]: Powerful
+              - generic [ref=e268]: strategies.
+              - generic [ref=e270]: Creative
+              - generic [ref=e272]: solutions.
+              - generic [ref=e274]: Meaningful
+              - generic [ref=e276]: results.
+            - text: Discover our complete range of digital marketing services designed to strengthen your brand, increase visibility and generate business opportunities.
+        - generic [ref=e278]:
+          - generic [ref=e279]:
+            - generic [ref=e280]: 13 Specialised Services
+            - paragraph [ref=e281]: Choose a single capability or combine multiple channels into one unified growth engine.
+          - link "Find the Right Solution" [ref=e282] [cursor=pointer]:
+            - /url: "#contact"
+      - generic [ref=e285]:
+        - tablist "Filter services by category" [ref=e286]:
+          - tab "All (13)" [selected] [ref=e287] [cursor=pointer]
+          - tab "Growth & Ads" [ref=e288] [cursor=pointer]
+          - tab "Web & Mobile" [ref=e289] [cursor=pointer]
+          - tab "Branding & Video" [ref=e290] [cursor=pointer]
+          - tab "AI & Automation" [ref=e291] [cursor=pointer]
+        - generic [ref=e292]:
+          - generic [ref=e293]: Scroll to explore
+          - generic [ref=e298]: 01 / 13
+      - tabpanel "All services" [ref=e301]:
+        - generic [ref=e302]:
+          - generic [ref=e303]:
+            - generic [ref=e304]:
+              - generic [ref=e305]:
+                - generic [ref=e306]: "01"
+                - generic [ref=e312]: Growth & Ads
+              - heading "Local SEO & Google Business Profile" [level=3] [ref=e313]
+              - paragraph [ref=e314]: Be visible where your customers are searching. Improve your local search visibility, strengthen your Google Business Profile and attract more relevant local enquiries.
+            - link "Find the Right Solution" [ref=e316] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e320]:
+            - generic [ref=e321]:
+              - generic [ref=e322]:
+                - generic [ref=e323]: "02"
+                - generic [ref=e329]: Growth & Ads
+              - heading "Search Engine Optimisation (SEO)" [level=3] [ref=e330]
+              - paragraph [ref=e331]: Get discovered by the right audience. Our strategic SEO solutions help improve search engine visibility, attract organic traffic and build long-term online authority.
+            - link "Find the Right Solution" [ref=e333] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e337]:
+            - generic [ref=e338]:
+              - generic [ref=e339]:
+                - generic [ref=e340]: "03"
+                - generic [ref=e346]: Growth & Ads
+              - heading "Meta Ads – Facebook & Instagram Advertising" [level=3] [ref=e347]
+              - paragraph [ref=e348]: Turn scrolling into business opportunities. Reach your ideal customers with targeted advertising campaigns, compelling creatives and performance-focused strategies designed to generate quality leads.
+            - link "Find the Right Solution" [ref=e350] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e354]:
+            - generic [ref=e355]:
+              - generic [ref=e356]:
+                - generic [ref=e357]: "04"
+                - generic [ref=e366]: Growth & Ads
+              - heading "Google Ads" [level=3] [ref=e367]
+              - paragraph [ref=e368]: Connect with customers actively searching for your products and services. We create and optimise targeted Google Ads campaigns to maximise the value of your advertising investment.
+            - link "Find the Right Solution" [ref=e370] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e374]:
+            - generic [ref=e375]:
+              - generic [ref=e376]:
+                - generic [ref=e377]: "05"
+                - generic [ref=e386]: Branding & Video
+              - heading "Social Media Management" [level=3] [ref=e387]
+              - paragraph [ref=e388]: Build a brand that people remember. From content planning and creative design to publishing and audience engagement, we help your business maintain a strong and consistent social media presence.
+            - link "Find the Right Solution" [ref=e390] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e394]:
+            - generic [ref=e395]:
+              - generic [ref=e396]:
+                - generic [ref=e397]: "06"
+                - generic [ref=e404]: Web & Mobile
+              - heading "Website Design & Development" [level=3] [ref=e405]
+              - paragraph [ref=e406]: Your website is your digital first impression. We create modern, responsive, user-friendly and conversion-focused websites that represent your brand and encourage visitors to take action.
+            - link "Find the Right Solution" [ref=e408] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e412]:
+            - generic [ref=e413]:
+              - generic [ref=e414]:
+                - generic [ref=e415]: "07"
+                - generic [ref=e421]: Web & Mobile
+              - heading "E-commerce Website Development" [level=3] [ref=e422]
+              - paragraph [ref=e423]: Transform your business into an online shopping destination. We develop professional e-commerce websites with seamless navigation, engaging product displays and user-friendly shopping experiences.
+            - link "Find the Right Solution" [ref=e425] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e429]:
+            - generic [ref=e430]:
+              - generic [ref=e431]:
+                - generic [ref=e432]: "08"
+                - generic [ref=e439]: Growth & Ads
+              - heading "Lead Generation" [level=3] [ref=e440]
+              - paragraph [ref=e441]: More than just leads — meaningful business opportunities. We combine targeted advertising, optimised lead forms and conversion-focused strategies to connect your business with relevant potential customers.
+            - link "Find the Right Solution" [ref=e443] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e447]:
+            - generic [ref=e448]:
+              - generic [ref=e449]:
+                - generic [ref=e450]: "09"
+                - generic [ref=e456]: Branding & Video
+              - heading "Video Editing & AI Video Creation" [level=3] [ref=e457]
+              - paragraph [ref=e458]: Bring your brand to life through powerful visual storytelling. From engaging social media reels and promotional videos to cinematic AI-generated commercials, we create content designed to capture attention.
+            - link "Find the Right Solution" [ref=e460] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e464]:
+            - generic [ref=e465]:
+              - generic [ref=e466]:
+                - generic [ref=e467]: "10"
+                - generic [ref=e474]: Branding & Video
+              - heading "Personal Branding" [level=3] [ref=e475]
+              - paragraph [ref=e476]: Turn your expertise into a powerful personal brand. We help entrepreneurs, professionals and business leaders establish credibility, build authority and connect with their target audience through strategic content.
+            - link "Find the Right Solution" [ref=e478] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e482]:
+            - generic [ref=e483]:
+              - generic [ref=e484]:
+                - generic [ref=e485]: "11"
+                - generic [ref=e494]: Branding & Video
+              - heading "Graphic Design" [level=3] [ref=e495]
+              - paragraph [ref=e496]: Make your brand impossible to overlook. We create professional social media creatives, promotional posters, advertising designs and compelling visual content that reflects your brand identity.
+            - link "Find the Right Solution" [ref=e498] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e502]:
+            - generic [ref=e503]:
+              - generic [ref=e504]:
+                - generic [ref=e505]: "12"
+                - generic [ref=e511]: AI & Automation
+              - heading "AI Chatbot and AI Agent for Business Support" [level=3] [ref=e512]
+              - paragraph [ref=e513]: 24/7 custom-trained AI chatbots and autonomous agents integrated into your website and WhatsApp to qualify leads, answer queries, and automate customer support.
+            - link "Find the Right Solution" [ref=e515] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e519]:
+            - generic [ref=e520]:
+              - generic [ref=e521]:
+                - generic [ref=e522]: "13"
+                - generic [ref=e527]: Web & Mobile
+              - heading "Mobile App Development" [level=3] [ref=e528]
+              - paragraph [ref=e529]: High-performance iOS and Android mobile applications engineered with intuitive UX, seamless API integrations, and scalable architecture for growing businesses.
+            - link "Find the Right Solution" [ref=e531] [cursor=pointer]:
+              - /url: "#contact"
+    - generic [ref=e536]:
+      - generic [ref=e537]:
+        - generic [ref=e538]:
+          - paragraph [ref=e539]: Why Choose Digital Eyes?
+          - heading "One Team. Endless Possibilities." [level=2] [ref=e540]
+          - paragraph [ref=e542]:
+            - generic [ref=e543]:
+              - generic [ref=e544]: We
+              - generic [ref=e546]: don't
+              - generic [ref=e548]: just
+              - generic [ref=e550]: offer
+              - generic [ref=e552]: digital
+              - generic [ref=e554]: marketing
+              - generic [ref=e556]: services.
+              - generic [ref=e558]: We
+              - generic [ref=e560]: work
+              - generic [ref=e562]: towards
+              - generic [ref=e564]: becoming
+              - generic [ref=e566]: a
+              - generic [ref=e568]: reliable
+              - generic [ref=e570]: growth
+              - generic [ref=e572]: partner
+              - generic [ref=e574]: for
+              - generic [ref=e576]: your
+              - generic [ref=e578]: business.
+        - generic [ref=e580]:
+          - generic [ref=e581]:
+            - generic [ref=e582]: "01"
+            - heading "Your Extended Digital Marketing Team" [level=3] [ref=e583]
+            - paragraph [ref=e584]: Get professional digital marketing support without the complexity of hiring and managing an entire in-house marketing team.
+          - generic [ref=e585]:
+            - generic [ref=e586]: "02"
+            - heading "Complete Digital Solutions" [level=3] [ref=e587]
+            - paragraph [ref=e588]: From branding and website development to SEO, paid advertising and creative content, everything your business needs is available under one roof.
+          - generic [ref=e589]:
+            - generic [ref=e590]: "03"
+            - heading "Customised Marketing Strategies" [level=3] [ref=e591]
+            - paragraph [ref=e592]: Every business is different. We create marketing strategies based on your business objectives, target audience, industry and budget.
+          - generic [ref=e593]:
+            - generic [ref=e594]: "04"
+            - heading "Quality Over Quantity" [level=3] [ref=e595]
+            - paragraph [ref=e596]: We focus on relevant audiences, meaningful engagement and quality enquiries rather than simply increasing numbers.
+          - generic [ref=e597]:
+            - generic [ref=e598]: "05"
+            - heading "Creativity Meets Technology" [level=3] [ref=e599]
+            - paragraph [ref=e600]: We combine innovative thinking, modern marketing tools, AI-powered content creation and data-driven strategies to help your brand stand out.
+          - generic [ref=e601]:
+            - generic [ref=e602]: "06"
+            - heading "Transparent Communication" [level=3] [ref=e603]
+            - paragraph [ref=e604]: We believe in clear communication, performance insights and collaborative working relationships throughout your digital marketing journey.
+          - generic [ref=e605]:
+            - generic [ref=e606]: "07"
+            - heading "Local Market Understanding" [level=3] [ref=e607]
+            - paragraph [ref=e608]: With a focus on Chennai, Coimbatore and Tamil Nadu, we develop marketing strategies that connect businesses with their relevant audiences.
+          - generic [ref=e609]:
+            - generic [ref=e610]: "08"
+            - heading "Growth-Focused Approach" [level=3] [ref=e611]
+            - paragraph [ref=e612]: Every campaign, creative and strategy is developed with your business objectives in mind.
+      - generic [ref=e613]:
+        - generic [ref=e614]:
+          - paragraph [ref=e615]: Our Working Process
+          - heading "From Vision to Results." [level=2] [ref=e616]:
+            - generic [ref=e617]:
+              - generic [ref=e618]: From
+              - generic [ref=e621]: Vision
+              - generic [ref=e624]: to
+              - generic [ref=e627]: Results.
+          - paragraph [ref=e630]: A simple, structured and strategic approach to digital marketing.
+        - generic [ref=e633]:
+          - generic [ref=e636]:
+            - generic [ref=e637]: 01 — Discover
+            - paragraph [ref=e638]: We understand your business, target audience, competitors, challenges and growth opportunities.
+          - generic [ref=e641]:
+            - generic [ref=e642]: 02 — Strategise
+            - paragraph [ref=e643]: We develop a customised digital marketing roadmap aligned with your business objectives and budget.
+          - generic [ref=e646]:
+            - generic [ref=e647]: 03 — Create
+            - paragraph [ref=e648]: We bring your strategy to life through engaging content, creative designs, websites and advertising campaigns.
+          - generic [ref=e651]:
+            - generic [ref=e652]: 04 — Execute
+            - paragraph [ref=e653]: We implement your digital marketing strategy across the most relevant platforms to connect with your audience.
+          - generic [ref=e656]:
+            - generic [ref=e657]: 05 — Analyse & Optimise
+            - paragraph [ref=e658]: We monitor performance, identify opportunities and continuously refine our strategies to support your business growth.
+    - generic [ref=e660]:
+      - generic [ref=e661]:
+        - generic [ref=e663]:
+          - paragraph [ref=e664]: Industries We Serve
+          - heading "Different Industries. One Growth Mindset." [level=2] [ref=e665]:
+            - generic [ref=e666]:
+              - generic [ref=e667]: Different
+              - generic [ref=e670]: Industries.
+              - generic [ref=e673]: One
+              - generic [ref=e676]: Growth
+              - generic [ref=e679]: Mindset.
+          - paragraph [ref=e682]: Every business has unique challenges, audiences and opportunities. Our digital marketing solutions are tailored to the needs of your industry.
+        - generic [ref=e684]:
+          - generic [ref=e685]: Healthcare & Physiotherapy Clinics
+          - generic [ref=e687]: Dental Clinics
+          - generic [ref=e689]: Construction Companies
+          - generic [ref=e691]: Real Estate
+          - generic [ref=e693]: Interior Designers
+          - generic [ref=e695]: Tiles & Retail Showrooms
+          - generic [ref=e697]: Travel & Tourism
+          - generic [ref=e699]: Wedding & Photography
+          - generic [ref=e701]: Education & Training
+          - generic [ref=e703]: E-commerce Brands
+          - generic [ref=e705]: Local Service Businesses
+          - generic [ref=e707]: Food & Hospitality
+          - generic [ref=e709]: Fashion & Lifestyle
+          - generic [ref=e711]: Startups & Small Businesses
+          - generic [ref=e713]: Professional Services
+        - generic [ref=e715]:
+          - generic [ref=e716]: Healthcare & Physiotherapy Clinics
+          - generic [ref=e717]: Dental Clinics
+          - generic [ref=e718]: Construction Companies
+          - generic [ref=e719]: Real Estate
+          - generic [ref=e720]: Interior Designers
+          - generic [ref=e721]: Tiles & Retail Showrooms
+          - generic [ref=e722]: Travel & Tourism
+          - generic [ref=e723]: Wedding & Photography
+          - generic [ref=e724]: Education & Training
+          - generic [ref=e725]: E-commerce Brands
+          - generic [ref=e726]: Local Service Businesses
+          - generic [ref=e727]: Food & Hospitality
+          - generic [ref=e728]: Fashion & Lifestyle
+          - generic [ref=e729]: Startups & Small Businesses
+          - generic [ref=e730]: Professional Services
+        - generic [ref=e731]:
+          - paragraph [ref=e732]: No matter your industry, we're ready to explore new digital opportunities for your business.
+          - link "Discuss Your Business" [ref=e733] [cursor=pointer]:
+            - /url: "#contact"
+      - generic [ref=e736]:
+        - generic [ref=e737]:
+          - paragraph [ref=e738]: Our Portfolio
+          - heading "Ideas in Action. Strategies With Purpose." [level=2] [ref=e739]
+          - paragraph [ref=e741]: Explore how we bring creativity, strategy and technology together to solve real business challenges. From building brand visibility and generating enquiries to developing websites and creating cinematic AI-powered content, every project is built around a clear business objective.
+        - generic [ref=e742]:
+          - link "01 Paid Media & ROI Performance Marketing Campaigns" [ref=e743] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e744]:
+              - generic [ref=e745]:
+                - generic [ref=e746]: "01"
+                - generic [ref=e747]: Paid Media & ROI
+              - heading "Performance Marketing Campaigns" [level=3] [ref=e748]
+          - link "02 Maps & Search Local SEO & Google Rankings" [ref=e753] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e754]:
+              - generic [ref=e755]:
+                - generic [ref=e756]: "02"
+                - generic [ref=e757]: Maps & Search
+              - heading "Local SEO & Google Rankings" [level=3] [ref=e758]
+          - link "03 Web Engineering Website Design & Development" [ref=e763] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e764]:
+              - generic [ref=e765]:
+                - generic [ref=e766]: "03"
+                - generic [ref=e767]: Web Engineering
+              - heading "Website Design & Development" [level=3] [ref=e768]
+          - link "04 Brand Presence Social Media Management" [ref=e773] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e774]:
+              - generic [ref=e775]:
+                - generic [ref=e776]: "04"
+                - generic [ref=e777]: Brand Presence
+              - heading "Social Media Management" [level=3] [ref=e778]
+          - link "05 Visual Identity Creative Graphic Designs" [ref=e783] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e784]:
+              - generic [ref=e785]:
+                - generic [ref=e786]: "05"
+                - generic [ref=e787]: Visual Identity
+              - heading "Creative Graphic Designs" [level=3] [ref=e788]
+          - link "06 AI Production AI Video Commercials" [ref=e793] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e794]:
+              - generic [ref=e795]:
+                - generic [ref=e796]: "06"
+                - generic [ref=e797]: AI Production
+              - heading "AI Video Commercials" [level=3] [ref=e798]
+          - link "07 Conversion Funnel Lead Generation Campaigns" [ref=e803] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e804]:
+              - generic [ref=e805]:
+                - generic [ref=e806]: "07"
+                - generic [ref=e807]: Conversion Funnel
+              - heading "Lead Generation Campaigns" [level=3] [ref=e808]
+          - link "08 Executive Authority Personal Branding" [ref=e813] [cursor=pointer]:
+            - /url: "#contact"
+            - generic [ref=e814]:
+              - generic [ref=e815]:
+                - generic [ref=e816]: "08"
+                - generic [ref=e817]: Executive Authority
+              - heading "Personal Branding" [level=3] [ref=e818]
+        - link "Explore Our Portfolio" [ref=e823] [cursor=pointer]:
+          - /url: "#contact"
+    - generic [ref=e828]:
+      - generic [ref=e829]:
+        - paragraph [ref=e830]: FAQ
+        - heading "Frequently Asked Questions" [level=2] [ref=e831]:
+          - generic [ref=e832]:
+            - generic [ref=e833]: Frequently
+            - generic [ref=e836]: Asked
+            - generic [ref=e839]: Questions
+        - paragraph [ref=e843]: Clear answers about our digital marketing workflow, pricing, timelines, and how we partner with businesses across Tamil Nadu.
+        - link "Ask Your Question" [ref=e845] [cursor=pointer]:
+          - /url: "#contact"
+      - generic [ref=e848]:
+        - generic [ref=e849]:
+          - button "What is Digital Eyes?" [expanded] [ref=e850] [cursor=pointer]
+          - region "What is Digital Eyes?" [ref=e854]:
+            - paragraph [ref=e855]: Digital Eyes is a full-service digital marketing agency offering SEO, local SEO, Meta Ads, Google Ads, social media management, website development, lead generation, graphic design, personal branding and AI video creation services.
+        - button "Can Digital Eyes manage my entire digital marketing?" [ref=e857] [cursor=pointer]
+        - button "Do you work with small businesses and startups?" [ref=e862] [cursor=pointer]
+        - button "Which locations do you serve?" [ref=e867] [cursor=pointer]
+        - button "How much do your digital marketing services cost?" [ref=e872] [cursor=pointer]
+        - button "How long does it take to see results?" [ref=e877] [cursor=pointer]
+        - button "Can I choose individual digital marketing services?" [ref=e882] [cursor=pointer]
+        - button "Do you provide performance reports?" [ref=e887] [cursor=pointer]
+        - button "Do you guarantee Google rankings or sales?" [ref=e892] [cursor=pointer]
+        - button "How do I get started?" [ref=e897] [cursor=pointer]
+    - generic [ref=e902]:
+      - generic [ref=e903]:
+        - paragraph [ref=e904]:
+          - generic [ref=e907]: Your Vision. Our Strategy. Real Growth.
+        - heading "Your Search for the Right Digital Marketing Team Ends Here." [level=2] [ref=e908]:
+          - generic [ref=e910]:
+            - generic [ref=e911]: Your
+            - generic [ref=e914]: Search
+            - generic [ref=e917]: for
+            - generic [ref=e920]: the
+            - generic [ref=e923]: Right
+            - generic [ref=e926]: Digital
+            - generic [ref=e929]: Marketing
+            - generic [ref=e932]: Team
+            - generic [ref=e935]: Ends
+            - generic [ref=e938]: Here.
+        - paragraph [ref=e941]: More Visibility. Better Connections. New Opportunities. Let's turn your business goals into a powerful digital strategy.
+      - generic [ref=e942]:
+        - generic [ref=e943]:
+          - heading "Let's Build Something Bigger Together." [level=3] [ref=e944]
+          - paragraph [ref=e945]: Have a project in mind? Looking for a reliable digital marketing team? Want to improve your online presence?
+          - generic [ref=e946]:
+            - generic [ref=e951]:
+              - generic [ref=e952]: Service Locations
+              - generic [ref=e953]: Chennai, Coimbatore & Across Tamil Nadu
+            - generic [ref=e957]:
+              - generic [ref=e958]: Phone / WhatsApp
+              - link "+91 98400 00000" [ref=e959] [cursor=pointer]:
+                - /url: tel:+919840000000
+            - generic [ref=e964]:
+              - generic [ref=e965]: Email
+              - link "hello@digitaleyes.in" [ref=e966] [cursor=pointer]:
+                - /url: mailto:hello@digitaleyes.in
+        - generic [ref=e967]:
+          - generic [ref=e968]:
+            - generic [ref=e969]:
+              - generic [ref=e970]: Your Name
+              - textbox "Your Name" [ref=e971]
+            - generic [ref=e972]:
+              - generic [ref=e973]: Service Needed
+              - combobox "Service Needed" [ref=e974]:
+                - option "Local SEO & Google Business Profile" [selected]
+                - option "Search Engine Optimisation (SEO)"
+                - option "Meta Ads – Facebook & Instagram Advertising"
+                - option "Google Ads"
+                - option "Social Media Management"
+                - option "Website Design & Development"
+                - option "E-commerce Website Development"
+                - option "Lead Generation"
+                - option "Video Editing & AI Video Creation"
+                - option "Personal Branding"
+                - option "Graphic Design"
+                - option "AI Chatbot and AI Agent for Business Support"
+                - option "Mobile App Development"
+          - generic [ref=e975]:
+            - generic [ref=e976]: Business Requirements
+            - textbox "Business Requirements" [ref=e977]:
+              - /placeholder: Tell us about your business, goals, and what you'd like to achieve...
+          - button "Get a Customised Quotation on WhatsApp" [ref=e978] [cursor=pointer]
+  - contentinfo [ref=e982]:
+    - generic [ref=e983]:
+      - generic [ref=e984]:
+        - generic [ref=e985]:
+          - generic [ref=e986]:
+            - generic [ref=e987]: DE
+            - generic [ref=e988]:
+              - generic [ref=e989]: DIGITAL EYES
+              - text: See Beyond. Grow Beyond.
+          - paragraph [ref=e990]: Your dedicated digital growth team, bringing strategy, creativity and technology together to help businesses build stronger brands, reach the right customers and grow online.
+        - generic [ref=e991]:
+          - heading "Quick Links" [level=4] [ref=e992]
+          - list [ref=e993]:
+            - listitem [ref=e994]:
+              - link "Home" [ref=e995] [cursor=pointer]:
+                - /url: "#home"
+            - listitem [ref=e996]:
+              - link "About Us" [ref=e997] [cursor=pointer]:
+                - /url: "#about"
+            - listitem [ref=e998]:
+              - link "Our Services" [ref=e999] [cursor=pointer]:
+                - /url: "#services"
+            - listitem [ref=e1000]:
+              - link "Portfolio" [ref=e1001] [cursor=pointer]:
+                - /url: "#portfolio"
+            - listitem [ref=e1002]:
+              - link "FAQ" [ref=e1003] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=e1004]:
+              - link "Contact Us" [ref=e1005] [cursor=pointer]:
+                - /url: "#contact"
+        - generic [ref=e1006]:
+          - heading "Our Services" [level=4] [ref=e1007]
+          - list [ref=e1008]:
+            - listitem [ref=e1009]: Local SEO & Google Business Profile
+            - listitem [ref=e1010]: Search Engine Optimisation
+            - listitem [ref=e1011]: Meta Ads & Google Ads
+            - listitem [ref=e1012]: Social Media Management
+            - listitem [ref=e1013]: Website & E-commerce Development
+            - listitem [ref=e1014]: Lead Generation & Personal Branding
+            - listitem [ref=e1015]: Video Editing, AI Video & Graphic Design
+        - generic [ref=e1016]:
+          - generic [ref=e1017]:
+            - heading "Service Locations" [level=4] [ref=e1018]
+            - paragraph [ref=e1019]: Chennai | Coimbatore | Tamil Nadu
+          - generic [ref=e1020]:
+            - heading "Follow Us" [level=4] [ref=e1021]
+            - generic [ref=e1022]:
+              - link "Follow Digital Eyes on Instagram" [ref=e1023] [cursor=pointer]:
+                - /url: https://www.instagram.com/digitaleyes.in/
+              - link "Follow Digital Eyes on Facebook" [ref=e1027] [cursor=pointer]:
+                - /url: https://www.facebook.com/digitaleyes.in/
+              - link "Follow Digital Eyes on LinkedIn" [ref=e1030] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/digital-eyes-in/
+              - link "Follow Digital Eyes on YouTube" [ref=e1035] [cursor=pointer]:
+                - /url: https://www.youtube.com/@digitaleyesin
+      - generic [ref=e1039]:
+        - paragraph [ref=e1040]: © 2026 Digital Eyes. All Rights Reserved.
+        - generic [ref=e1041]:
+          - button "Privacy Policy" [ref=e1042] [cursor=pointer]
+          - button "Terms & Conditions" [ref=e1043] [cursor=pointer]

@@ -14,29 +14,53 @@ export const SERVICE_OPTIONS = [
   'Mobile App Development',
 ];
 
-export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '919840000000';
+export const PUBLIC_CONTACT = {
+  phoneDisplay: '+91 98400 00000',
+  phoneHref: 'tel:+919840000000',
+  email: 'hello@digitaleyes.in',
+};
 
-export function buildWhatsAppUrl({
-  name = '',
-  service = SERVICE_OPTIONS[0],
-  message = '',
-} = {}) {
-  const cleanNumber = String(WHATSAPP_NUMBER).replace(/\D/g, '');
-  const baseIntro =
-    "Hi Digital Eyes! I'm looking for digital marketing services for my business. I'd like to discuss my requirements and get a customised quotation.";
+const ATTRIBUTION_STORAGE_KEY = 'de_lead_attribution_v1';
 
-  if (!name && !message) {
-    const quickText = `${encodeURIComponent(baseIntro)}%0A%0A*Service Interested In:* ${encodeURIComponent(
-      service
-    )}`;
-    return `https://wa.me/${cleanNumber}?text=${quickText}`;
+export function captureLeadAttribution() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const existing = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (existing) return JSON.parse(existing);
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = {
+      landingUrl: window.location.href.slice(0, 500),
+      referrer: (document.referrer || '').slice(0, 500),
+      utmSource: (params.get('utm_source') || '').slice(0, 120),
+      utmMedium: (params.get('utm_medium') || '').slice(0, 120),
+      utmCampaign: (params.get('utm_campaign') || '').slice(0, 120),
+      utmTerm: (params.get('utm_term') || '').slice(0, 120),
+      utmContent: (params.get('utm_content') || '').slice(0, 120),
+    };
+    window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(initial));
+    return initial;
+  } catch {
+    return null;
   }
-
-  const text = `${encodeURIComponent(baseIntro)}%0A%0A*Name:* ${encodeURIComponent(
-    name
-  )}%0A*Service Interested In:* ${encodeURIComponent(
-    service
-  )}%0A*Requirements:* ${encodeURIComponent(message)}`;
-  return `https://wa.me/${cleanNumber}?text=${text}`;
 }
 
+export function getLeadAttribution() {
+  if (typeof window === 'undefined') return {};
+  const base = captureLeadAttribution() || {};
+  const payload = {
+    currentUrl: window.location.href.slice(0, 500),
+  };
+  for (const key of [
+    'landingUrl',
+    'referrer',
+    'utmSource',
+    'utmMedium',
+    'utmCampaign',
+    'utmTerm',
+    'utmContent',
+  ]) {
+    if (base[key]) payload[key] = base[key];
+  }
+  return payload;
+}

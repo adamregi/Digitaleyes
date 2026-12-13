@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { SmoothSection, WavyText } from './MotionPrimitives';
+import { BlurSharpReveal, MagneticButton, SmoothSection, SplitTextReveal } from './MotionPrimitives';
+import { MOTION } from '../constants/motion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -68,17 +69,17 @@ export default function FAQ() {
     }
 
     const ctx = gsap.context(() => {
-      gsap.set(items, { opacity: 0, y: 18 });
+      gsap.set(items, { opacity: 0, y: 14 });
       ScrollTrigger.batch(items, {
-        start: 'top 92%',
+        start: MOTION.viewportStart,
         once: true,
         onEnter: (batch) => {
           gsap.to(batch, {
             opacity: 1,
             y: 0,
-            duration: 0.45,
-            stagger: 0.05,
-            ease: 'power2.out',
+            duration: MOTION.durations.base,
+            stagger: MOTION.stagger.tight,
+            ease: MOTION.ease.gsap,
             clearProps: 'transform,opacity',
           });
         },
@@ -89,43 +90,47 @@ export default function FAQ() {
   }, [reducedMotion]);
 
   return (
-    <SmoothSection id="faq" className="py-16 sm:py-24 lg:py-32 bg-[#0B1426] border-t border-[#EEF2F6]/15 overflow-x-clip">
-      <div ref={sectionRef} className="max-w-7xl mx-auto px-5 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Sticky Left Heading & CTA */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3DF5A6] block">
+    <SmoothSection id="faq" className="fluid-section bg-[#F32E35] text-[#08070B] border-t border-[#2A2738] overflow-x-clip">
+      <div ref={sectionRef} className="fluid-container">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Sticky Left Heading & CTA (Preserved 2-col on md+) */}
+          <div className="md:col-span-4 md:sticky md:top-24 space-y-4 sm:space-y-5">
+            <p className="fluid-label font-semibold uppercase text-[#08070B]">
               FAQ
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#EEF2F6] tracking-tight leading-[1.12]">
-              <WavyText text="Frequently Asked Questions" />
-            </h2>
-            <p className="text-[#EEF2F6]/80 text-base leading-relaxed">
-              Clear answers about our digital marketing workflow, pricing, timelines,
-              and how we partner with businesses across Tamil Nadu.
             </p>
+            <h2 className="font-display fluid-section-title font-bold text-[#08070B]">
+              <SplitTextReveal text="Frequently Asked Questions" />
+            </h2>
+            <BlurSharpReveal>
+              <p className="text-[#08070B] fluid-body">
+                Clear answers about our digital marketing workflow, pricing, timelines,
+                and how we partner with businesses across Tamil Nadu.
+              </p>
+            </BlurSharpReveal>
             <div className="pt-1">
-              <a
+              <MagneticButton
+                as="a"
+                variant="secondary"
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#3DF5A6] hover:bg-[#5CF7B4] text-[#0B1426] text-sm font-semibold transition-all shadow-[0_0_20px_rgba(61,245,166,0.32)] hover:shadow-[0_0_28px_rgba(61,245,166,0.55)] focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg fluid-body-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#08070B] focus-visible:outline-offset-2"
               >
-                Ask Your Question
-                <ArrowRight className="w-4 h-4" />
-              </a>
+                <span>Ask Your Question</span>
+                <ArrowRight className="w-4 h-4 text-[#8B8DF2] shrink-0" />
+              </MagneticButton>
             </div>
           </div>
 
           {/* Right Accordion List */}
-          <div ref={listRef} className="lg:col-span-8 space-y-3">
+          <div ref={listRef} className="md:col-span-8 space-y-3">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div
                   key={item.q}
-                  className={`faq-item rounded-2xl border transition-colors ${
+                  className={`faq-item rounded-xl border transition-colors ${
                     isOpen
-                      ? 'border-[#3DF5A6] bg-[#EEF2F6]/[0.08]'
-                      : 'border-[#EEF2F6]/15 bg-[#EEF2F6]/[0.04] hover:border-[#EEF2F6]/40'
+                      ? 'border-[#4E50DE] bg-[#08070B]'
+                      : 'border-[#2A2738] bg-[#111017] hover:border-[#4E50DE]/70'
                   }`}
                 >
                   <button
@@ -134,14 +139,14 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${idx}`}
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2 rounded-2xl"
+                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-2 rounded-xl"
                   >
-                    <span className="font-display font-semibold text-base sm:text-lg text-[#EEF2F6]">
+                    <span className="font-display font-semibold fluid-body-lg text-[#FEFEFE]">
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#3DF5A6] shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180' : ''
+                      className={`w-5 h-5 text-[#F32E35] shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180 text-[#8B8DF2]' : ''
                       }`}
                     />
                   </button>
@@ -155,10 +160,10 @@ export default function FAQ() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
+                        transition={{ duration: MOTION.durations.fast, ease: MOTION.ease.framer }}
                         className="overflow-hidden"
                       >
-                        <p className="px-4 sm:px-6 pb-4 sm:pb-5 text-sm sm:text-base text-[#EEF2F6]/80 leading-relaxed">
+                        <p className="px-4 sm:px-6 pb-4 sm:pb-5 fluid-body-sm text-[#B4B2C2]">
                           {item.a}
                         </p>
                       </motion.div>

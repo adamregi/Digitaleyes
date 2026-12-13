@@ -122,7 +122,7 @@ describe('Responsive Matrix & Zoom Audit (19 Viewports + 4 Zoom Levels)', () => 
 
       assert.ok(metrics.scrollWidth <= metrics.innerWidth, `Horizontal overflow: scrollWidth=${metrics.scrollWidth} > innerWidth=${metrics.innerWidth}`);
       assert.ok(metrics.h1Visible, 'Hero H1 must be visible');
-      assert.ok(metrics.canvasVisible, `3D Canvas must be visible across viewports (at ${vp.width}px)`);
+      assert.ok(metrics.canvasVisible, `Hero 3D sculpture canvas must be visible across viewports (at ${vp.width}px)`);
       if (vp.width < 1024) {
         assert.ok(metrics.hamburgerVisible, `Hamburger menu must be visible at ${vp.width}px`);
         assert.equal(metrics.desktopNavVisible, false, `Desktop nav must be hidden at ${vp.width}px`);

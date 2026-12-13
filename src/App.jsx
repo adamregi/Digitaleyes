@@ -14,7 +14,7 @@ import FAQ from './components/FAQ';
 import ContactWhatsApp from './components/ContactWhatsApp';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
-import { SERVICE_OPTIONS } from './constants/services';
+import { SERVICE_OPTIONS, captureLeadAttribution } from './constants/services';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,6 +48,7 @@ export default function App() {
   );
 
   useEffect(() => {
+    captureLeadAttribution();
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let lenis = null;
     let tickerCallback = null;
@@ -134,10 +135,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0B1426] text-[#EEF2F6] selection:bg-[#3DF5A6] selection:text-[#0B1426]">
+      <div className="min-h-screen bg-[#08070B] text-[#FEFEFE] selection:bg-[#4E50DE] selection:text-[#FEFEFE]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#3DF5A6] focus:text-[#0B1426] focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#4E50DE] focus:text-[#FEFEFE] focus:font-semibold"
         >
           Skip to main content
         </a>

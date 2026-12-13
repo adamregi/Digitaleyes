@@ -2,23 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MessageCircle, Send, CheckCircle2, MapPin, Phone, Mail } from 'lucide-react';
-import {
-  GlitchText,
-  NeonGlowText,
-  SmoothSection,
-  SplitTextReveal,
-} from './MotionPrimitives';
-import { SERVICE_OPTIONS, WHATSAPP_NUMBER, buildWhatsAppUrl } from '../constants/services';
+import { BlurSharpReveal, MagneticButton, SmoothSection, SplitTextReveal } from './MotionPrimitives';
+import { PUBLIC_CONTACT, SERVICE_OPTIONS, getLeadAttribution } from '../constants/services';
+import { MOTION } from '../constants/motion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function formatPhoneDisplay(raw) {
-  const digits = String(raw).replace(/\D/g, '');
-  if (digits.length === 12 && digits.startsWith('91')) {
-    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+function makeIdempotencyKey() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
   }
-  return `+${digits}`;
+  return `de-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
 export default function ContactWhatsApp({
@@ -29,12 +24,26 @@ export default function ContactWhatsApp({
   const [name, setName] = useState('');
   const [localService, setLocalService] = useState(SERVICE_OPTIONS[0]);
   const [message, setMessage] = useState('');
-  const [errors, setErrors] = useState({ name: '', message: '' });
+  const [website, setWebsite] = useState('');
+  const [errors, setErrors] = useState({ name: '', message: '', form: '' });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [ringPulse, setRingPulse] = useState(false);
 
   const service = selectedService ?? localService;
+  const formRenderedAtRef = useRef(0);
+  const idempotencyKeyRef = useRef('');
+  const rotateKey = () => {
+    idempotencyKeyRef.current = makeIdempotencyKey();
+  };
+
+  useEffect(() => {
+    formRenderedAtRef.current = Date.now();
+    idempotencyKeyRef.current = makeIdempotencyKey();
+  }, []);
+
   const setService = (val) => {
+    rotateKey();
     if (onServiceChange) {
       onServiceChange(val);
     } else {
@@ -73,17 +82,17 @@ export default function ContactWhatsApp({
     }
 
     const ctx = gsap.context(() => {
-      gsap.set(panels, { opacity: 0, y: 22 });
+      gsap.set(panels, { opacity: 0, y: 18 });
       ScrollTrigger.batch(panels, {
-        start: 'top 92%',
+        start: MOTION.viewportStart,
         once: true,
         onEnter: (batch) => {
           gsap.to(batch, {
             opacity: 1,
             y: 0,
-            duration: 0.55,
-            stagger: 0.1,
-            ease: 'power3.out',
+            duration: MOTION.durations.base,
+            stagger: MOTION.stagger.wide,
+            ease: MOTION.ease.gsap,
             clearProps: 'transform,opacity',
           });
         },
@@ -93,14 +102,17 @@ export default function ContactWhatsApp({
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
     const trimmedName = name.trim();
     const trimmedMessage = message.trim();
 
     const nextErrors = {
       name: trimmedName ? '' : 'Please enter your name (cannot be blank).',
       message: trimmedMessage ? '' : 'Please describe your business requirements.',
+      form: '',
     };
 
     if (nextErrors.name || nextErrors.message) {
@@ -108,81 +120,122 @@ export default function ContactWhatsApp({
       return;
     }
 
-    setErrors({ name: '', message: '' });
+    setErrors({ name: '', message: '', form: '' });
+    setSubmitting(true);
 
-    const url = buildWhatsAppUrl({
-      name: trimmedName,
-      service,
-      message: trimmedMessage,
-    });
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    try {
+      const activeKey = idempotencyKeyRef.current || makeIdempotencyKey();
+      idempotencyKeyRef.current = activeKey;
+
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Idempotency-Key': activeKey,
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          service,
+          message: trimmedMessage,
+          website,
+          formRenderedAt: formRenderedAtRef.current,
+          tracking: getLeadAttribution(),
+        }),
+      });
+
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.success || !payload?.redirectUrl) {
+        const fieldErrs = payload?.errors || {};
+        setErrors({
+          name: fieldErrs.name || '',
+          message: fieldErrs.message || '',
+          form:
+            fieldErrs.form ||
+            (!fieldErrs.name && !fieldErrs.message
+              ? payload?.message || 'Unable to prepare WhatsApp enquiry. Please check your details and try again.'
+              : ''),
+        });
+        return;
+      }
+
+      window.open(payload.redirectUrl, '_blank', 'noopener,noreferrer');
+      setSubmitted(true);
+      rotateKey();
+      setTimeout(() => setSubmitted(false), 4000);
+    } catch {
+      setErrors({
+        name: '',
+        message: '',
+        form: 'Unable to reach our server right now. Please try again in a moment.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <SmoothSection
       id="contact"
-      className="py-16 sm:py-24 lg:py-32 bg-[#0B1426] border-t border-[#EEF2F6]/15 relative overflow-hidden"
+      className="fluid-section bg-[#08070B] text-[#FEFEFE] border-t border-[#2A2738] relative overflow-hidden"
     >
-      <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-[#3DF5A6]/12 rounded-full blur-[140px] pointer-events-none" />
-
-      <div ref={sectionRef} className="max-w-5xl mx-auto px-5 sm:px-6 relative z-10 space-y-12 sm:space-y-16">
+      <div ref={sectionRef} className="max-w-5xl mx-auto px-[var(--space-container-x)] relative z-10 space-y-10 sm:space-y-14">
         {/* Final Conversion Banner */}
-        <div className="text-center space-y-4">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#3DF5A6]">
+        <div className="text-center space-y-3 sm:space-y-4">
+          <p className="inline-flex items-center gap-2 fluid-label font-semibold uppercase text-[#F32E35]">
             <MessageCircle className="w-4 h-4" />
-            <NeonGlowText text="Your Vision. Our Strategy. Real Growth." />
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#EEF2F6] tracking-tight leading-[1.12]">
-            <SplitTextReveal text="Your Search for the Right Digital Marketing Team Ends Here." />
+            <span>Your Vision. Our Strategy. Real Growth.</span>
+          </p>
+          <h2 className="font-display fluid-section-title font-bold text-[#FEFEFE]">
+            <BlurSharpReveal>
+              <SplitTextReveal text="Your Search for the Right Digital Marketing Team Ends Here." />
+            </BlurSharpReveal>
           </h2>
-          <p className="text-[#EEF2F6]/80 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-[#B4B2C2] fluid-body-lg max-w-2xl mx-auto">
             More Visibility. Better Connections. New Opportunities. Let&apos;s
             turn your business goals into a powerful digital strategy.
           </p>
         </div>
 
-        <div ref={cardGridRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Contact Info */}
-          <div className="contact-panel lg:col-span-5 p-5 sm:p-7 rounded-3xl border border-[#EEF2F6]/15 bg-[#EEF2F6]/[0.05] space-y-6">
-            <h3 className="font-display text-2xl font-bold text-[#EEF2F6]">
-              <GlitchText text="Let's Build Something Bigger Together." />
+        <div ref={cardGridRef} className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Contact Info (Preserved 2-col on md+) */}
+          <div className="contact-panel md:col-span-5 p-6 sm:p-7 rounded-2xl border border-[#2A2738] bg-[#111017] space-y-6">
+            <h3 className="font-display fluid-subhead font-bold text-[#FEFEFE]">
+              Let&apos;s Build Something Bigger Together.
             </h3>
-            <p className="text-sm text-[#EEF2F6]/80 leading-relaxed">
+            <p className="fluid-body-sm text-[#B4B2C2]">
               Have a project in mind? Looking for a reliable digital marketing
               team? Want to improve your online presence?
             </p>
 
-            <div className="space-y-4 pt-2 text-sm text-[#EEF2F6]/90">
+            <div className="space-y-4 pt-2 fluid-body-sm text-[#FEFEFE]">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#3DF5A6] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#F32E35] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-[#EEF2F6]">Service Locations</div>
-                  <div className="text-[#EEF2F6]/75">Chennai, Coimbatore &amp; Across Tamil Nadu</div>
+                  <div className="font-semibold text-[#FEFEFE]">Service Locations</div>
+                  <div className="text-[#B4B2C2]">Chennai, Coimbatore &amp; Across Tamil Nadu</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#3DF5A6] shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-[#F32E35] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-[#EEF2F6]">Phone / WhatsApp</div>
+                  <div className="font-semibold text-[#FEFEFE]">Phone / WhatsApp</div>
                   <a
-                    href={`tel:+${String(WHATSAPP_NUMBER).replace(/\D/g, '')}`}
-                    className="text-[#EEF2F6]/85 hover:text-[#3DF5A6] transition-colors inline-block"
+                    href={PUBLIC_CONTACT.phoneHref}
+                    className="text-[#B4B2C2] hover:text-[#8B8DF2] transition-colors inline-block"
                   >
-                    {formatPhoneDisplay(WHATSAPP_NUMBER)}
+                    {PUBLIC_CONTACT.phoneDisplay}
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#3DF5A6] shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-[#F32E35] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-[#EEF2F6]">Email</div>
+                  <div className="font-semibold text-[#FEFEFE]">Email</div>
                   <a
-                    href="mailto:hello@digitaleyes.in"
-                    className="text-[#EEF2F6]/85 hover:text-[#3DF5A6] transition-colors inline-block"
+                    href={`mailto:${PUBLIC_CONTACT.email}`}
+                    className="text-[#B4B2C2] hover:text-[#8B8DF2] transition-colors inline-block"
                   >
-                    hello@digitaleyes.in
+                    {PUBLIC_CONTACT.email}
                   </a>
                 </div>
               </div>
@@ -192,11 +245,23 @@ export default function ContactWhatsApp({
           {/* WhatsApp Form */}
           <form
             onSubmit={handleSubmit}
-            className="contact-panel lg:col-span-7 p-5 sm:p-9 rounded-3xl border border-[#EEF2F6]/20 bg-[#EEF2F6]/[0.05] backdrop-blur-xl space-y-5 shadow-[0_0_50px_rgba(11,20,38,0.45)]"
+            className="contact-panel md:col-span-7 p-6 sm:p-8 rounded-2xl border border-[#2A2738] bg-[#111017] space-y-5"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-[#EEF2F6]/90 mb-2">
+                <label htmlFor="name" className="block fluid-body-sm font-medium text-[#FEFEFE] mb-2">
                   Your Name
                 </label>
                 <input
@@ -212,37 +277,39 @@ export default function ContactWhatsApp({
                   onChange={(e) => {
                     const val = e.target.value;
                     setName(val);
+                    rotateKey();
                     if (errors.name && val.trim()) {
-                      setErrors((prev) => ({ ...prev, name: '' }));
+                      setErrors((prev) => ({ ...prev, name: '', form: '' }));
                     }
                   }}
                   placeholder="Your Name"
-                  className={`w-full px-4 py-3 rounded-xl bg-[#0B1426]/85 border text-[#EEF2F6] placeholder-[#EEF2F6]/50 focus:outline-none focus:border-[#3DF5A6] focus:ring-1 focus:ring-[#3DF5A6] transition-colors ${ringPulse
+                  className={`w-full px-4 py-3 rounded-lg bg-[#08070B] border text-[#FEFEFE] placeholder-[#B4B2C2]/70 focus:outline-none focus:border-[#4E50DE] focus:ring-1 focus:ring-[#4E50DE] transition-colors ${
+                    ringPulse
                       ? reducedMotion
-                        ? 'border-[#3DF5A6] ring-2 ring-[#3DF5A6]'
-                        : 'border-[#3DF5A6] animate-ring-pulse'
-                      : 'border-[#EEF2F6]/20'
-                    }`}
+                        ? 'border-[#4E50DE] ring-2 ring-[#4E50DE]'
+                        : 'border-[#4E50DE] animate-ring-pulse'
+                      : 'border-[#2A2738]'
+                  }`}
                 />
                 {errors.name && (
-                  <p id="name-error" role="alert" className="mt-1.5 text-xs text-[#FDA4AF]">
+                  <p id="name-error" role="alert" className="mt-1.5 text-xs font-medium text-[#FF6B70]">
                     {errors.name}
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="service" className="block text-sm font-medium text-[#EEF2F6]/90 mb-2">
+                <label htmlFor="service" className="block fluid-body-sm font-medium text-[#FEFEFE] mb-2">
                   Service Needed
                 </label>
                 <select
                   id="service"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0B1426]/85 border border-[#EEF2F6]/20 text-[#EEF2F6] focus:outline-none focus:border-[#3DF5A6] focus:ring-1 focus:ring-[#3DF5A6] transition-colors"
+                  className="w-full px-4 py-3 rounded-lg bg-[#08070B] border border-[#2A2738] text-[#FEFEFE] focus:outline-none focus:border-[#4E50DE] focus:ring-1 focus:ring-[#4E50DE] transition-colors"
                 >
                   {SERVICE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt} className="bg-[#0B1426] text-[#EEF2F6]">
+                    <option key={opt} value={opt} className="bg-[#111017] text-[#FEFEFE]">
                       {opt}
                     </option>
                   ))}
@@ -251,7 +318,7 @@ export default function ContactWhatsApp({
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-[#EEF2F6]/90 mb-2">
+              <label htmlFor="message" className="block fluid-body-sm font-medium text-[#FEFEFE] mb-2">
                 Business Requirements
               </label>
               <textarea
@@ -264,28 +331,43 @@ export default function ContactWhatsApp({
                 onChange={(e) => {
                   const val = e.target.value;
                   setMessage(val);
+                  rotateKey();
                   if (errors.message && val.trim()) {
-                    setErrors((prev) => ({ ...prev, message: '' }));
+                    setErrors((prev) => ({ ...prev, message: '', form: '' }));
                   }
                 }}
                 placeholder="Tell us about your business, goals, and what you'd like to achieve..."
-                className="w-full px-4 py-3 rounded-xl bg-[#0B1426]/85 border border-[#EEF2F6]/20 text-[#EEF2F6] placeholder-[#EEF2F6]/50 focus:outline-none focus:border-[#3DF5A6] focus:ring-1 focus:ring-[#3DF5A6] transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-lg bg-[#08070B] border border-[#2A2738] text-[#FEFEFE] placeholder-[#B4B2C2]/70 focus:outline-none focus:border-[#4E50DE] focus:ring-1 focus:ring-[#4E50DE] transition-colors resize-none"
               />
               {errors.message && (
-                <p id="message-error" role="alert" className="mt-1.5 text-xs text-[#FDA4AF]">
+                <p id="message-error" role="alert" className="mt-1.5 text-xs font-medium text-[#FF6B70]">
                   {errors.message}
                 </p>
               )}
             </div>
 
-            <button
+            {errors.form && (
+              <p role="alert" className="text-xs sm:text-sm font-medium text-[#FF6B70] bg-[#08070B] border border-[#F32E35]/50 rounded-lg px-3.5 py-2.5">
+                {errors.form}
+              </p>
+            )}
+
+            <MagneticButton
+              as="button"
+              variant="primary"
               type="submit"
-              className="w-full py-4 px-6 rounded-xl bg-[#3DF5A6] hover:bg-[#5CF7B4] text-[#0B1426] font-semibold text-base flex items-center justify-center gap-2.5 transition-all shadow-[0_0_25px_rgba(61,245,166,0.38)] hover:shadow-[0_0_35px_rgba(61,245,166,0.62)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
+              disabled={submitting}
+              className="w-full py-4 px-6 rounded-lg disabled:opacity-75 font-semibold text-base flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2"
             >
               {submitted ? (
                 <>
                   <CheckCircle2 className="w-5 h-5" />
                   Opening WhatsApp...
+                </>
+              ) : submitting ? (
+                <>
+                  <Send className="w-5 h-5 animate-pulse" />
+                  Preparing WhatsApp Enquiry...
                 </>
               ) : (
                 <>
@@ -293,7 +375,7 @@ export default function ContactWhatsApp({
                   Get a Customised Quotation on WhatsApp
                 </>
               )}
-            </button>
+            </MagneticButton>
           </form>
         </div>
       </div>

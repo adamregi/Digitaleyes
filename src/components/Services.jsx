@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   MapPin,
   Search,
@@ -15,17 +17,18 @@ import {
   Smartphone,
   ArrowUpRight,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   MoveHorizontal,
 } from 'lucide-react';
 import {
-  BounceText,
+  BlurSharpReveal,
+  MagneticButton,
   ScrollScrubHighlight,
-  SmoothSection,
   SplitTextReveal,
   SpotlightTiltCard,
 } from './MotionPrimitives';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORY_TABS = [
   { id: 'All', label: 'All (13)' },
@@ -43,6 +46,7 @@ const services = [
       'Be visible where your customers are searching. Improve your local search visibility, strengthen your Google Business Profile and attract more relevant local enquiries.',
     icon: MapPin,
     categories: ['Growth & Ads'],
+    featured: true,
   },
   {
     num: '02',
@@ -83,6 +87,7 @@ const services = [
       'Your website is your digital first impression. We create modern, responsive, user-friendly and conversion-focused websites that represent your brand and encourage visitors to take action.',
     icon: Code2,
     categories: ['Web & Mobile'],
+    featured: true,
   },
   {
     num: '07',
@@ -107,6 +112,7 @@ const services = [
       'Bring your brand to life through powerful visual storytelling. From engaging social media reels and promotional videos to cinematic AI-generated commercials, we create content designed to capture attention.',
     icon: Video,
     categories: ['Branding & Video', 'AI & Automation'],
+    featured: true,
   },
   {
     num: '10',
@@ -131,6 +137,7 @@ const services = [
       '24/7 custom-trained AI chatbots and autonomous agents integrated into your website and WhatsApp to qualify leads, answer queries, and automate customer support.',
     icon: Bot,
     categories: ['AI & Automation'],
+    featured: true,
   },
   {
     num: '13',
@@ -145,156 +152,215 @@ const services = [
 export default function Services({ onSelectService }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [hasFiltered, setHasFiltered] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [scrollState, setScrollState] = useState({ canPrev: false, canNext: true });
-  const gridRef = useRef(null);
+  const sectionRef = useRef(null);
+  const viewportWrapRef = useRef(null);
+  const trackRef = useRef(null);
+  const stRef = useRef(null);
+  const shouldSnapStartRef = useRef(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   const filteredServices = useMemo(() => {
     if (activeCategory === 'All') return services;
     return services.filter((s) => s.categories.includes(activeCategory));
   }, [activeCategory]);
 
-  const updateScrollMetrics = useCallback(() => {
-    const el = gridRef.current;
-    if (!el) return;
+  const getMaxScroll = useCallback(() => {
+    const track = trackRef.current;
+    const wrap = viewportWrapRef.current;
+    if (!track || !wrap) return 0;
+    return Math.max(0, track.scrollWidth - wrap.clientWidth);
+  }, []);
 
-    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-    const canPrev = el.scrollLeft > 4;
-    const canNext = el.scrollLeft < maxScroll - 4;
-    setScrollState((prev) =>
-      prev.canPrev === canPrev && prev.canNext === canNext
-        ? prev
-        : { canPrev, canNext }
-    );
-
-    if (filteredServices.length <= 1 || maxScroll <= 4) {
-      setActiveSlide(0);
-      return;
-    }
-
-    if (el.scrollLeft >= maxScroll - 4) {
-      setActiveSlide(filteredServices.length - 1);
-      return;
-    }
-
-    const firstCard = el.firstElementChild;
-    if (!firstCard) return;
-    const computed = window.getComputedStyle(el);
-    const gap = parseFloat(computed.columnGap || computed.gap || '16') || 16;
-    const cardStep = firstCard.getBoundingClientRect().width + gap;
-    if (cardStep > 0) {
-      const ratioIndex = Math.round(
-        (el.scrollLeft / maxScroll) * (filteredServices.length - 1)
-      );
-      const stepIndex = Math.round(el.scrollLeft / cardStep);
-      const fitsMultiple = el.clientWidth > cardStep * 1.5;
-      const nextIndex = fitsMultiple ? ratioIndex : stepIndex;
-      setActiveSlide(Math.max(0, Math.min(filteredServices.length - 1, nextIndex)));
-    }
-  }, [filteredServices.length]);
-
+  // GSAP ScrollTrigger Pinned Horizontal Scroll Journey
   useEffect(() => {
-    const rafId = window.requestAnimationFrame(updateScrollMetrics);
-    window.addEventListener('resize', updateScrollMetrics);
+    const sectionEl = sectionRef.current;
+    const trackEl = trackRef.current;
+    const wrapEl = viewportWrapRef.current;
+    if (!sectionEl || !trackEl || !wrapEl) return undefined;
 
-    const el = gridRef.current;
-    let resizeObserver;
-    if (el && typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(updateScrollMetrics);
-      resizeObserver.observe(el);
+    if (reducedMotion) {
+      gsap.set(trackEl, { x: 0, clearProps: 'transform' });
+      return undefined;
     }
+
+    const ctx = gsap.context(() => {
+      const tween = gsap.to(trackEl, {
+        x: () => -getMaxScroll(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionEl,
+          pin: true,
+          anticipatePin: 1,
+          scrub: 0.55,
+          invalidateOnRefresh: true,
+          start: 'top top',
+          end: () => `+=${Math.max(0, getMaxScroll())}`,
+          onUpdate: (self) => {
+            const p = Math.max(0, Math.min(1, self.progress));
+            setScrollProgress(p);
+            const idx = Math.min(
+              filteredServices.length - 1,
+              Math.round(p * Math.max(0, filteredServices.length - 1))
+            );
+            setActiveSlide(idx);
+          },
+        },
+      });
+
+      stRef.current = tween.scrollTrigger;
+    }, sectionRef);
+
+    const refreshId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      if (shouldSnapStartRef.current && stRef.current) {
+        shouldSnapStartRef.current = false;
+        window.scrollTo({ top: stRef.current.start, behavior: 'auto' });
+      }
+    });
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', updateScrollMetrics);
-      if (resizeObserver) resizeObserver.disconnect();
+      window.cancelAnimationFrame(refreshId);
+      stRef.current = null;
+      ctx.revert();
     };
-  }, [updateScrollMetrics]);
+  }, [filteredServices.length, getMaxScroll, reducedMotion]);
 
+  // Method B: Direct Horizontal Touch Interaction (synchronized with ScrollTrigger so vertical & horizontal never fight)
   useEffect(() => {
-    const el = gridRef.current;
-    if (!el) return undefined;
+    const wrapEl = viewportWrapRef.current;
+    if (!wrapEl || reducedMotion) return undefined;
 
-    const handleWheel = (e) => {
-      if (e.shiftKey && Math.abs(e.deltaY) > 0 && el.scrollWidth > el.clientWidth) {
-        el.scrollLeft += e.deltaY;
+    let startX = 0;
+    let startY = 0;
+    let startScrollY = 0;
+    let lockedAxis = null; // 'x' | 'y' | null
+
+    const onTouchStart = (e) => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      startScrollY = window.scrollY;
+      lockedAxis = null;
+    };
+
+    const onTouchMove = (e) => {
+      if (e.touches.length !== 1) return;
+      const st = stRef.current;
+      const maxX = getMaxScroll();
+      if (!st || maxX <= 0) return;
+
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+
+      if (!lockedAxis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+        lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'x' : 'y';
+      }
+
+      if (lockedAxis === 'x') {
         e.preventDefault();
+        const targetScroll = Math.max(
+          st.start,
+          Math.min(st.end, startScrollY - dx * 1.25)
+        );
+        window.scrollTo({ top: targetScroll, behavior: 'auto' });
       }
     };
 
-    el.addEventListener('wheel', handleWheel, { passive: false });
-    return () => el.removeEventListener('wheel', handleWheel);
-  }, []);
+    const onTouchEnd = () => {
+      lockedAxis = null;
+    };
+
+    wrapEl.addEventListener('touchstart', onTouchStart, { passive: true });
+    wrapEl.addEventListener('touchmove', onTouchMove, { passive: false });
+    wrapEl.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    return () => {
+      wrapEl.removeEventListener('touchstart', onTouchStart);
+      wrapEl.removeEventListener('touchmove', onTouchMove);
+      wrapEl.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [getMaxScroll, reducedMotion]);
+
+  // Fallback native horizontal scroll handler when reducedMotion is enabled
+  const handleReducedScroll = () => {
+    if (!reducedMotion) return;
+    const wrap = viewportWrapRef.current;
+    if (!wrap) return;
+    const max = Math.max(1, wrap.scrollWidth - wrap.clientWidth);
+    const p = Math.max(0, Math.min(1, wrap.scrollLeft / max));
+    setScrollProgress(p);
+    const idx = Math.min(
+      filteredServices.length - 1,
+      Math.round(p * Math.max(0, filteredServices.length - 1))
+    );
+    setActiveSlide(idx);
+  };
 
   const handleSelectCategory = (categoryId) => {
     setActiveCategory(categoryId);
     setHasFiltered(true);
     setActiveSlide(0);
-    if (gridRef.current) {
-      gridRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    setScrollProgress(0);
+    if (reducedMotion && viewportWrapRef.current) {
+      viewportWrapRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    } else if (stRef.current) {
+      shouldSnapStartRef.current = true;
+      window.scrollTo({ top: stRef.current.start, behavior: 'auto' });
     }
   };
 
-  const handleTrackScroll = useCallback(() => {
-    updateScrollMetrics();
-  }, [updateScrollMetrics]);
-
-  const scrollByCard = (direction) => {
-    const el = gridRef.current;
-    if (!el || !el.firstElementChild) return;
-    const computed = window.getComputedStyle(el);
-    const gap = parseFloat(computed.columnGap || computed.gap || '16') || 16;
-    const cardStep = el.firstElementChild.getBoundingClientRect().width + gap;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({
-      left: direction * cardStep,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
-  };
-
-  const progressPercent =
-    filteredServices.length > 1
-      ? Math.round(((activeSlide + 1) / filteredServices.length) * 100)
-      : 100;
+  const progressWidth = `${Math.max(
+    Math.round((1 / Math.max(1, filteredServices.length)) * 100),
+    Math.round(scrollProgress * 100)
+  )}%`;
 
   return (
-    <SmoothSection
+    <section
+      ref={sectionRef}
       id="services"
-      className="py-16 sm:py-24 lg:py-32 bg-[#0B1426] border-t border-[#EEF2F6]/15 relative overflow-x-clip"
+      className="pt-[70px] pb-4 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20 bg-[#111017] text-[#FEFEFE] border-t border-[#2A2738] relative overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-8 sm:space-y-10">
-        {/* Full-Width Editorial Header Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-10">
-          <div className="max-w-2xl space-y-4 min-w-0">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3DF5A6] block">
+      <div className="fluid-container space-y-2 sm:space-y-6">
+        {/* Editorial Header Row (Preserves desktop 2-col proportion on md+) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-4 lg:gap-10 items-end">
+          <div className="md:col-span-7 space-y-1 sm:space-y-2.5">
+            <p className="fluid-label font-semibold uppercase text-[#F32E35]">
               Our Services
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#EEF2F6] tracking-tight leading-[1.12]">
-              <SplitTextReveal text="Everything You Need to" />{' '}
-              <BounceText text="Grow Digitally." className="text-[#3DF5A6]" />
-            </h2>
-            <p className="text-[#EEF2F6]/80 text-base sm:text-lg leading-relaxed">
-              <ScrollScrubHighlight
-                text="Powerful strategies. Creative solutions. Meaningful results."
-                accentStartIndex={4}
-                className="font-semibold"
-              />{' '}
-              Discover our complete range of digital marketing services designed to
-              strengthen your brand, increase visibility and generate business
-              opportunities.
             </p>
+            <h2 className="font-display fluid-section-title font-bold text-[#FEFEFE]">
+              <SplitTextReveal text="Everything You Need to" />{' '}
+              <span className="text-[#F32E35]">Grow Digitally.</span>
+            </h2>
+            <BlurSharpReveal>
+              <p className="text-[#B4B2C2] fluid-body-sm sm:text-base lg:text-lg max-w-2xl leading-snug sm:leading-relaxed">
+                <ScrollScrubHighlight
+                  text="Powerful strategies. Creative solutions. Meaningful results."
+                  accentStartIndex={4}
+                  variant="dark"
+                  className="font-semibold"
+                />{' '}
+                Discover our complete range of digital marketing services designed to
+                strengthen your brand, increase visibility and generate business
+                opportunities.
+              </p>
+            </BlurSharpReveal>
           </div>
 
-          <div className="lg:max-w-sm w-full shrink-0 p-4 sm:p-5 rounded-2xl border border-[#EEF2F6]/20 bg-[#EEF2F6]/[0.05] space-y-3.5">
-            <div className="space-y-1">
-              <span className="font-display text-sm font-bold text-[#3DF5A6] block">
+          <div className="md:col-span-5 flex flex-row md:flex-col items-center md:items-end justify-between gap-2.5 sm:gap-3.5">
+            <div className="py-1.5 sm:py-2.5 pl-3 sm:pl-4 border-l-2 border-[#4E50DE] space-y-0.5 flex-1 min-w-0 md:flex-none md:w-full md:max-w-sm">
+              <span className="font-display fluid-body-sm font-bold text-[#8B8DF2] block">
                 13 Specialised Services
               </span>
-              <p className="text-xs sm:text-sm text-[#EEF2F6]/75 leading-relaxed">
+              <p className="text-[11px] sm:text-sm text-[#B4B2C2] leading-snug">
                 Choose a single capability or combine multiple channels into one unified growth engine.
               </p>
             </div>
-            <a
+
+            <MagneticButton
+              as="a"
+              variant="primary"
               href="#contact"
               onClick={(e) => {
                 if (onSelectService) {
@@ -302,21 +368,20 @@ export default function Services({ onSelectService }) {
                   onSelectService();
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#3DF5A6] hover:bg-[#5CF7B4] text-[#0B1426] text-sm font-semibold transition-all shadow-[0_0_20px_rgba(61,245,166,0.32)] hover:shadow-[0_0_28px_rgba(61,245,166,0.55)] focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2 shrink-0"
             >
-              Find the Right Solution
-              <ArrowRight className="w-4 h-4" />
-            </a>
+              <span>Find the Right Solution</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FEFEFE] shrink-0" />
+            </MagneticButton>
           </div>
         </div>
 
-        {/* Controls Row: Category Filter Tabs + Horizontal Scroll Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          {/* Accessible Category Filter Tabs */}
+        {/* Category Filter Tabs + Minimal Progress Indicator */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-4 border-t border-[#2A2738]">
           <div
             role="tablist"
             aria-label="Filter services by category"
-            className="flex flex-wrap gap-2"
+            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 sm:gap-2 pb-0.5"
           >
             {CATEGORY_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
@@ -329,10 +394,10 @@ export default function Services({ onSelectService }) {
                   aria-selected={isActive}
                   aria-controls="services-panel"
                   onClick={() => handleSelectCategory(tab.id)}
-                  className={`px-3.5 py-2 rounded-full text-xs sm:text-sm border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2 ${
+                  className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-2 ${
                     isActive
-                      ? 'bg-[#3DF5A6] text-[#0B1426] border-[#3DF5A6] font-semibold shadow-[0_0_18px_rgba(61,245,166,0.32)]'
-                      : 'bg-[#EEF2F6]/[0.05] text-[#EEF2F6]/85 border-[#EEF2F6]/20 hover:border-[#3DF5A6]/60 hover:text-[#EEF2F6]'
+                      ? 'bg-[#4E50DE] text-[#FEFEFE] border-[#4E50DE] font-semibold'
+                      : 'bg-[#181622] text-[#FEFEFE] border-[#2A2738] hover:border-[#F32E35]'
                   }`}
                 >
                   {tab.label}
@@ -341,109 +406,116 @@ export default function Services({ onSelectService }) {
             })}
           </div>
 
-          {/* Horizontal Controls, Counter & Progress Bar (Mobile + Desktop) */}
-          <div className="flex items-center justify-between lg:justify-end gap-4 w-full lg:w-auto shrink-0">
-            {/* Mobile / Tablet Counter & Progress Bar */}
-            <div className="lg:hidden flex-1 min-w-0 space-y-2">
-              <div className="flex items-center justify-between text-xs text-[#EEF2F6]/80 gap-2">
-                <span className="inline-flex items-center gap-1.5 truncate">
-                  <MoveHorizontal className="w-3.5 h-3.5 text-[#3DF5A6] shrink-0" />
-                  <span className="truncate">
-                    Swipe to explore • {filteredServices.length}{' '}
-                    {filteredServices.length === 1 ? 'service' : 'services'}
-                  </span>
-                </span>
-                <span className="font-display font-semibold text-[#3DF5A6] tabular-nums shrink-0">
-                  {activeSlide + 1} / {filteredServices.length}
-                </span>
-              </div>
-              <div className="h-1 w-full rounded-full bg-[#EEF2F6]/15 overflow-hidden">
-                <div
-                  className="h-full bg-[#3DF5A6] transition-all duration-300 rounded-full"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-            </div>
+          <div className="flex items-center justify-between lg:justify-end gap-4">
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#B4B2C2]">
+              <MoveHorizontal className="w-3.5 h-3.5 text-[#F32E35]" />
+              <span className="lg:hidden">Swipe or scroll</span>
+              <span className="hidden lg:inline">Scroll to explore</span>
+            </span>
 
-            {/* Desktop Counter & Progress Bar */}
-            <div className="hidden lg:flex items-center gap-3">
-              <span className="font-display text-xs font-semibold text-[#3DF5A6] tabular-nums whitespace-nowrap">
-                {activeSlide + 1} / {filteredServices.length}
-              </span>
-              <div className="w-28 h-1.5 rounded-full bg-[#EEF2F6]/15 overflow-hidden">
-                <div
-                  className="h-full bg-[#3DF5A6] transition-all duration-300 rounded-full"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-            </div>
+            <span className="font-display text-xs font-semibold text-[#8B8DF2] tabular-nums shrink-0">
+              {String(activeSlide + 1).padStart(2, '0')} / {String(filteredServices.length).padStart(2, '0')}
+            </span>
 
-            {/* Prev / Next Arrow Buttons (visible on desktop AND mobile) */}
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                aria-label="Previous service"
-                onClick={() => scrollByCard(-1)}
-                disabled={!scrollState.canPrev}
-                className="w-10 h-10 rounded-full border border-[#EEF2F6]/20 bg-[#EEF2F6]/[0.05] text-[#EEF2F6] flex items-center justify-center transition-all cursor-pointer hover:border-[#3DF5A6] hover:text-[#3DF5A6] hover:bg-[#3DF5A6]/10 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:border-[#EEF2F6]/20 disabled:hover:text-[#EEF2F6] disabled:hover:bg-[#EEF2F6]/[0.05] focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next service"
-                onClick={() => scrollByCard(1)}
-                disabled={!scrollState.canNext}
-                className="w-10 h-10 rounded-full border border-[#EEF2F6]/20 bg-[#EEF2F6]/[0.05] text-[#EEF2F6] flex items-center justify-center transition-all cursor-pointer hover:border-[#3DF5A6] hover:text-[#3DF5A6] hover:bg-[#3DF5A6]/10 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:border-[#EEF2F6]/20 disabled:hover:text-[#EEF2F6] disabled:hover:bg-[#EEF2F6]/[0.05] focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+            <div
+              aria-hidden="true"
+              className="h-1.5 w-28 sm:w-36 rounded-full bg-[#2A2738] overflow-hidden shrink-0"
+            >
+              <div
+                className="h-full bg-[#4E50DE] transition-[width] duration-150 rounded-full"
+                style={{ width: progressWidth }}
+              />
             </div>
           </div>
         </div>
 
-        {/* Full-Width Horizontal Scroll Track */}
+        {/* Pinned Horizontal Scroll Track */}
         <div
           id="services-panel"
+          ref={viewportWrapRef}
+          onScroll={handleReducedScroll}
           role="tabpanel"
           aria-label={`${activeCategory} services`}
-          className="min-w-0 w-full"
+          style={{ touchAction: reducedMotion ? 'auto' : 'pan-y' }}
+          className={`min-w-0 w-full ${
+            reducedMotion ? 'overflow-x-auto no-scrollbar' : 'overflow-hidden'
+          }`}
         >
           <div
-            ref={gridRef}
-            onScroll={handleTrackScroll}
-            className="services-track grid no-scrollbar overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-5 pb-4"
+            ref={trackRef}
+            className="services-track grid gap-3.5 sm:gap-5 pb-1.5 w-max"
           >
             {filteredServices.map((service) => {
               const Icon = service.icon;
+              const isFeatured = Boolean(service.featured);
               return (
                 <SpotlightTiltCard
                   key={service.title}
-                  skipScrollReveal={hasFiltered}
-                  className="service-card rounded-2xl border border-[#EEF2F6]/15 bg-[#EEF2F6]/[0.04] p-5 sm:p-7 hover:border-[#3DF5A6] hover:bg-[#EEF2F6]/[0.08] transition-colors duration-300 flex flex-col justify-between shrink-0 w-[84vw] max-w-[340px] sm:w-[340px] lg:w-[370px] min-h-[340px] snap-start"
+                  skipScrollReveal={hasFiltered || !reducedMotion}
+                  variant={isFeatured ? 'light' : 'dark'}
+                  className={`service-card rounded-xl border p-4 sm:p-6 lg:p-7 transition-colors duration-200 flex flex-col justify-between shrink-0 w-[82vw] max-w-[330px] sm:w-[340px] lg:w-[390px] min-h-[210px] sm:min-h-[300px] ${
+                    isFeatured
+                      ? 'bg-[#F32E35] text-[#08070B] border-[#F32E35]'
+                      : 'bg-[#181622] text-[#FEFEFE] border-[#2A2738] hover:border-[#F32E35]'
+                  }`}
                 >
-                  <div className="absolute -right-12 -top-12 w-36 h-36 bg-[#3DF5A6]/15 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-xl bg-[#EEF2F6]/10 border border-[#EEF2F6]/20 flex items-center justify-center text-[#3DF5A6] group-hover:bg-[#3DF5A6] group-hover:border-[#3DF5A6] group-hover:text-[#0B1426] transition-colors duration-300">
-                        <Icon className="w-6 h-6" />
+                    <div
+                      className={`flex items-center justify-between mb-3 sm:mb-5 pb-2.5 sm:pb-4 border-b ${
+                        isFeatured ? 'border-[#08070B]/20' : 'border-[#2A2738]'
+                      }`}
+                    >
+                      <div className="inline-flex items-center gap-2.5 sm:gap-3">
+                        <div
+                          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg border flex items-center justify-center transition-colors duration-200 ${
+                            isFeatured
+                              ? 'bg-[#08070B] border-[#08070B] text-[#F32E35]'
+                              : 'bg-[#111017] border-[#2A2738] text-[#F32E35] group-hover:bg-[#4E50DE] group-hover:border-[#4E50DE] group-hover:text-[#FEFEFE]'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                        </div>
+                        <span
+                          className={`font-display text-xs font-bold px-2.5 py-0.5 rounded tabular-nums ${
+                            isFeatured
+                              ? 'bg-[#4E50DE] text-[#FEFEFE]'
+                              : 'bg-[#111017] text-[#8B8DF2]'
+                          }`}
+                        >
+                          {service.num}
+                        </span>
                       </div>
-                      <span className="font-display text-xs font-bold px-3 py-1 rounded-full border border-[#EEF2F6]/20 text-[#EEF2F6]/85 group-hover:border-[#3DF5A6]/70 group-hover:text-[#3DF5A6] transition-colors">
-                        {service.num}
+                      <span
+                        className={`text-[11px] font-medium ${
+                          isFeatured ? 'text-[#08070B]' : 'text-[#B4B2C2]'
+                        }`}
+                      >
+                        {service.categories[0]}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl font-semibold text-[#EEF2F6] mb-3">
+                    <h3
+                      className={`font-display fluid-card-title font-semibold mb-1.5 sm:mb-3 ${
+                        isFeatured ? 'text-[#08070B]' : 'text-[#FEFEFE]'
+                      }`}
+                    >
                       {service.title}
                     </h3>
 
-                    <p className="text-sm text-[#EEF2F6]/75 leading-relaxed">
+                    <p
+                      className={`fluid-body-sm ${
+                        isFeatured ? 'text-[#08070B]' : 'text-[#B4B2C2]'
+                      }`}
+                    >
                       {service.description}
                     </p>
                   </div>
 
-                  <div className="mt-7 pt-4 border-t border-[#EEF2F6]/15 flex items-center justify-between relative z-10">
+                  <div
+                    className={`mt-3.5 sm:mt-6 pt-3 sm:pt-4 border-t flex items-center justify-between relative z-10 ${
+                      isFeatured ? 'border-[#08070B]/20' : 'border-[#2A2738]'
+                    }`}
+                  >
                     <a
                       href="#contact"
                       onClick={(e) => {
@@ -452,10 +524,14 @@ export default function Services({ onSelectService }) {
                           onSelectService(service.title);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#EEF2F6]/85 group-hover:text-[#EEF2F6] transition-colors focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2 rounded"
+                      className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 rounded ${
+                        isFeatured
+                          ? 'text-[#08070B] hover:text-[#181622] focus-visible:outline-[#08070B]'
+                          : 'text-[#8B8DF2] group-hover:text-[#FEFEFE] focus-visible:outline-[#4E50DE]'
+                      }`}
                     >
                       Find the Right Solution
-                      <ArrowUpRight className="w-4 h-4 text-[#3DF5A6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </a>
                   </div>
                 </SpotlightTiltCard>
@@ -464,6 +540,6 @@ export default function Services({ onSelectService }) {
           </div>
         </div>
       </div>
-    </SmoothSection>
+    </section>
   );
 }

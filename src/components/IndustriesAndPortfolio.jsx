@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight, Briefcase } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MoveHorizontal } from 'lucide-react';
 import {
-  MarqueeStrip,
-  PopupText,
+  BlurSharpReveal,
+  EditorialMaskReveal,
+  MagneticButton,
+  ScrollLinkedRibbon,
   SmoothSection,
   SplitTextReveal,
-  SpotlightTiltCard,
 } from './MotionPrimitives';
+import { MOTION } from '../constants/motion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,56 +46,58 @@ const portfolioItems = [
 
 export default function IndustriesAndPortfolio() {
   const sectionRef = useRef(null);
-  const industriesSectionRef = useRef(null);
-  const ribbonParallaxRef = useRef(null);
   const pillsRef = useRef(null);
+  const portfolioGridRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (!sectionRef.current) return undefined;
-
-    const pills = pillsRef.current?.querySelectorAll('.industry-pill') ?? [];
-
-    if (reducedMotion) {
-      if (ribbonParallaxRef.current) gsap.set(ribbonParallaxRef.current, { x: 0, clearProps: 'transform' });
-      if (pills.length) gsap.set(pills, { opacity: 1, scale: 1, clearProps: 'transform,opacity' });
-      return undefined;
-    }
+    if (reducedMotion || !sectionRef.current) return undefined;
 
     const ctx = gsap.context(() => {
-      if (ribbonParallaxRef.current && industriesSectionRef.current) {
-        gsap.fromTo(
-          ribbonParallaxRef.current,
-          { x: 28 },
-          {
-            x: -28,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: industriesSectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
-      }
-
-      if (pills.length) {
-        gsap.set(pills, { opacity: 0, y: 12 });
-        ScrollTrigger.batch(pills, {
-          start: 'top 92%',
-          once: true,
-          onEnter: (batch) => {
-            gsap.to(batch, {
+      if (pillsRef.current) {
+        const pills = pillsRef.current.querySelectorAll('.industry-pill');
+        if (pills.length) {
+          gsap.fromTo(
+            pills,
+            { opacity: 0, y: 10 },
+            {
               opacity: 1,
               y: 0,
-              duration: 0.4,
-              stagger: 0.03,
+              duration: 0.36,
+              stagger: 0.02,
               ease: 'power2.out',
               clearProps: 'transform,opacity',
-            });
-          },
-        });
+              scrollTrigger: {
+                trigger: pillsRef.current,
+                start: MOTION.viewportStart,
+                once: true,
+              },
+            }
+          );
+        }
+      }
+
+      if (portfolioGridRef.current) {
+        const rows = portfolioGridRef.current.querySelectorAll('.portfolio-card');
+        if (rows.length) {
+          gsap.fromTo(
+            rows,
+            { opacity: 0, y: 14 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: MOTION.durations.base,
+              stagger: MOTION.stagger.tight,
+              ease: MOTION.ease.gsap,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: portfolioGridRef.current,
+                start: MOTION.viewportStart,
+                once: true,
+              },
+            }
+          );
+        }
       }
     }, sectionRef);
 
@@ -103,20 +107,20 @@ export default function IndustriesAndPortfolio() {
   return (
     <SmoothSection
       id="portfolio"
-      className="py-16 sm:py-24 lg:py-32 bg-[#0B1426] border-t border-[#EEF2F6]/15 overflow-hidden"
+      className="fluid-section bg-[#111017] text-[#FEFEFE] border-t border-[#2A2738] overflow-x-clip"
     >
-      <div ref={sectionRef} className="space-y-16 sm:space-y-24">
+      <div ref={sectionRef} className="space-y-14 sm:space-y-20 lg:space-y-24">
         {/* Industries We Serve */}
-        <div ref={industriesSectionRef} className="space-y-10">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6">
+        <div className="space-y-8 sm:space-y-10">
+          <div className="fluid-container">
             <div className="max-w-2xl space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3DF5A6] block">
+              <p className="fluid-label font-semibold uppercase text-[#F32E35]">
                 Industries We Serve
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#EEF2F6] tracking-tight leading-[1.12]">
+              </p>
+              <h2 className="font-display fluid-section-title font-bold text-[#FEFEFE]">
                 <SplitTextReveal text="Different Industries. One Growth Mindset." />
               </h2>
-              <p className="text-[#EEF2F6]/80 text-base sm:text-lg">
+              <p className="text-[#B4B2C2] fluid-body-lg">
                 Every business has unique challenges, audiences and opportunities.
                 Our digital marketing solutions are tailored to the needs of your
                 industry.
@@ -124,91 +128,100 @@ export default function IndustriesAndPortfolio() {
             </div>
           </div>
 
-          {/* Horizontal Parallax Industries Ribbon (wrapped in overflow-hidden) */}
-          <div className="overflow-hidden">
-            <div ref={ribbonParallaxRef} className="w-[106%] -ml-[3%]">
-              <MarqueeStrip items={industries} />
-            </div>
+          <ScrollLinkedRibbon items={industries} variant="dark" />
+
+          <div className="sm:hidden fluid-container flex items-center gap-1.5 text-xs text-[#B4B2C2] -mb-4">
+            <MoveHorizontal className="w-3.5 h-3.5 text-[#F32E35]" />
+            <span>Swipe horizontally to browse industries</span>
           </div>
 
-          <div ref={pillsRef} className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-wrap gap-3">
+          <div
+            ref={pillsRef}
+            className="fluid-container flex sm:flex-wrap gap-2.5 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory pb-2 sm:pb-0"
+          >
             {industries.map((ind) => (
               <span
                 key={ind}
-                className="industry-pill px-4 py-2 rounded-full border border-[#EEF2F6]/20 bg-[#EEF2F6]/[0.05] text-xs sm:text-sm text-[#EEF2F6]/90 hover:border-[#3DF5A6] hover:text-[#3DF5A6] transition-colors"
+                className="industry-pill shrink-0 sm:shrink snap-start px-4 py-2.5 rounded-lg border border-[#2A2738] bg-[#181622] text-xs sm:text-sm font-medium text-[#FEFEFE] hover:border-[#F32E35] transition-colors whitespace-nowrap"
               >
                 {ind}
               </span>
             ))}
           </div>
 
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-            <p className="text-[#EEF2F6]/80 text-sm sm:text-base">
+          <div className="fluid-container flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <p className="text-[#B4B2C2] fluid-body-sm">
               No matter your industry, we&apos;re ready to explore new digital
               opportunities for your business.
             </p>
-            <a
+            <MagneticButton
+              as="a"
+              variant="primary"
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-full bg-[#3DF5A6] hover:bg-[#5CF7B4] text-[#0B1426] text-sm font-semibold transition-all shadow-[0_0_20px_rgba(61,245,166,0.3)] shrink-0 focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-lg fluid-body-sm font-semibold shrink-0 focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2"
             >
-              Discuss Your Business
-              <ArrowRight className="w-4 h-4" />
-            </a>
+              <span>Discuss Your Business</span>
+              <ArrowRight className="w-4 h-4 text-[#FEFEFE] shrink-0" />
+            </MagneticButton>
           </div>
         </div>
 
-        {/* Our Portfolio: 2-Column Spotlight Grid */}
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="max-w-3xl mb-12 space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3DF5A6] block">
+        {/* Our Portfolio: 2-Column Editorial Showcase Rows */}
+        <div className="fluid-container pt-10 border-t border-[#2A2738]">
+          <EditorialMaskReveal className="max-w-3xl mb-10 sm:mb-12 space-y-3">
+            <p className="fluid-label font-semibold uppercase text-[#F32E35]">
               Our Portfolio
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#EEF2F6] tracking-tight leading-[1.12]">
-              <PopupText text="Ideas in Action. Strategies With Purpose." />
+            </p>
+            <h2 className="font-display fluid-section-title font-bold text-[#FEFEFE]">
+              <BlurSharpReveal>Ideas in Action. Strategies With Purpose.</BlurSharpReveal>
             </h2>
-            <p className="text-[#EEF2F6]/80 text-base sm:text-lg">
+            <p className="text-[#B4B2C2] fluid-body-lg">
               Explore how we bring creativity, strategy and technology together to
               solve real business challenges. From building brand visibility and
               generating enquiries to developing websites and creating cinematic
               AI-powered content, every project is built around a clear business
               objective.
             </p>
-          </div>
+          </EditorialMaskReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+          <div
+            ref={portfolioGridRef}
+            className="grid grid-cols-1 min-[560px]:grid-cols-2 gap-x-8 lg:gap-x-10 border-t border-[#2A2738] mb-10"
+          >
             {portfolioItems.map((item, idx) => (
-              <SpotlightTiltCard
+              <a
                 key={item.title}
-                className="portfolio-card p-6 sm:p-7 rounded-2xl border border-[#EEF2F6]/15 bg-[#EEF2F6]/[0.04] hover:border-[#3DF5A6] hover:bg-[#EEF2F6]/[0.08] transition-colors flex items-center justify-between gap-4"
+                href="#contact"
+                className="portfolio-card group py-5 sm:py-6 border-b border-[#2A2738] flex items-center justify-between gap-4 hover:bg-[#181622] px-2 sm:px-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#4E50DE]"
               >
-                <div className="flex items-start gap-4 relative z-10">
-                  <div className="w-11 h-11 rounded-xl bg-[#EEF2F6]/10 border border-[#EEF2F6]/20 flex items-center justify-center text-[#3DF5A6] shrink-0 group-hover:bg-[#3DF5A6] group-hover:border-[#3DF5A6] group-hover:text-[#0B1426] transition-colors">
-                    <Briefcase className="w-5 h-5" />
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2.5 text-xs">
+                    <span className="font-display font-semibold text-[#8B8DF2] tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[#B4B2C2] font-medium truncate">{item.tag}</span>
                   </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-display text-xs font-bold text-[#3DF5A6]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="text-xs text-[#EEF2F6]/70">{item.tag}</span>
-                    </div>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-[#EEF2F6] group-hover:text-[#3DF5A6] transition-colors">
-                      {item.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-display fluid-card-title font-semibold text-[#FEFEFE] group-hover:text-[#F32E35] transition-colors truncate">
+                    {item.title}
+                  </h3>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-[#3DF5A6] shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all relative z-10" />
-              </SpotlightTiltCard>
+
+                <span className="w-9 h-9 rounded-lg border border-[#2A2738] bg-[#181622] flex items-center justify-center text-[#F32E35] group-hover:bg-[#4E50DE] group-hover:text-[#FEFEFE] group-hover:border-[#4E50DE] transition-colors shrink-0">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </a>
             ))}
           </div>
 
-          <a
+          <MagneticButton
+            as="a"
+            variant="primary"
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#EEF2F6]/25 hover:border-[#3DF5A6] bg-[#EEF2F6]/[0.06] hover:bg-[#3DF5A6]/10 text-[#EEF2F6] font-semibold text-sm transition-all focus-visible:outline-2 focus-visible:outline-[#3DF5A6] focus-visible:outline-offset-2"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-lg font-semibold fluid-body-sm focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2"
           >
-            Explore Our Portfolio
-            <ArrowRight className="w-4 h-4 text-[#3DF5A6]" />
-          </a>
+            <span>Explore Our Portfolio</span>
+            <ArrowRight className="w-4 h-4 text-[#FEFEFE] shrink-0" />
+          </MagneticButton>
         </div>
       </div>
     </SmoothSection>

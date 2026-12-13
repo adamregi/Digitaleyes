@@ -33,8 +33,9 @@ export function screenshotPath(filename) {
 
 export async function launchChromium(options = {}) {
   const pw = loadPlaywright();
+  const headed = process.env.QA_HEADED === '1' || process.env.HEADED === '1';
   return pw.chromium.launch({
-    headless: true,
+    headless: !headed,
     args: ['--use-gl=angle', '--use-angle=swiftshader'],
     ...options,
   });

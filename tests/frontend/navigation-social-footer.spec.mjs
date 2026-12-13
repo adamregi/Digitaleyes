@@ -70,7 +70,7 @@ describe('Navigation, Mobile Menu, Anchor Links, Social & Footer Audit', () => {
     }
   });
 
-  it('Mobile hamburger menu opens, closes on link click, Escape key, and outside click (390x844)', async () => {
+  it('Mobile hamburger menu opens, closes on link click, Escape key, and toggle button (390x844)', async () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -79,8 +79,16 @@ describe('Navigation, Mobile Menu, Anchor Links, Social & Footer Audit', () => {
     const mobileNav = page.locator('#mobile-nav');
     await toggleBtn.click();
     await mobileNav.waitFor({ state: 'visible', timeout: 2500 });
+    // Wait for Framer Motion 0.28s height: 0 -> auto expansion to settle
+    await page.waitForFunction(
+      () => (document.querySelector('#mobile-nav')?.getBoundingClientRect().height || 0) >= 700,
+      null,
+      { timeout: 1500 }
+    ).catch(() => {});
 
+    const ariaExpandedWhenOpen = await toggleBtn.getAttribute('aria-expanded');
     const mobileLinksCount = await page.locator('#mobile-nav a').count();
+    const drawerHeight = await mobileNav.evaluate((el) => Math.round(el.getBoundingClientRect().height));
     await page.screenshot({ path: screenshotPath('mobile_menu_open_390x844.png') });
 
     // Close via link click
@@ -92,36 +100,51 @@ describe('Navigation, Mobile Menu, Anchor Links, Social & Footer Audit', () => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await toggleBtn.click();
     await mobileNav.waitFor({ state: 'visible', timeout: 2500 });
+    // Wait for Framer Motion 0.28s height: 0 -> auto expansion to settle
+    await page.waitForFunction(
+      () => (document.querySelector('#mobile-nav')?.getBoundingClientRect().height || 0) >= 700,
+      null,
+      { timeout: 1500 }
+    ).catch(() => {});
     await page.keyboard.press('Escape');
     await mobileNav.waitFor({ state: 'detached', timeout: 2500 }).catch(() => {});
     const closedAfterEscape = (await mobileNav.count()) === 0;
 
-    // Ensure open then test outside click
-    if (closedAfterEscape) {
-      await toggleBtn.click();
-      await mobileNav.waitFor({ state: 'visible', timeout: 2500 });
-    }
-    await page.mouse.click(200, 600);
+    // Re-open and test morphing 2-line hamburger toggle close
+    await toggleBtn.click();
+    await mobileNav.waitFor({ state: 'visible', timeout: 2500 });
+    // Wait for Framer Motion 0.28s height: 0 -> auto expansion to settle
+    await page.waitForFunction(
+      () => (document.querySelector('#mobile-nav')?.getBoundingClientRect().height || 0) >= 700,
+      null,
+      { timeout: 1500 }
+    ).catch(() => {});
+    await toggleBtn.click();
     await mobileNav.waitFor({ state: 'detached', timeout: 2500 }).catch(() => {});
-    const closedAfterOutsideClick = (await mobileNav.count()) === 0;
+    const closedAfterToggleClick = (await mobileNav.count()) === 0;
+    const ariaExpandedWhenClosed = await toggleBtn.getAttribute('aria-expanded');
 
-    const ariaExpandedPresent = (await toggleBtn.getAttribute('aria-expanded')) !== null;
+    const ariaExpandedPresent = ariaExpandedWhenOpen === 'true' && ariaExpandedWhenClosed === 'false';
 
     auditData.mobileMenu = {
       mobileLinksCount,
+      drawerHeight,
       closedAfterLinkClick,
       closedAfterEscape,
-      closedAfterOutsideClick,
+      closedAfterToggleClick,
+      ariaExpandedWhenOpen,
+      ariaExpandedWhenClosed,
       ariaExpandedPresent,
     };
 
     await context.close();
 
     assert.equal(mobileLinksCount, 7, `Expected 7 links inside mobile menu, got ${mobileLinksCount}`);
+    assert.ok(drawerHeight >= 700, `Expected full-screen editorial mobile drawer (>=700px at 844px height), got ${drawerHeight}px`);
     assert.ok(closedAfterLinkClick, 'Mobile menu must close when clicking a nav link');
     assert.ok(closedAfterEscape, 'DEFECT: Mobile menu does not close when pressing Escape');
-    assert.ok(closedAfterOutsideClick, 'DEFECT: Mobile menu does not close on outside click');
-    assert.ok(ariaExpandedPresent, 'DEFECT: Mobile menu toggle button must expose aria-expanded');
+    assert.ok(closedAfterToggleClick, 'DEFECT: Mobile menu does not close when clicking the toggle button');
+    assert.ok(ariaExpandedPresent, 'DEFECT: Mobile menu toggle button must expose aria-expanded="true"/"false"');
   });
 
   it('Audits Footer columns, social media links/icons, legal links, and contact placeholders', async () => {

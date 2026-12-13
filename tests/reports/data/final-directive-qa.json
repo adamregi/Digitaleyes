@@ -1,0 +1,260 @@
+{
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "screenshot": "final_directive_mobile_320x568.png",
+      "innerWidth": 320,
+      "scrollWidth": 312,
+      "hasOverflow": false,
+      "h1FontPx": 30.4,
+      "h2FontPx": 24.8,
+      "bodyFontPx": 14,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 1,
+      "portfolioRow1Count": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "innerWidth": 360,
+      "scrollWidth": 352,
+      "hasOverflow": false,
+      "h1FontPx": 30.4,
+      "h2FontPx": 24.8,
+      "bodyFontPx": 14,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 1,
+      "portfolioRow1Count": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "innerWidth": 375,
+      "scrollWidth": 367,
+      "hasOverflow": false,
+      "h1FontPx": 30.4,
+      "h2FontPx": 24.8,
+      "bodyFontPx": 14,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 1,
+      "portfolioRow1Count": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "innerWidth": 390,
+      "scrollWidth": 382,
+      "hasOverflow": false,
+      "h1FontPx": 30.4,
+      "h2FontPx": 24.8,
+      "bodyFontPx": 14,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 1,
+      "portfolioRow1Count": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "innerWidth": 430,
+      "scrollWidth": 422,
+      "hasOverflow": false,
+      "h1FontPx": 30.4,
+      "h2FontPx": 24.8,
+      "bodyFontPx": 14,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 2,
+      "portfolioRow1Count": 1,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "innerWidth": 768,
+      "scrollWidth": 760,
+      "hasOverflow": false,
+      "h1FontPx": 33.79,
+      "h2FontPx": 24.8,
+      "bodyFontPx": 14,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 2,
+      "portfolioRow1Count": 2,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "innerWidth": 1024,
+      "scrollWidth": 1016,
+      "hasOverflow": false,
+      "h1FontPx": 45.06,
+      "h2FontPx": 31.74,
+      "bodyFontPx": 14,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 4,
+      "portfolioRow1Count": 2,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "innerWidth": 1440,
+      "scrollWidth": 1432,
+      "hasOverflow": false,
+      "h1FontPx": 61.6,
+      "h2FontPx": 44.64,
+      "bodyFontPx": 14.4,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 4,
+      "portfolioRow1Count": 2,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "innerWidth": 1920,
+      "scrollWidth": 1912,
+      "hasOverflow": false,
+      "h1FontPx": 61.6,
+      "h2FontPx": 45.6,
+      "bodyFontPx": 16,
+      "stuckZeroCount": 0,
+      "stuckZeroOpacity": [],
+      "heroStatsRowCount": 1,
+      "heroStatsCount": 3,
+      "whyRow1Count": 4,
+      "portfolioRow1Count": 2,
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "httpErrorCount": 0,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    }
+  ],
+  "fluidScaling": {
+    "h1": [
+      {
+        "width": 320,
+        "px": 30.4
+      },
+      {
+        "width": 768,
+        "px": 33.79
+      },
+      {
+        "width": 1440,
+        "px": 61.6
+      },
+      {
+        "width": 1920,
+        "px": 61.6
+      }
+    ],
+    "h2": [
+      {
+        "width": 320,
+        "px": 24.8
+      },
+      {
+        "width": 768,
+        "px": 24.8
+      },
+      {
+        "width": 1440,
+        "px": 44.64
+      },
+      {
+        "width": 1920,
+        "px": 45.6
+      }
+    ],
+    "body": [
+      {
+        "width": 320,
+        "px": 14
+      },
+      {
+        "width": 768,
+        "px": 14
+      },
+      {
+        "width": 1440,
+        "px": 14.4
+      },
+      {
+        "width": 1920,
+        "px": 16
+      }
+    ]
+  },
+  "allPassed": true
+}

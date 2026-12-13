@@ -22,13 +22,18 @@
         "status": "loaded"
       },
       {
-        "family": "Space Grotesk",
+        "family": "Plus Jakarta Sans",
         "weight": "600",
         "status": "loaded"
       },
       {
-        "family": "Space Grotesk",
+        "family": "Plus Jakarta Sans",
         "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
         "status": "loaded"
       }
     ],
@@ -36,34 +41,34 @@
       "body": {
         "selector": "body",
         "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
-        "fontSize": "16px",
-        "lineHeight": "24px",
+        "fontSize": "15.744px",
+        "lineHeight": "23.616px",
         "fontWeight": "400",
-        "color": "rgb(238, 242, 246)"
+        "color": "rgb(254, 254, 254)"
       },
       "h1": {
         "selector": "h1",
-        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
-        "fontSize": "62.4px",
-        "lineHeight": "67.392px",
-        "fontWeight": "700",
-        "color": "rgb(238, 242, 246)"
+        "fontFamily": "\"Plus Jakarta Sans\", Inter, system-ui, sans-serif",
+        "fontSize": "63.92px",
+        "lineHeight": "65.1984px",
+        "fontWeight": "800",
+        "color": "rgb(254, 254, 254)"
       },
       "h2": {
         "selector": "#about h2",
-        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
-        "fontSize": "48px",
-        "lineHeight": "53.76px",
+        "fontFamily": "\"Plus Jakarta Sans\", Inter, system-ui, sans-serif",
+        "fontSize": "45.6px",
+        "lineHeight": "51.072px",
         "fontWeight": "700",
-        "color": "rgb(238, 242, 246)"
+        "color": "rgb(8, 7, 11)"
       },
       "h3": {
         "selector": "#services h3",
-        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
-        "fontSize": "20px",
-        "lineHeight": "28px",
+        "fontFamily": "\"Plus Jakarta Sans\", Inter, system-ui, sans-serif",
+        "fontSize": "20.8px",
+        "lineHeight": "27.04px",
         "fontWeight": "600",
-        "color": "rgb(238, 242, 246)"
+        "color": "rgb(8, 7, 11)"
       },
       "tagline": {
         "selector": "header a span.uppercase",
@@ -71,15 +76,15 @@
         "fontSize": "10px",
         "lineHeight": "12.5px",
         "fontWeight": "400",
-        "color": "oklab(0.959251 -0.0025413 -0.00634545 / 0.75)"
+        "color": "rgb(180, 178, 194)"
       },
       "footerCopyright": {
         "selector": "footer p.leading-relaxed, footer > div > div:last-child p",
         "fontFamily": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
         "fontSize": "14px",
-        "lineHeight": "22.75px",
+        "lineHeight": "20px",
         "fontWeight": "400",
-        "color": "oklab(0.959251 -0.0025413 -0.00634545 / 0.75)"
+        "color": "rgb(180, 178, 194)"
       }
     }
   },
@@ -89,11 +94,11 @@
       "text": "Skip to main content",
       "tag": "a",
       "section": "root",
-      "fontSize": "16px",
+      "fontSize": "15.744px",
       "fontWeight": 400,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
       "required": 4.5,
       "pass": true
     },
@@ -103,9 +108,9 @@
       "section": "header",
       "fontSize": "14px",
       "fontWeight": 700,
-      "fg": "rgb(11,20,38)",
-      "bg": "rgb(61,245,166)",
-      "contrastRatio": 12.97,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(17,16,23)",
+      "contrastRatio": 18.75,
       "required": 4.5,
       "pass": true
     },
@@ -115,9 +120,9 @@
       "section": "header",
       "fontSize": "18px",
       "fontWeight": 700,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
       "required": 4.5,
       "pass": true
     },
@@ -127,33 +132,129 @@
       "section": "header",
       "fontSize": "18px",
       "fontWeight": 700,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
+      "fg": "rgb(243,46,53)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 5.02,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "See Beyond. Grow Beyond.",
+      "tag": "span",
+      "section": "header",
+      "fontSize": "10px",
+      "fontWeight": 400,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "About",
+      "tag": "a",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Services",
+      "tag": "a",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Process",
+      "tag": "a",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Portfolio",
+      "tag": "a",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "FAQ",
+      "tag": "a",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Contact",
+      "tag": "a",
+      "section": "header",
+      "fontSize": "14px",
+      "fontWeight": 500,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
       "required": 4.5,
       "pass": true
     },
     {
       "text": "Let's Talk on WhatsApp",
-      "tag": "a",
+      "tag": "span",
       "section": "header",
       "fontSize": "14px",
       "fontWeight": 600,
-      "fg": "rgb(11,20,38)",
-      "bg": "rgb(61,245,166)",
-      "contrastRatio": 12.97,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(78,80,222)",
+      "contrastRatio": 5.9,
       "required": 4.5,
       "pass": true
     },
     {
-      "text": "Your Dedicated Digital Growth Partner",
+      "text": "Your Dedicated Digital",
+      "tag": "p",
+      "section": "home",
+      "fontSize": "12px",
+      "fontWeight": 600,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "text": "Growth Partner",
       "tag": "span",
       "section": "home",
-      "fontSize": "14px",
-      "fontWeight": 400,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
+      "fontSize": "12px",
+      "fontWeight": 600,
+      "fg": "rgb(243,46,53)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 5.02,
       "required": 4.5,
       "pass": true
     },
@@ -161,11 +262,11 @@
       "text": "You",
       "tag": "span",
       "section": "home",
-      "fontSize": "62.4px",
-      "fontWeight": 700,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
+      "fontSize": "63.92px",
+      "fontWeight": 800,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
       "required": 3,
       "pass": true
     },
@@ -173,11 +274,11 @@
       "text": "Run",
       "tag": "span",
       "section": "home",
-      "fontSize": "62.4px",
-      "fontWeight": 700,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
+      "fontSize": "63.92px",
+      "fontWeight": 800,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
       "required": 3,
       "pass": true
     },
@@ -185,11 +286,11 @@
       "text": "Your",
       "tag": "span",
       "section": "home",
-      "fontSize": "62.4px",
-      "fontWeight": 700,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
+      "fontSize": "63.92px",
+      "fontWeight": 800,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
       "required": 3,
       "pass": true
     },
@@ -197,149 +298,53 @@
       "text": "Business.",
       "tag": "span",
       "section": "home",
-      "fontSize": "62.4px",
-      "fontWeight": 700,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
+      "fontSize": "63.92px",
+      "fontWeight": 800,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
       "required": 3,
       "pass": true
     },
     {
-      "text": "AI",
+      "text": "We",
       "tag": "span",
       "section": "home",
-      "fontSize": "16px",
-      "fontWeight": 600,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
-      "required": 4.5,
-      "pass": true
-    },
-    {
-      "text": "One Team. Complete Digital Solutions.",
-      "tag": "span",
-      "section": "home",
-      "fontSize": "14px",
-      "fontWeight": 600,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
-      "required": 4.5,
-      "pass": true
-    },
-    {
-      "text": "Let's Talk on WhatsApp",
-      "tag": "a",
-      "section": "home",
-      "fontSize": "16px",
-      "fontWeight": 600,
-      "fg": "rgb(11,20,38)",
-      "bg": "rgb(61,245,166)",
-      "contrastRatio": 12.97,
-      "required": 4.5,
-      "pass": true
-    },
-    {
-      "text": "Explore Our Services",
-      "tag": "a",
-      "section": "home",
-      "fontSize": "16px",
-      "fontWeight": 500,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
-      "required": 4.5,
-      "pass": true
-    },
-    {
-      "text": "13+",
-      "tag": "span",
-      "section": "home",
-      "fontSize": "20px",
-      "fontWeight": 700,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
+      "fontSize": "63.92px",
+      "fontWeight": 800,
+      "fg": "rgb(254,254,254)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 19.91,
       "required": 3,
       "pass": true
     },
     {
-      "text": "360°",
-      "tag": "span",
+      "text": "Build a stronger brand, reach the right customers ",
+      "tag": "p",
       "section": "home",
-      "fontSize": "20px",
-      "fontWeight": 700,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
-      "required": 3,
-      "pass": true
-    },
-    {
-      "text": "TN",
-      "tag": "span",
-      "section": "home",
-      "fontSize": "20px",
-      "fontWeight": 700,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
-      "required": 3,
-      "pass": true
-    },
-    {
-      "text": "Move & Click",
-      "tag": "span",
-      "section": "home",
-      "fontSize": "11px",
-      "fontWeight": 500,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
+      "fontSize": "15.744px",
+      "fontWeight": 400,
+      "fg": "rgb(180,178,194)",
+      "bg": "rgb(8,7,11)",
+      "contrastRatio": 9.65,
       "required": 4.5,
-      "pass": true
-    },
-    {
-      "text": "About Us",
-      "tag": "span",
-      "section": "about",
-      "fontSize": "12px",
-      "fontWeight": 600,
-      "fg": "rgb(61,245,166)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 12.97,
-      "required": 4.5,
-      "pass": true
-    },
-    {
-      "text": "More",
-      "tag": "span",
-      "section": "about",
-      "fontSize": "48px",
-      "fontWeight": 700,
-      "fg": "rgb(238,242,246)",
-      "bg": "rgb(11,20,38)",
-      "contrastRatio": 16.34,
-      "required": 3,
       "pass": true
     }
   ],
   "assets": {
     "imgCount": 0,
     "brokenImgs": [],
-    "svgCount": 89,
+    "svgCount": 73,
     "canvasCount": 1,
     "canvasRect": {
-      "x": 863.65625,
-      "y": 206.75,
-      "width": 459.34375,
+      "x": 841.3250122070312,
+      "y": 193.5,
+      "width": 486.6625061035156,
       "height": 520,
-      "top": 206.75,
-      "right": 1323,
-      "bottom": 726.75,
-      "left": 863.65625
+      "top": 193.5,
+      "right": 1327.9875183105469,
+      "bottom": 713.5,
+      "left": 841.3250122070312
     },
     "webglAvailable": true
   },
@@ -352,19 +357,19 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/main.jsx?t=1796746767651",
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
+        "status": 200,
+        "resourceType": "stylesheet",
+        "isExternal": true
+      },
+      {
+        "url": "http://localhost:5173/src/main.jsx?t=1797150683790",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/react.js?v=81381a39",
-        "status": 200,
-        "resourceType": "script",
-        "isExternal": false
-      },
-      {
-        "url": "http://localhost:5173/@react-refresh",
+        "url": "http://localhost:5173/node_modules/.vite/deps/react.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -376,25 +381,31 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/index.css?t=1796746767651",
+        "url": "http://localhost:5173/@react-refresh",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/App.jsx?t=1796745707208",
+        "url": "http://localhost:5173/src/App.jsx?t=1797150215143",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=81381a39",
+        "url": "http://localhost:5173/src/index.css?t=1797150683790",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -406,13 +417,13 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/lenis.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/lenis.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -430,25 +441,19 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/components/Hero.jsx",
+        "url": "http://localhost:5173/src/components/Hero.jsx?t=1797150215143",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/gsap.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/gsap_ScrollTrigger.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/gsap_ScrollTrigger.js?v=81381a39",
-        "status": 200,
-        "resourceType": "script",
-        "isExternal": false
-      },
-      {
-        "url": "http://localhost:5173/src/components/About.jsx",
+        "url": "http://localhost:5173/src/components/Services.jsx",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -460,13 +465,7 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/components/Services.jsx?t=1796745707208",
-        "status": 200,
-        "resourceType": "script",
-        "isExternal": false
-      },
-      {
-        "url": "http://localhost:5173/src/components/FAQ.jsx",
+        "url": "http://localhost:5173/src/components/About.jsx",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -478,19 +477,25 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/client-C1y7lYF5.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/client-C1y7lYF5.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/constants/services.js",
+        "url": "http://localhost:5173/node_modules/.vite/deps/gsap.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/components/Footer.jsx",
+        "url": "http://localhost:5173/src/components/FAQ.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -502,7 +507,31 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=81381a39",
+        "url": "http://localhost:5173/src/components/ContactWhatsApp.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/components/Footer.jsx",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/constants/services.js",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=28b6b54c",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/src/constants/motion.js",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -514,103 +543,85 @@
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/components/ContactWhatsApp.jsx",
+        "url": "http://localhost:5173/node_modules/.vite/deps/scheduler-e2k6Nw0Q.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/jsx-runtime-BXIddw3J.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/components/MobileEyeVisual.jsx",
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom-DOTDqbqz.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/src/components/SpotlightCard.jsx",
+        "url": "http://localhost:5173/node_modules/.vite/deps/lucide-react.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/scheduler-e2k6Nw0Q.js?v=81381a39",
+        "url": "http://localhost:5173/src/components/HeroScene3D.jsx?t=1797150215143",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
-        "status": 200,
-        "resourceType": "stylesheet",
-        "isExternal": true
-      },
-      {
-        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom-DOTDqbqz.js?v=81381a39",
-        "status": 200,
-        "resourceType": "script",
-        "isExternal": false
-      },
-      {
-        "url": "http://localhost:5173/node_modules/.vite/deps/jsx-runtime-BXIddw3J.js?v=81381a39",
-        "status": 200,
-        "resourceType": "script",
-        "isExternal": false
-      },
-      {
-        "url": "http://localhost:5173/node_modules/.vite/deps/lucide-react.js?v=81381a39",
-        "status": 200,
-        "resourceType": "script",
-        "isExternal": false
-      },
-      {
-        "url": "http://localhost:5173/src/components/HeroAgent3D.jsx",
-        "status": 200,
-        "resourceType": "script",
-        "isExternal": false
-      },
-      {
-        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
         "status": 200,
         "resourceType": "font",
         "isExternal": true
       },
       {
-        "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
         "status": 200,
         "resourceType": "font",
         "isExternal": true
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/@react-three_fiber.js?v=81381a39",
+        "url": "http://localhost:5173/favicon.svg",
+        "status": 200,
+        "resourceType": "other",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/@react-three_fiber.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/three.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/three_examples_jsm_utils_BufferGeometryUtils__js.js?v=e904625a",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/@react-three_drei.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/three.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/react-three-fiber.esm-CTcl8Gyi.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-three-fiber.esm-CTcl8Gyi.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
       },
       {
-        "url": "http://localhost:5173/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=81381a39",
+        "url": "http://localhost:5173/node_modules/.vite/deps/@react-three_drei.js?v=28b6b54c",
+        "status": 200,
+        "resourceType": "script",
+        "isExternal": false
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=28b6b54c",
         "status": 200,
         "resourceType": "script",
         "isExternal": false
@@ -620,19 +631,19 @@
     "failedRequests": [],
     "externalRequests": [
       {
-        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
         "status": 200,
         "resourceType": "stylesheet",
         "isExternal": true
       },
       {
-        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
         "status": 200,
         "resourceType": "font",
         "isExternal": true
       },
       {
-        "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
         "status": 200,
         "resourceType": "font",
         "isExternal": true
@@ -643,10 +654,10 @@
   "pageErrors": [],
   "performance": {
     "ttfbMs": 14,
-    "domContentLoadedMs": 456,
-    "loadEventMs": 458,
-    "fcpMs": 1296,
-    "lcpMs": 7044,
-    "cls": 0.0083
+    "domContentLoadedMs": 525,
+    "loadEventMs": 527,
+    "fcpMs": 1260,
+    "lcpMs": 6800,
+    "cls": 1.7204
   }
 }

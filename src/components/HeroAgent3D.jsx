@@ -40,18 +40,18 @@ function AgentEye({
       {/* Recessed dark sclera / eye socket */}
       <mesh position={[0, 0, -0.004]}>
         <circleGeometry args={[0.145, 28]} />
-        <meshStandardMaterial color="#040812" roughness={0.25} metalness={0.15} />
+        <meshStandardMaterial color="#08070B" roughness={0.25} metalness={0.15} />
       </mesh>
 
       {/* Eye group scaled on Y during blink */}
       <group ref={blinkRef}>
         <group ref={irisRef}>
-          {/* Glowing #3DF5A6 iris */}
+          {/* Glowing #4E50DE iris */}
           <mesh position={[0, 0, 0.006]}>
             <circleGeometry args={[0.104, 28]} />
             <meshStandardMaterial
-              color="#3DF5A6"
-              emissive="#3DF5A6"
+              color="#4E50DE"
+              emissive="#4E50DE"
               emissiveIntensity={1.9}
               roughness={0.2}
             />
@@ -61,27 +61,27 @@ function AgentEye({
           <mesh position={[0, 0, 0.009]}>
             <ringGeometry args={[0.058, 0.084, 28]} />
             <meshStandardMaterial
-              color="#9AFBD0"
-              emissive="#9AFBD0"
+              color="#FEFEFE"
+              emissive="#4E50DE"
               emissiveIntensity={1.25}
               roughness={0.15}
             />
           </mesh>
 
-          {/* Crisp #0B1426 pupil */}
+          {/* Crisp #08070B pupil */}
           <mesh position={[0, 0, 0.012]}>
             <circleGeometry args={[0.048, 24]} />
-            <meshBasicMaterial color="#0B1426" />
+            <meshBasicMaterial color="#08070B" />
           </mesh>
 
           {/* Corneal catchlights */}
           <mesh position={[0.026, 0.028, 0.015]}>
             <circleGeometry args={[0.015, 16]} />
-            <meshBasicMaterial color="#EEF2F6" />
+            <meshBasicMaterial color="#FEFEFE" />
           </mesh>
           <mesh position={[-0.022, -0.02, 0.015]}>
             <circleGeometry args={[0.007, 12]} />
-            <meshBasicMaterial color="#EEF2F6" />
+            <meshBasicMaterial color="#FEFEFE" />
           </mesh>
         </group>
       </group>
@@ -89,11 +89,11 @@ function AgentEye({
       {/* Upper & lower eyelids */}
       <mesh ref={upperLidRef} position={[0, 0.145, 0.018]}>
         <boxGeometry args={[0.3, 0.055, 0.02]} />
-        <meshStandardMaterial color="#081124" metalness={0.45} roughness={0.22} />
+        <meshStandardMaterial color="#111017" metalness={0.45} roughness={0.22} />
       </mesh>
       <mesh ref={lowerLidRef} position={[0, -0.145, 0.018]}>
         <boxGeometry args={[0.3, 0.055, 0.02]} />
-        <meshStandardMaterial color="#081124" metalness={0.45} roughness={0.22} />
+        <meshStandardMaterial color="#111017" metalness={0.45} roughness={0.22} />
       </mesh>
     </group>
   );
@@ -243,39 +243,39 @@ function InteractiveAgentHead({ isMobile, reducedMotion, blinkTriggerRef }) {
       {/* Smooth cranial dome */}
       <mesh position={[0, 0.24, -0.05]} scale={[0.94, 1.04, 1.04]}>
         <sphereGeometry args={[0.9, 40, 28]} />
-        <meshStandardMaterial color="#13203b" metalness={0.58} roughness={0.22} />
+        <meshStandardMaterial color="#111017" metalness={0.58} roughness={0.22} />
       </mesh>
 
       {/* Upper brow hood overhang */}
       <mesh position={[0, 0.32, 0.08]} rotation={[0.24, 0, 0]} scale={[0.92, 0.84, 1.0]}>
         <sphereGeometry args={[0.88, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.48]} />
-        <meshStandardMaterial color="#0B1426" metalness={0.56} roughness={0.22} />
+        <meshStandardMaterial color="#F32E35" metalness={0.56} roughness={0.22} />
       </mesh>
 
-      {/* Crisp #EEF2F6 crown/temple seam trim */}
+      {/* Crisp #FEFEFE crown/temple seam trim */}
       <mesh position={[0, 0.34, 0.02]} rotation={[0.18, 0, 0]}>
         <torusGeometry args={[0.855, 0.016, 12, 48]} />
-        <meshStandardMaterial color="#EEF2F6" metalness={0.82} roughness={0.16} />
+        <meshStandardMaterial color="#FEFEFE" metalness={0.82} roughness={0.16} />
       </mesh>
 
       {/* Sculpted lower jawline */}
       <mesh position={[0, -0.18, 0.1]} scale={[0.82, 0.78, 0.92]}>
         <sphereGeometry args={[0.74, 36, 22]} />
-        <meshStandardMaterial color="#0B1426" metalness={0.52} roughness={0.26} />
+        <meshStandardMaterial color="#111017" metalness={0.52} roughness={0.26} />
       </mesh>
 
       {/* Contoured chin */}
       <mesh position={[0, -0.48, 0.33]} scale={[0.86, 0.72, 0.92]}>
         <sphereGeometry args={[0.42, 28, 18]} />
-        <meshStandardMaterial color="#13203b" metalness={0.55} roughness={0.24} />
+        <meshStandardMaterial color="#111017" metalness={0.55} roughness={0.24} />
       </mesh>
 
-      {/* Subtle #3DF5A6 chin rim accent */}
+      {/* Subtle #4E50DE chin rim accent */}
       <mesh position={[0, -0.58, 0.28]} rotation={[Math.PI / 2 - 0.25, 0, 0]}>
         <torusGeometry args={[0.24, 0.012, 10, 32, Math.PI]} />
         <meshStandardMaterial
-          color="#3DF5A6"
-          emissive="#3DF5A6"
+          color="#4E50DE"
+          emissive="#4E50DE"
           emissiveIntensity={1.4}
           roughness={0.2}
         />
@@ -288,7 +288,7 @@ function InteractiveAgentHead({ isMobile, reducedMotion, blinkTriggerRef }) {
         position={[-0.58, -0.06, 0.44]}
         rotation={[0.12, -0.58, -0.14]}
       >
-        <meshStandardMaterial color="#13203b" metalness={0.6} roughness={0.24} />
+        <meshStandardMaterial color="#F32E35" metalness={0.6} roughness={0.24} />
       </RoundedBox>
       <RoundedBox
         args={[0.26, 0.42, 0.22]}
@@ -296,14 +296,14 @@ function InteractiveAgentHead({ isMobile, reducedMotion, blinkTriggerRef }) {
         position={[0.58, -0.06, 0.44]}
         rotation={[0.12, 0.58, 0.14]}
       >
-        <meshStandardMaterial color="#13203b" metalness={0.6} roughness={0.24} />
+        <meshStandardMaterial color="#F32E35" metalness={0.6} roughness={0.24} />
       </RoundedBox>
 
       {/* Recessed dark glossy visor faceplate (retains physical clearcoat for polish) */}
       <mesh position={[0, 0.12, 0.29]} scale={[0.78, 0.55, 0.72]}>
         <sphereGeometry args={[0.91, 40, 28]} />
         <meshPhysicalMaterial
-          color="#040914"
+          color="#08070B"
           metalness={0.14}
           roughness={0.08}
           clearcoat={1}
@@ -313,13 +313,13 @@ function InteractiveAgentHead({ isMobile, reducedMotion, blinkTriggerRef }) {
         />
       </mesh>
 
-      {/* Subtle #EEF2F6 visor bezel frame */}
+      {/* Subtle #FEFEFE visor bezel frame */}
       <mesh position={[0, 0.12, 0.74]} scale={[1.05, 0.74, 0.45]}>
         <torusGeometry args={[0.56, 0.015, 12, 48]} />
-        <meshStandardMaterial color="#EEF2F6" metalness={0.85} roughness={0.15} />
+        <meshStandardMaterial color="#FEFEFE" metalness={0.85} roughness={0.15} />
       </mesh>
 
-      {/* Left & Right Ear / Sensor Pods with #3DF5A6 status rings */}
+      {/* Left & Right Ear / Sensor Pods with #4E50DE status rings */}
       {[-1, 1].map((side) => (
         <group
           key={side}
@@ -328,23 +328,23 @@ function InteractiveAgentHead({ isMobile, reducedMotion, blinkTriggerRef }) {
         >
           <mesh>
             <cylinderGeometry args={[0.24, 0.27, 0.14, 28]} />
-            <meshStandardMaterial color="#13203b" metalness={0.65} roughness={0.22} />
+            <meshStandardMaterial color="#111017" metalness={0.65} roughness={0.22} />
           </mesh>
           <mesh position={[0, 0.065, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[0.215, 0.018, 10, 32]} />
-            <meshStandardMaterial color="#EEF2F6" metalness={0.85} roughness={0.15} />
+            <meshStandardMaterial color="#FEFEFE" metalness={0.85} roughness={0.15} />
           </mesh>
           <mesh position={[0, 0.072, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[0.14, 0.015, 10, 32]} />
             <meshStandardMaterial
-              color="#3DF5A6"
-              emissive="#3DF5A6"
+              color="#4E50DE"
+              emissive="#4E50DE"
               emissiveIntensity={1.8}
             />
           </mesh>
           <mesh position={[0, 0.07, 0]}>
             <cylinderGeometry args={[0.09, 0.09, 0.02, 20]} />
-            <meshStandardMaterial color="#050B16" roughness={0.3} metalness={0.4} />
+            <meshStandardMaterial color="#08070B" roughness={0.3} metalness={0.4} />
           </mesh>
         </group>
       ))}
@@ -419,7 +419,7 @@ export default function HeroAgent3D({ isMobile = false }) {
       aria-label="Interactive 3D Digital Eyes AI Head"
     >
       {/* Subtle radial glow behind 3D head */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(61,245,166,0.22)_0%,rgba(238,242,246,0.08)_40%,rgba(11,20,38,0)_72%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(78,80,222,0.24)_0%,rgba(243,46,53,0.12)_40%,rgba(8,7,11,0)_72%)] pointer-events-none" />
 
       <CanvasErrorBoundary fallback={<MobileEyeVisual className="h-full" />}>
         <Canvas
@@ -428,11 +428,11 @@ export default function HeroAgent3D({ isMobile = false }) {
           dpr={isMobile ? [1, 1.2] : [1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
-          <ambientLight intensity={0.5} color="#EEF2F6" />
-          <directionalLight position={[3, 4, 5]} intensity={1.85} color="#EEF2F6" />
-          <pointLight position={[-4, 2, 4]} intensity={2.2} color="#3DF5A6" />
-          <pointLight position={[0, -2.6, 2.2]} intensity={1.5} color="#3DF5A6" />
-          <pointLight position={[4, -2, 3]} intensity={1.4} color="#EEF2F6" />
+          <ambientLight intensity={0.5} color="#FEFEFE" />
+          <directionalLight position={[3, 4, 5]} intensity={1.85} color="#FEFEFE" />
+          <pointLight position={[-4, 2, 4]} intensity={2.2} color="#4E50DE" />
+          <pointLight position={[0, -2.6, 2.2]} intensity={1.5} color="#F32E35" />
+          <pointLight position={[4, -2, 3]} intensity={1.4} color="#FEFEFE" />
 
           <Suspense fallback={null}>
             <InteractiveAgentHead
@@ -446,7 +446,7 @@ export default function HeroAgent3D({ isMobile = false }) {
                 scale={4.2}
                 size={1.6}
                 speed={0.28}
-                color="#3DF5A6"
+                color="#8B8DF2"
                 opacity={0.42}
               />
             )}
@@ -457,21 +457,21 @@ export default function HeroAgent3D({ isMobile = false }) {
                   intensity={2.6}
                   position={[0, 5, -9]}
                   scale={2.2}
-                  color="#EEF2F6"
+                  color="#FEFEFE"
                 />
                 <Lightformer
                   form="ring"
                   intensity={2.2}
                   position={[-5, 2, -1]}
                   scale={3}
-                  color="#3DF5A6"
+                  color="#4E50DE"
                 />
                 <Lightformer
                   form="rect"
                   intensity={2.0}
                   position={[10, 1, 0]}
                   scale={[10, 1, 1]}
-                  color="#EEF2F6"
+                  color="#FEFEFE"
                 />
                 <Lightformer
                   form="rect"
@@ -479,7 +479,7 @@ export default function HeroAgent3D({ isMobile = false }) {
                   position={[0, -5, 0]}
                   rotation-x={Math.PI / 2}
                   scale={[10, 10, 1]}
-                  color="#1B3159"
+                  color="#F32E35"
                 />
               </group>
             </Environment>

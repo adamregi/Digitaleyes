@@ -2,8 +2,8 @@
 
 **Target:** `http://localhost:5173/` (Vite dev server)  
 **Browser Tested:** Chromium `156.0.8078.4` (Playwright `1.64.0`) — Firefox, WebKit, and `agent-browser` CLI remain **BLOCKED** (missing local binaries)  
-**Summary:** **12 Reported Defects** — `1` Critical | `4` High | `5` Medium | `2` Low  
-**Post-Fix Status:** **12 / 12 VERIFIED FIXED** (`0` Open Defects in Chromium; `37 / 37` Playwright assertions PASS)
+**Summary:** **14 Reported Defects** — `1` Critical | `4` High | `6` Medium | `3` Low  
+**Post-Fix Status:** **14 / 14 VERIFIED FIXED** (`0` Open Defects in Chromium; `40 / 40` Playwright suite assertions PASS)
 
 ---
 
@@ -146,3 +146,27 @@
   - Network audit recorded `38` total requests, `0` errors (`>=400`), `0` failed requests, and **ONLY 3 external requests** (Google Fonts stylesheet + `Inter` and `Space Grotesk` `.woff2` files). `0` requests to `raw.githack.com`, `raw.githubusercontent.com`, or `.hdr` assets.
   - WebGL 3D Agent renders cleanly with procedural `<Environment resolution={256}>` `<Lightformer>` lighting (`webglAvailable: true`, `596x560` at `1440x900`).
 - **Evidence:** [typography-assets-perf-results.json](file:///c:/Users/vigne/OneDrive/Desktop/Website/Portfolio_website/tests/reports/data/typography-assets-perf-results.json) (`network.externalRequests`, `assets`), [verified_hero_at_load_1440x900.png](file:///c:/Users/vigne/OneDrive/Desktop/Website/Portfolio_website/tests/reports/screenshots/verified_hero_at_load_1440x900.png)
+
+---
+
+### DEF-013 — `ScrollScrubHighlight` light-variant resting slate (`#64748B`) fails WCAG 2.1 AA contrast (`3.95:1 < 4.5:1`) on `#ECEAE3`
+- **Severity:** **Low**
+- **Status:** **VERIFIED FIXED** (`2026-12-12`)
+- **Affected Component:** `src/components/MotionPrimitives.jsx` (`ScrollScrubHighlight` light variant)
+- **Verification Measurements (Post-Fix):**
+  - Darkened `restColor` to `#475569`, raising `#services` minimum contrast from `3.95:1` to `4.56:1`.
+  - Verified **`0` WCAG 2.1 AA failures** on both Desktop `1440x900` (`308 / 308` checked) and Mobile `390x844` (`301 / 301` checked).
+- **Evidence:** [typography-assets-perf-results.json](file:///c:/Users/vigne/OneDrive/Desktop/Website/Portfolio_website/tests/reports/data/typography-assets-perf-results.json) (`contrastFailures`), [final-redesign-qa.json](file:///c:/Users/vigne/OneDrive/Desktop/Website/Portfolio_website/tests/reports/data/final-redesign-qa.json) (`contrast`)
+
+---
+
+### DEF-014 — `MobileStickyBar` single-row flex action bar overflows its card and clips the Minimize (`X`) button on `320px`–`360px` viewports
+- **Severity:** **Medium**
+- **Status:** **VERIFIED FIXED** (Post-fix regression `2026-12-12`, `task-122`)
+- **Affected Component:** `src/components/MobileStickyBar.jsx` (`flex-wrap sm:flex-nowrap` 2-row compact layout below `sm`)
+- **Verification Measurements (Post-Fix):**
+  - **`320x568`:** `pageOverflow: false` (`320/320`), `layoutInnerOverflow: false` (`cardWidth: 296`, `cardRight: 308`). `Choose service` (`242px`, `right: 263`) + `Minimize quick contact dock` (`30px`, `left: 269, right: 299`) sit on row 1; `Chat on WhatsApp` (`136px`, `right: 157`) + `Get Quote` (`136px`, `right: 299`) sit in a 2-col grid on row 2 — all `4` controls `insideCard: true` (`0` right-edge clipping; minor ellipsis `"Chat on Whats..."` at `320px`).
+  - **`360x640`:** `pageOverflow: false`, `layoutInnerOverflow: false` (`cardWidth: 336`, `cardRight: 348`); `Choose service` (`282px`), `Minimize` (`right: 339`), `Chat on WhatsApp` (`156px`), `Get Quote` (`156px`), all `insideCard: true`.
+  - **`390x844`:** `pageOverflow: false`, `layoutInnerOverflow: false` (`cardWidth: 366`, `cardRight: 378`); `Choose service` (`312px`), `Minimize` (`right: 369`), `Chat on WhatsApp` (`171px`), `Get Quote` (`171px`), all `insideCard: true`.
+  - `tests/frontend/interactive-forms-accessibility.spec.mjs` passed **6 / 6** (`task-122`).
+- **Evidence:** [final_mobile_dock_320x568.png](file:///c:/Users/vigne/OneDrive/Desktop/Website/Portfolio_website/tests/reports/screenshots/final_mobile_dock_320x568.png), [interactive-a11y-results.json](file:///c:/Users/vigne/OneDrive/Desktop/Website/Portfolio_website/tests/reports/data/interactive-a11y-results.json) (`newUxFeatures.heroAndStickyBar.dockBreakpointChecks`)

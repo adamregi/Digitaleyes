@@ -1,6 +1,6 @@
 # Tester Agent Execution Log — Digital Eyes Frontend QA Audit & Post-Upgrade Verification
 
-**Latest Verification Date:** 2026-12-08  
+**Latest Verification Date:** 2026-12-12  
 **Workspace:** `C:\Users\vigne\OneDrive\Desktop\Website\Portfolio_website`  
 **Target URL:** `http://localhost:5173/`  
 **Scope:** Independent QA-only verification (`src/`, `index.html`, `public/`, `package.json` untouched)
@@ -30,11 +30,40 @@
 ### Phase D — Mobile-First + Desktop UX Upgrades & Sequential 5-Suite Regression (2026-12-08)
 | Step | Action / Command | Result | Observed Output / Notes |
 |---|---|---|---|
-| 7 | Initial sequential 5-suite run (`task-10`) before `Hero.jsx` / `visual-layout-spacing.spec.mjs` sync | **36 PASS, 1 FAIL** (`432.8s`) | `visual-layout-spacing.spec.mjs` failed at `1023px` (`949 !== 0`) because `Hero.jsx` was updated mid-run (`20:55:17`) to render `<HeroAgent3D isMobile={!isDesktop} />` inside `<SpotlightCard>` across all viewports (with `MobileEyeVisual` moved to `Suspense`/`CanvasErrorBoundary` fallback); `visual-layout-spacing.spec.mjs` & `responsive.spec.mjs` were updated at `20:55:30` to reflect all-viewport 3D canvas rendering. |
-| 8 | Added 2 new UX test blocks in `tests/frontend/interactive-forms-accessibility.spec.mjs` (`task-58`) | **5 / 5 PASS** (`149.4s`) | Verified Services category tabs (`13`, `5`, `3`, `4`, `2` cards + `aria-selected`), desktop 2-col zero-orphan grids, mobile swipe counter, 1-tap `#service` prefill + `#name` focus, `ScrollScrubHighlight`, `SpotlightTiltCard` 3D tilt, `HeroAgent3D` + `SpotlightCard` cues (`Tap to Blink` / `Move & Click`), `MobileEyeVisual` WebGL-unavailable SVG fallback (`179x179px`), and `MobileStickyBar` lifecycle + `Get Quote` prefill. |
-| 9 | Full sequential 5-suite regression (`task-76`: `node --test --test-concurrency=1 tests/frontend/responsive.spec.mjs tests/frontend/visual-layout-spacing.spec.mjs tests/frontend/navigation-social-footer.spec.mjs tests/frontend/typography-assets-performance.spec.mjs tests/frontend/interactive-forms-accessibility.spec.mjs`) | **39 / 39 PASS, 0 FAIL, 0 SKIP** (`438.95s` / `7m20s`) | `responsive.spec.mjs` (`23/23`: 19 viewports + 4 zoom levels, `0` horizontal page overflow), `visual-layout-spacing.spec.mjs` (`6/6`), `navigation-social-footer.spec.mjs` (`3/3`), `typography-assets-performance.spec.mjs` (`2/2`: `0` WCAG AA contrast failures, `0` console/page/HTTP `>=400` errors across `45` requests, `TTFB 16ms`, `DCL 441ms`, `FCP 900ms`, `CLS 0.0083`), `interactive-forms-accessibility.spec.mjs` (`5/5`). |
-| 10 | Focused mobile (`390x844`) viewport screenshot capture + mobile WCAG AA contrast verification (`verified_mobile_hero_390x844.png`, `verified_mobile_services_sticky_390x844.png`) | **PASS** (`0` failures across `5` controls: `12.97:1`–`16.34:1`) | Verified `MobileStickyBar` and `Services` category filter tabs/counter contrast; visually inspected `homepage_390x844.png`, `homepage_1440x900.png`, `verified_hero_at_load_1440x900.png`, `verified_services_grid_1440x900.png`, `verified_mobile_hero_390x844.png`, and `verified_mobile_services_sticky_390x844.png` via `read_file`. Noted low-severity observation that `MobileStickyBar` appears at `scrollY=0` on `390x844`, partially overlapping the bottom Hero location stat row. |
-| 11 | Updated `COMPLETE_FRONTEND_QA_REPORT.md` & `TESTER_AGENT_EXECUTION_LOG.md` | Completed | Recorded exact sequential 39/39 pass results, architectural note on `HeroAgent3D` / `MobileEyeVisual`, and updated screenshot/JSON evidence index. |
+| 7 | Full sequential 5-suite regression (`task-76`) & mobile contrast check | **39 / 39 PASS, 0 FAIL, 0 SKIP** (`438.95s`) | Verified Services category tabs, 1-tap prefill, `HeroAgent3D` / `MobileEyeVisual`, and `MobileStickyBar` lifecycle. Logged low-severity observation that `MobileStickyBar` mounted at `scrollY = 0` on `390x844`. |
+
+### Phase E — Horizontal Services Track Across All Viewports Verification (2026-12-08)
+| Step | Action / Command | Result | Observed Output / Notes |
+|---|---|---|---|
+| 8 | Final post-edit sequential 5-suite regression (`task-44`) | **40 / 40 PASS, 0 FAIL, 0 SKIP** (`525.03s`) | Verified `.services-track` single-row horizontal flex track across all viewports (`0` page overflow, uniform card sizes, Prev/Next controls, counter, progress bar). |
+
+### Phase F — Premium Corporate + Editorial + Cinematic 3D Redesign & `DEF-013` Retest (2026-12-12)
+| Step | Action / Command | Result | Observed Output / Notes |
+|---|---|---|---|
+| 9 | Updated 3 test specs (`visual-layout-spacing.spec.mjs`, `typography-assets-performance.spec.mjs`, `interactive-forms-accessibility.spec.mjs`) to match redesigned markup | Completed | Replaced `.text-3d-depth` with `#34D399` accent span check; updated base contrast fallback to `#0B1220` + `Plus Jakarta Sans`/`Inter` font check; updated `MobileStickyBar` (`scrollY=0` hidden, `scrollY>220` visible), reduced-motion static `MarqueeStrip`, `SpotlightTiltCard` `--spot-opacity: 1`, `MobileEyeVisual` `viewBox="0 0 180 120"`, `#services .services-track` selector, and `#services .lg\\:hidden.rounded-full > div` progress selector. |
+| 10 | Initial sequential 5-suite run (`task-90`) & `verify-redesign-details.mjs` + `responsive.spec.mjs` rerun (`task-96`) | **37/40 seq (`task-90`), 23/23 `responsive` (`task-96`)** | Caught real WCAG 2.1 AA contrast defect **`DEF-013`** (`ScrollScrubHighlight` `#64748B` on `#ECEAE3` = `3.95:1 < 4.5:1` for `6` spans in `#services`) and noted `TN` trust stat wrapping in `redesign_desktop_hero_1440x900.png`. |
+| 11 | Post-`DEF-013`-fix sequential 5-suite retest (`task-125`: `node --test --test-concurrency=1 tests/frontend/responsive.spec.mjs tests/frontend/visual-layout-spacing.spec.mjs tests/frontend/navigation-social-footer.spec.mjs tests/frontend/typography-assets-performance.spec.mjs tests/frontend/interactive-forms-accessibility.spec.mjs`) | **39 / 40 PASS, 1 FAIL, 0 SKIP** (`383.88s` / `6m24s`) | **`DEF-013` VERIFIED CLOSED**: `typography-assets-performance.spec.mjs` **2/2 PASS** (`0` contrast failures, `0` console/page/HTTP `>=400` errors across `44` requests), `responsive.spec.mjs` **23/23 PASS**, `visual-layout-spacing.spec.mjs` **6/6 PASS**, `navigation-social-footer.spec.mjs` **3/3 PASS**, `interactive-forms-accessibility.spec.mjs` **5/6 PASS** (test 6 hit transient `waitForTimeout(700)` smooth-scroll snap timing race at line 787). |
+| 12 | Standalone `interactive-forms-accessibility.spec.mjs` rerun + `verify-redesign-details.mjs` (`task-132`) | **6 / 6 PASS** (`99.45s`) & **`311 / 311` Contrast PASS** | Verified `interactive-forms-accessibility.spec.mjs` **6/6 PASS**, `311/311` WCAG 2.1 AA contrast pass across all sections (`#services` min `4.56:1`), scroll-based 3D Hero canvas updates (`390x844` & `1440x900`), and visually inspected refreshed `redesign_desktop_hero_1440x900.png` (single-row trust stats aligned) & `redesign_mobile_services_390x844.png` via `read_file`. |
+| 13 | Updated `COMPLETE_FRONTEND_QA_REPORT.md` & `TESTER_AGENT_EXECUTION_LOG.md` | Completed | Recorded `DEF-013` closure, `39/40` sequential + `6/6` rerun results, and `PASS WITH ACCEPTED RISKS` recommendation. |
+
+### Phase G — Mobile-First Premium Editorial + Advanced Motion Redesign QA (2026-12-12)
+| Step | Action / Command | Result | Observed Output / Notes |
+|---|---|---|---|
+| 14 | Tool & binary availability check (`agent-browser`, Playwright browsers) | Chromium Ready / Others **BLOCKED** | `chromium-1248` (`156.0.8078.4`) ready; `firefox-1555`, `webkit-2370`, and `agent-browser` CLI unavailable. |
+| 15 | Updated `interactive-forms-accessibility.spec.mjs` & `navigation-social-footer.spec.mjs` | Completed | Updated `MobileStickyBar` (`Choose service` -> `#mobile-sticky-service`, minimize/expand, `320x568` check), reduced-motion `ScrollLinkedRibbon` (`transform: none`), deterministic `waitForFunction` `Services` track scroll settle, and `773px` full-screen editorial `#mobile-nav` drawer close via link/`Escape`/toggle button. |
+| 16 | Full sequential 5-suite Playwright regression (`task-54`: `node --test --test-concurrency=1 ...`) | **40 / 40 PASS, 0 FAIL, 0 SKIP** (`393.05s`) | `interactive` **6/6**, `navigation` **3/3**, `responsive` **23/23**, `typography` **2/2**, `visual-layout` **6/6** (`0` console/page/HTTP `>=400` errors, `CLS: 0.0199`). |
+| 17 | Targeted 9-viewport, contrast, 3D scroll, Industries snap & screenshot audit (`task-70` & `task-86`) | **PASS with 1 Open Medium Defect (`DEF-014`)** | `0` document overflow & `67/67` settled `opacity: 1` across all 9 viewports (`320px–1920px`); `301/301` (`390px`) & `308/308` (`1440px`) WCAG AA contrast pass; Hero 3D canvas scroll delta verified (`38408->39048` / `133054->131723` bytes); Industries touch snap (`2537/390`) & dock `focusin` auto-hide verified; visual inspection of `final_mobile_dock_320x568.png` + DOM rects caught **`DEF-014`** (`MobileStickyBar` inner flex row `321px` overflows card at `320px` & `360px`, clipping `X` minimize button at `right: 342px > 320px`). |
+| 18 | Updated `FRONTEND_DEFECTS.md`, `COMPLETE_FRONTEND_QA_REPORT.md`, and `TESTER_AGENT_EXECUTION_LOG.md` | Completed | Logged `DEF-013` (`VERIFIED FIXED`) and `DEF-014` (`OPEN`, Medium, Frontend) with exact reproduction steps, pixel measurements, and screenshot links. |
+| 19 | Post-`DEF-014`-fix targeted regression (`task-122`: `node --test tests/frontend/interactive-forms-accessibility.spec.mjs` + `final_mobile_dock_320x568.png` visual inspection) | **6 / 6 PASS** (`125.79s`) & **`DEF-014` VERIFIED CLOSED** | Verified `MobileStickyBar` at `320x568`, `360x640`, and `390x844`: `layoutInnerOverflow: false`, `pageOverflow: false`, `0` right-edge clipping on `Minimize` (`X`), all `4` controls `insideCard: true` (`Choose service`: `242px`/`282px`/`312px`), and visually inspected refreshed `final_mobile_dock_320x568.png` via `read_file`. Updated `FRONTEND_DEFECTS.md` (`14/14` fixed, `0` open), `COMPLETE_FRONTEND_QA_REPORT.md`, and `TESTER_AGENT_EXECUTION_LOG.md`. |
+
+### Phase H — 60-30-10 Crimson (`#7E100D` / `#FEFEFE` / `#FEF650`) Palette Upgrade Verification (2026-12-12)
+| Step | Action / Command | Result | Observed Output / Notes |
+|---|---|---|---|
+| 20 | Updated `visual-layout-spacing.spec.mjs` (`h1 span.text-[#FEF650]`, `rgb(254, 246, 80)`) & `typography-assets-performance.spec.mjs` (`#7E100D` fallback `{ r: 126, g: 16, b: 13, a: 1 }`) | Completed | Replaced legacy `#34D399` and `#0B1220` assertions in `tests/frontend/`. |
+| 21 | Full sequential 5-suite Playwright regression (`task-10`: `node --test --test-concurrency=1 ...`) | **40 / 40 PASS, 0 FAIL, 0 SKIP** (`395.97s`) | `interactive` **6/6** (`103.94s`), `navigation` **3/3** (`29.84s`), `responsive` **23/23** (`169.57s`), `typography` **2/2** (`19.02s`), `visual-layout` **6/6** (`71.96s`); `0` console/page/HTTP `>=400` errors, `CLS: 0.0199`, `TTFB: 13ms`, `FCP/LCP: 924ms`. |
+| 22 | Headed Crimson all-section contrast, 3D Hero & screenshot audit (`task-49`: `verify_crimson_headed.mjs`) + visual inspection via `read_file` | **PASS (`0` failures)** | `336/336` (`390x844`) & `340/340` (`1440x900`) WCAG 2.1 AA contrast pass across all 9 surfaces (`header`, `#home`, `#about`, `#services`, `#process`, `#portfolio`, `#faq`, `#contact`, `footer`); `0` errors, `0` overflow; 3D Hero WebGL active (`49433->49898` / `162610->160639` bytes on scroll); inspected `crimson_mobile_hero_390x844.png`, `crimson_mobile_services_390x844.png`, `crimson_desktop_hero_1440x900.png`. |
+| 23 | Headed Playwright spec run (`task-58` -> fixed `navigation-social-footer.spec.mjs` `0.28s` drawer settle -> `task-74` `QA_HEADED=1` + `task-78` headless rerun) | **5 / 5 PASS (headed, `38.84s`) & 3 / 3 PASS (headless, `21.33s`)** | Added `QA_HEADED=1` toggle in `helpers.mjs` and `waitForFunction` `#mobile-nav` `>= 700px` settle wait in `navigation-social-footer.spec.mjs`; verified `drawerHeight: 770px` in headless `task-78` and full pass in headed `task-74`. |
+| 24 | Updated `COMPLETE_FRONTEND_QA_REPORT.md` & `TESTER_AGENT_EXECUTION_LOG.md` | Completed | Documented post-Crimson 40/40 sequential, 5/5 headed, 336/340 contrast, 3D Hero, and screenshot verification results (`git status` confirmed zero changes to `src/`, `index.html`, `public/`, `package.json`). |
 
 ---
 
@@ -43,29 +72,29 @@
 ### Test Scripts (`tests/frontend/`)
 - `tests/frontend/helpers.mjs`
 - `tests/frontend/responsive.spec.mjs`
-- `tests/frontend/visual-layout-spacing.spec.mjs`
-- `tests/frontend/navigation-social-footer.spec.mjs`
-- `tests/frontend/typography-assets-performance.spec.mjs`
-- `tests/frontend/interactive-forms-accessibility.spec.mjs` (updated with mobile + desktop UX feature tests)
+- `tests/frontend/visual-layout-spacing.spec.mjs` (updated 2026-12-12)
+- `tests/frontend/navigation-social-footer.spec.mjs` (updated 2026-12-12)
+- `tests/frontend/typography-assets-performance.spec.mjs` (updated 2026-12-12)
+- `tests/frontend/interactive-forms-accessibility.spec.mjs` (updated 2026-12-12)
 
-### JSON Measurement Reports (`tests/reports/data/` — Updated 2026-12-08)
+### JSON Measurement Reports (`tests/reports/data/` — Updated 2026-12-12)
+- `tests/reports/data/crimson-palette-qa.json`
 - `tests/reports/data/responsive-results.json`
 - `tests/reports/data/visual-layout-results.json`
 - `tests/reports/data/navigation-footer-results.json`
 - `tests/reports/data/typography-assets-perf-results.json`
 - `tests/reports/data/interactive-a11y-results.json`
-- `tests/reports/data/gsap-sticky-results.json`
+- `tests/reports/data/redesign-details.json`
+- `tests/reports/data/final-redesign-qa.json`
 
-### Screenshots (`tests/reports/screenshots/` — Fresh 2026-12-08 Captures)
+### Screenshots (`tests/reports/screenshots/` — Fresh 2026-12-12 Captures)
+- `crimson_mobile_hero_390x844.png`, `crimson_mobile_services_390x844.png`, `crimson_desktop_hero_1440x900.png`
+- `final_mobile_hero_390x844.png`, `final_mobile_dock_320x568.png`, `final_mobile_about_390x844.png`, `final_mobile_services_390x844.png`, `final_desktop_hero_1440x900.png`
+- `redesign_mobile_hero_390x844.png`, `redesign_mobile_services_390x844.png`, `redesign_desktop_hero_1440x900.png`, `redesign_desktop_about_1440x900.png`
 - `homepage_390x844.png`, `homepage_1440x900.png`, `homepage_320x568.png`, `homepage_768x1024.png`, `homepage_1280x720.png`, `homepage_1920x1080.png`
-- `verified_mobile_hero_390x844.png`, `verified_mobile_services_sticky_390x844.png`
+- `verified_services_horizontal_1440x900.png`, `verified_services_horizontal_390x844.png`
 - `verified_hero_at_load_1440x900.png`, `verified_hero_3d_text_1440x900.png`, `verified_padding_390x844.png`, `verified_services_grid_1440x900.png`, `verified_process_grid_768x1024.png`
-- `mobile_menu_open_390x844.png`, `verified_footer_social_legal_1440x900.png`, `verified_footer_legal_modal_1440x900.png`, `hero_3d_character_1440x900.png`
-
-### Root Deliverables
-- `COMPLETE_FRONTEND_QA_REPORT.md`
-- `FRONTEND_DEFECTS.md`
-- `TESTER_AGENT_EXECUTION_LOG.md`
+- `mobile_menu_open_390x844.png`, `verified_footer_social_legal_1440x900.png`, `verified_footer_legal_modal_1440x900.png`
 
 ---
 

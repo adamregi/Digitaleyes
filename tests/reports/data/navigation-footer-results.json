@@ -43,9 +43,12 @@
   ],
   "mobileMenu": {
     "mobileLinksCount": 7,
+    "drawerHeight": 777,
     "closedAfterLinkClick": true,
     "closedAfterEscape": true,
-    "closedAfterOutsideClick": true,
+    "closedAfterToggleClick": true,
+    "ariaExpandedWhenOpen": "true",
+    "ariaExpandedWhenClosed": "false",
     "ariaExpandedPresent": true
   },
   "allAnchors": [
@@ -218,6 +221,54 @@
       "location": "main"
     },
     {
+      "text": "01 Paid Media & ROI Performance Marketing Campaigns",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "02 Maps & Search Local SEO & Google Rankings",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "03 Web Engineering Website Design & Development",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "04 Brand Presence Social Media Management",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "05 Visual Identity Creative Graphic Designs",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "06 AI Production AI Video Commercials",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "07 Conversion Funnel Lead Generation Campaigns",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
+      "text": "08 Executive Authority Personal Branding",
+      "href": "#contact",
+      "targetExists": true,
+      "location": "main"
+    },
+    {
       "text": "Explore Our Portfolio",
       "href": "#contact",
       "targetExists": true,
@@ -300,12 +351,6 @@
       "href": "https://www.youtube.com/@digitaleyesin",
       "targetExists": true,
       "location": "footer"
-    },
-    {
-      "text": "Chat on WhatsApp",
-      "href": "https://wa.me/919840000000?text=Hi%20Digital%20Eyes!%20I'm%20looking%20for%20digital%20marketing%20services%20for%20my%20business.%20I'd%20like%20to%20discuss%20my%20requirements%20and%20get%20a%20customised%20quotation.%0A%0A*Service Interested In:* Local%20SEO%20%26%20Google%20Business%20Profile",
-      "targetExists": true,
-      "location": "main"
     }
   ],
   "footer": {

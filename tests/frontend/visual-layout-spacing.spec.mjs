@@ -67,16 +67,19 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
     await scrollThroughPage(page);
 
     const sections = await page.evaluate(() => {
-      const els = [...document.querySelectorAll('main > section, footer')];
+      const els = [...document.querySelectorAll('main > section, main > .pin-spacer, footer')];
       return els.map((el, idx) => {
+        const isPinSpacer = el.classList.contains('pin-spacer');
+        const sectionEl = isPinSpacer ? el.querySelector('section') || el : el;
         const rect = el.getBoundingClientRect();
-        const cs = getComputedStyle(el);
+        const cs = getComputedStyle(sectionEl);
         const top = rect.top + window.scrollY;
         const bottom = rect.bottom + window.scrollY;
         return {
           index: idx,
-          tag: el.tagName.toLowerCase(),
-          id: el.id || (el.tagName.toLowerCase() === 'footer' ? 'footer' : `section-${idx}`),
+          tag: sectionEl.tagName.toLowerCase(),
+          id: sectionEl.id || (sectionEl.tagName.toLowerCase() === 'footer' ? 'footer' : `section-${idx}`),
+          isPinned: isPinSpacer,
           top: Math.round(top),
           bottom: Math.round(bottom),
           height: Math.round(rect.height),
@@ -93,20 +96,26 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
     }
     auditData.sections1440 = sections;
 
-    // Capture Hero 3D text gradient+shadow verification evidence
+    // Capture Hero selective gradient keyword typography verification
     const h1 = page.locator('h1');
     await h1.screenshot({ path: screenshotPath('verified_hero_3d_text_1440x900.png') });
     auditData.hero3dTextCheck = await page.evaluate(() => {
-      const span = document.querySelector('h1 .text-3d-depth');
-      if (!span) return null;
-      const cs = getComputedStyle(span);
+      const gradWord = document.querySelector('h1 .hero-gradient-text');
+      const allWords = [...document.querySelectorAll('h1 .split-word-inner')];
+      const plainWord = allWords.find((w) => !w.classList.contains('hero-gradient-text'));
+      if (!gradWord || !plainWord) return null;
+      const gcs = getComputedStyle(gradWord);
+      const pcs = getComputedStyle(plainWord);
       return {
-        text: span.innerText,
-        color: cs.color,
-        webkitTextFillColor: cs.webkitTextFillColor,
-        backgroundClip: cs.backgroundClip,
-        webkitBackgroundClip: cs.webkitBackgroundClip,
-        textShadow: cs.textShadow,
+        gradientWords: allWords.filter((w) => w.classList.contains('hero-gradient-text')).map((w) => w.textContent).join(' '),
+        plainWords: allWords.filter((w) => !w.classList.contains('hero-gradient-text')).map((w) => w.textContent).join(' '),
+        textTransform: getComputedStyle(document.querySelector('h1')).textTransform,
+        backgroundImage: gcs.backgroundImage,
+        backgroundClip: gcs.backgroundClip,
+        webkitBackgroundClip: gcs.webkitBackgroundClip,
+        webkitTextFillColor: gcs.webkitTextFillColor,
+        textShadow: gcs.textShadow,
+        plainColor: pcs.color,
       };
     });
 
@@ -118,11 +127,36 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
         assert.ok(Math.abs(s.gapFromPrevious) <= 2, `Unexpected gap between sections before ${s.id}: ${s.gapFromPrevious}px`);
       }
     }
-    assert.ok(auditData.hero3dTextCheck, 'Hero .text-3d-depth span must exist');
+    assert.ok(auditData.hero3dTextCheck, 'Hero selective gradient keywords & plain contrast words must exist');
+    assert.equal(
+      auditData.hero3dTextCheck.gradientWords,
+      'Grow It Digitally.',
+      `Only selected keywords should use gradient styling, got: "${auditData.hero3dTextCheck.gradientWords}"`
+    );
+    assert.equal(
+      auditData.hero3dTextCheck.plainWords,
+      'You Run Your Business. We',
+      `Primary heading words must remain solid crisp #FEFEFE, got: "${auditData.hero3dTextCheck.plainWords}"`
+    );
+    assert.ok(
+      auditData.hero3dTextCheck.backgroundImage.includes('rgb(243, 46, 53)') &&
+        auditData.hero3dTextCheck.backgroundImage.includes('rgb(78, 80, 222)'),
+      `Hero gradient must transition #F32E35 -> #4E50DE (got: ${auditData.hero3dTextCheck.backgroundImage})`
+    );
+    assert.equal(
+      auditData.hero3dTextCheck.backgroundClip,
+      'text',
+      `Hero gradient span must use background-clip: text (got: ${auditData.hero3dTextCheck.backgroundClip})`
+    );
+    assert.equal(
+      auditData.hero3dTextCheck.textTransform,
+      'uppercase',
+      `Hero H1 must render uppercase to match reference hierarchy (got: ${auditData.hero3dTextCheck.textTransform})`
+    );
     assert.equal(
       auditData.hero3dTextCheck.textShadow,
       'none',
-      `DEFECT: Transparent gradient text should not have opaque textShadow bleeding through (got: ${auditData.hero3dTextCheck.textShadow})`
+      `Hero accent span should have clean typography with no textShadow collision (got: ${auditData.hero3dTextCheck.textShadow})`
     );
   });
 
@@ -133,7 +167,7 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
     await scrollThroughPage(page);
 
     const containers = await page.evaluate(() => {
-      const list = [...document.querySelectorAll('.max-w-7xl, .max-w-5xl, .max-w-4xl')];
+      const list = [...document.querySelectorAll('.fluid-container, .max-w-7xl, .max-w-5xl, .max-w-4xl')];
       return list.map((el, i) => {
         const cs = getComputedStyle(el);
         const section = el.closest('section, header, footer');
@@ -210,15 +244,15 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
       }
 
       return {
-        servicesLg: inspectGrid('#services .grid'),
+        servicesLg: inspectGrid('#services .services-track'),
         whyChooseLg: inspectGrid('#process .grid:nth-of-type(1), #process > div > div:nth-child(1) .grid'),
         processStepsLg: inspectGrid('#process > div > div:nth-child(2) .grid'),
         portfolioLg: inspectGrid('#portfolio .grid'),
       };
     });
 
-    // Capture screenshot of bottom of Services grid showing orphan card 13
-    const lastServiceCard = pageD.locator('#services .grid > div').last();
+    // Capture screenshot of Services horizontal track
+    const lastServiceCard = pageD.locator('#services .services-track > div').last();
     await lastServiceCard.scrollIntoViewIfNeeded();
     await pageD.waitForTimeout(300);
     await pageD.screenshot({ path: screenshotPath('verified_services_grid_1440x900.png') });
@@ -258,7 +292,7 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
         };
       }
       return {
-        servicesMd: inspectGrid('#services .grid'),
+        servicesMd: inspectGrid('#services .services-track'),
         processStepsMd: inspectGrid('#process > div > div:nth-child(2) .grid'),
       };
     });
@@ -329,11 +363,11 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
     }
   });
 
-  it('Verifies 3D Canvas renders cleanly with valid dimensions on mobile/tablet (<1024px) and desktop (>=1024px)', async () => {
+  it('Verifies Hero 3D sculpture canvas renders cleanly on Hero right side at mobile/tablet (<1024px) and desktop (>=1024px) without overflow', async () => {
     const checks = [
-      { width: 390, height: 844, expectVisible: true },
-      { width: 1023, height: 768, expectVisible: true },
-      { width: 1024, height: 768, expectVisible: true },
+      { width: 390, height: 844 },
+      { width: 1023, height: 768 },
+      { width: 1024, height: 768 },
     ];
     for (const c of checks) {
       const ctx = await browser.newContext({ viewport: { width: c.width, height: c.height } });
@@ -342,18 +376,21 @@ describe('Visual Layout, Spacing, Padding Consistency, Grid Orphans & Sticky Hea
       await page.waitForSelector('#home canvas', { timeout: 10000 });
       const state = await page.evaluate(() => {
         const canvas = document.querySelector('#home canvas');
+        const h1 = document.querySelector('#home h1');
         return {
           canvasExists: Boolean(canvas),
           canvasWidth: canvas ? Math.round(canvas.getBoundingClientRect().width) : 0,
           canvasHeight: canvas ? Math.round(canvas.getBoundingClientRect().height) : 0,
+          h1Visible: Boolean(h1 && h1.getBoundingClientRect().height > 0),
           overflow: document.documentElement.scrollWidth > window.innerWidth,
         };
       });
       auditData.canvasBreakpoints.push({ ...c, ...state });
       await ctx.close();
 
-      assert.ok(state.canvasWidth > 0 && state.canvasHeight > 0, `3D Canvas must have dimensions at ${c.width}px`);
-      assert.equal(state.overflow, false, `3D Canvas must not cause horizontal overflow at ${c.width}px`);
+      assert.ok(state.canvasExists && state.canvasWidth > 0 && state.canvasHeight > 0, `Hero 3D canvas must have dimensions at ${c.width}px`);
+      assert.equal(state.h1Visible, true, `Hero H1 must remain visible at ${c.width}px`);
+      assert.equal(state.overflow, false, `Hero banner must not cause horizontal overflow at ${c.width}px`);
     }
   });
 });

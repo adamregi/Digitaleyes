@@ -143,16 +143,26 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
       await form.screenshot({ path: screenshotPath('defect_form_whitespace_bypass_1440x900.png') });
     }
 
-    // 3. Valid submission
+    // 2b. Short message rejected cleanly by Express /api/contact backend validation (zero window.open)
+    await page.waitForTimeout(1600);
+    await page.locator('#name').fill('Arun Kumar');
+    await page.locator('#service').selectOption('Meta Ads – Facebook & Instagram Advertising');
+    await page.locator('#message').fill('Hi');
+    await submitBtn.click();
+    await page.locator('#message-error').waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+    const shortMsgErrorText = (await page.locator('#message-error').innerText().catch(() => '')).trim();
+    const openedOnShortMsg = await page.evaluate(() => window.__openedUrls.length);
+
+    // 3. Valid submission (with UTM attribution preserved)
     await page.evaluate(() => {
       window.__openedUrls = [];
     });
-    await page.waitForTimeout(4200); // wait for submitted state reset if triggered
     await page.locator('#name').fill('Arun Kumar');
     await page.locator('#service').selectOption('Meta Ads – Facebook & Instagram Advertising');
     await page.locator('#message').fill('Looking for lead generation in Chennai.');
     await submitBtn.click();
-    await page.waitForTimeout(250);
+    await page.waitForFunction(() => window.__openedUrls.length > 0, { timeout: 6000 }).catch(() => {});
+    await page.waitForTimeout(200);
 
     const submittedText = await submitBtn.innerText();
     const openedOnValid = await page.evaluate(() => [...window.__openedUrls]);
@@ -176,6 +186,8 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
       whitespacePayload: openedOnWhitespace[0] || null,
       validSubmissionOpenedCount: openedOnValid.length,
       validPayload: openedOnValid[0] || null,
+      shortMsgErrorText,
+      openedOnShortMsg,
       confirmationUiText: submittedText.trim(),
       contactLinks,
     };
@@ -183,10 +195,12 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
     await context.close();
 
     assert.equal(auditData.form.emptyBlockedByNativeRequired, true, 'Empty form submit must be blocked');
+    assert.equal(openedOnShortMsg, 0, 'Short (<10 chars) message rejected by backend must not open WhatsApp');
+    assert.ok(shortMsgErrorText.length > 0, 'Backend validation error must be rendered beneath #message');
     assert.equal(auditData.form.validSubmissionOpenedCount, 1, 'Valid form submit must call window.open once');
     assert.ok(
       auditData.form.validPayload.url.startsWith('https://wa.me/919840000000?text='),
-      `Valid payload must target updated wa.me URL (919840000000), got: ${auditData.form.validPayload?.url}`
+      `Valid payload must target backend-generated wa.me URL (919840000000), got: ${auditData.form.validPayload?.url}`
     );
     assert.equal(contactLinks.hasPlaceholderNumber, false, 'Contact section must not display placeholder +91 99999 99999');
     assert.equal(contactLinks.telHref, 'tel:+919840000000', 'Contact section must provide clickable tel: link');
@@ -264,7 +278,7 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
     auditData.accessibility = { ...a11y, focusStates };
     await context.close();
 
-    // Reduced-motion test
+    // Reduced-motion test: ScrollLinkedRibbon must remain static at transform: none
     const rmContext = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       reducedMotion: 'reduce',
@@ -273,23 +287,26 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
     await rmPage.goto(BASE_URL, { waitUntil: 'networkidle' });
     await scrollThroughPage(rmPage);
 
-    const marqueeEl = rmPage.locator('#portfolio .whitespace-nowrap.w-max').first();
-    const transform1 = await marqueeEl.evaluate((el) => getComputedStyle(el).transform);
-    await rmPage.waitForTimeout(700);
-    const transform2 = await marqueeEl.evaluate((el) => getComputedStyle(el).transform);
+    const ribbonTracks = rmPage.locator('#home .whitespace-nowrap.w-max, #portfolio .whitespace-nowrap.w-max');
+    const ribbonCount = await ribbonTracks.count();
+    const ribbonStates = [];
+    for (let i = 0; i < ribbonCount; i++) {
+      const track = ribbonTracks.nth(i);
+      const visible = await track.isVisible();
+      const t1 = await track.evaluate((el) => getComputedStyle(el).transform);
+      await rmPage.evaluate((y) => window.scrollTo(0, y), 600);
+      await rmPage.waitForTimeout(250);
+      const t2 = await track.evaluate((el) => getComputedStyle(el).transform);
+      ribbonStates.push({ index: i, visible, transformBefore: t1, transformAfter: t2 });
+    }
 
-    const typewriterEl = rmPage.locator('#home').locator('span.text-\\[\\#3DF5A6\\].font-semibold').first();
-    const tw1 = await typewriterEl.innerText();
-    await rmPage.waitForTimeout(500);
-    const tw2 = await typewriterEl.innerText();
+    const scrubWordColor = await rmPage.locator('#services .scrub-word').first().evaluate((el) => getComputedStyle(el).color);
 
     auditData.reducedMotion = {
-      marqueeMovedUnderReducedMotion: transform1 !== transform2,
-      transform1,
-      transform2,
-      typewriterChangedUnderReducedMotion: tw1 !== tw2,
-      tw1,
-      tw2,
+      ribbonCount,
+      ribbonStates,
+      allRibbonsStaticNone: ribbonStates.every((r) => r.visible && r.transformBefore === 'none' && r.transformAfter === 'none'),
+      scrubWordColor,
     };
 
     await rmContext.close();
@@ -297,15 +314,11 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
     assert.equal(a11y.h1Count, 1, 'Page must have exactly one H1');
     assert.equal(a11y.inputsWithoutLabel, 0, 'All form fields must have labels');
     assert.equal(a11y.hasSkipLink, true, 'Page must include a skip-to-content link');
+    assert.ok(ribbonCount >= 2, `Expected >=2 ScrollLinkedRibbon tracks (#home & #portfolio), got ${ribbonCount}`);
     assert.equal(
-      auditData.reducedMotion.marqueeMovedUnderReducedMotion,
-      false,
-      'DEFECT: Infinite MarqueeStrip animation continues moving when prefers-reduced-motion: reduce is active'
-    );
-    assert.equal(
-      auditData.reducedMotion.typewriterChangedUnderReducedMotion,
-      false,
-      'TypewriterText must remain static when prefers-reduced-motion: reduce is active'
+      auditData.reducedMotion.allRibbonsStaticNone,
+      true,
+      `DEFECT: ScrollLinkedRibbon must remain visible at transform: none under prefers-reduced-motion: reduce, got: ${JSON.stringify(ribbonStates)}`
     );
   });
 
@@ -376,12 +389,16 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
       return [...document.querySelectorAll('#services .scrub-word')].map((w) => getComputedStyle(w).color);
     });
 
-    // Verify SpotlightTiltCard pointer tilt on desktop
+    // Verify SpotlightTiltCard radial pointer spotlight on desktop
     const firstCard = deskPage.locator('#services .service-card').first();
     const cardBox = await firstCard.boundingBox();
     await deskPage.mouse.move(cardBox.x + cardBox.width * 0.8, cardBox.y + cardBox.height * 0.25);
     await deskPage.waitForTimeout(150);
-    const tiltTransform = await firstCard.evaluate((el) => el.style.transform);
+    const spotlightHover = await firstCard.evaluate((el) => ({
+      spotOpacity: el.style.getPropertyValue('--spot-opacity'),
+      mx: el.style.getPropertyValue('--mx'),
+      my: el.style.getPropertyValue('--my'),
+    }));
     await deskPage.mouse.move(10, 10);
     await deskPage.waitForTimeout(150);
 
@@ -420,7 +437,7 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
         const tabs = [...document.querySelectorAll('#services [role="tab"]')];
         const selectedTab = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
         const cards = [...document.querySelectorAll('#services .service-card')];
-        const counterEl = document.querySelector('#services .lg\\:hidden .font-display');
+        const counterEl = document.querySelector('#services [role="tablist"] ~ div .tabular-nums');
         return {
           selectedLabel: selectedTab?.innerText.trim() || null,
           matchesExpectedTab: selectedTab?.innerText.trim() === label,
@@ -433,10 +450,10 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
       mobileTabs.push({ ...tab, ...state });
     }
 
-    // Switch to Growth & Ads and click 1-tap prefill on Meta Ads
+    // Switch to Growth & Ads and click 1-tap prefill on first visible card (Local SEO)
     await mobPage.getByRole('tab', { name: 'Growth & Ads' }).click();
-    await mobPage.waitForTimeout(200);
-    const mobServiceTitle = 'Meta Ads – Facebook & Instagram Advertising';
+    await mobPage.waitForTimeout(250);
+    const mobServiceTitle = 'Local SEO & Google Business Profile';
     const mobCard = mobPage.locator('#services .service-card', { hasText: mobServiceTitle });
     await mobCard.locator('a', { hasText: 'Find the Right Solution' }).click();
     await mobPage.waitForTimeout(700);
@@ -452,7 +469,7 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
       desktopTabs,
       mobileTabs,
       scrubWordCount: scrubColors.length,
-      spotlightTiltTransform: tiltTransform,
+      spotlightHover,
       desktopPrefill,
       mobilePrefill,
       deskErrors: [...deskConsoleErrors, ...deskPageErrors],
@@ -467,14 +484,15 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
       assert.equal(t.overflow, false, `Desktop tab "${t.label}" must not cause horizontal overflow`);
     }
     for (const t of mobileTabs) {
+      const expectedCounter = `01 / ${String(t.count).padStart(2, '0')}`;
       assert.equal(t.cardCount, t.count, `Mobile tab "${t.label}" expected ${t.count} cards, got ${t.cardCount}`);
       assert.equal(t.matchesExpectedTab, true, `Mobile tab "${t.label}" aria-selected mismatch`);
-      assert.equal(t.counterText, `1 / ${t.count}`, `Mobile swipe counter expected "1 / ${t.count}", got "${t.counterText}"`);
+      assert.equal(t.counterText, expectedCounter, `Mobile counter expected "${expectedCounter}", got "${t.counterText}"`);
       assert.equal(t.overflow, false, `Mobile tab "${t.label}" must not cause horizontal overflow`);
     }
 
     assert.ok(scrubColors.length > 0, 'ScrollScrubHighlight should render .scrub-word spans');
-    assert.ok(tiltTransform.includes('perspective(900px)'), `SpotlightTiltCard should apply 3D tilt on desktop hover, got: ${tiltTransform}`);
+    assert.equal(spotlightHover.spotOpacity, '1', `SpotlightTiltCard should activate radial spotlight (--spot-opacity: 1) on desktop hover, got: ${JSON.stringify(spotlightHover)}`);
     assert.equal(desktopPrefill.selectedService, targetServiceTitle, 'Desktop 1-tap prefill must select clicked service in #service');
     assert.equal(desktopPrefill.activeElementId, 'name', 'Desktop 1-tap prefill must focus #name');
     assert.equal(mobilePrefill.selectedService, mobServiceTitle, 'Mobile 1-tap prefill must select clicked service in #service');
@@ -483,8 +501,8 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
     assert.equal(auditData.newUxFeatures.services.mobErrors.length, 0, 'Zero mobile console/page errors during Services interactions');
   });
 
-  it('Verifies Hero 3D Stage / MobileEyeVisual fallback and MobileStickyBar lifecycle & quote prefill (390x844 & 1440x900)', async () => {
-    // 1. Desktop 1440x900: MobileStickyBar hidden, Hero 3D Stage visible
+  it('Verifies Hero 3D sculpture stage, WebGL fallback, and MobileStickyBar lifecycle & quote prefill (390x844 & 1440x900)', async () => {
+    // 1. Desktop 1440x900: MobileStickyBar hidden, 3D sculpture canvas visible
     const deskCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const deskPage = await deskCtx.newPage();
     await deskPage.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -496,68 +514,99 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
       const stickyBar = document.querySelector('aside[aria-label="Quick contact actions"]');
       const stickyStyle = stickyBar ? getComputedStyle(stickyBar) : null;
       const canvas = document.querySelector('#home canvas');
-      const heroText = document.querySelector('#home')?.innerText || '';
       return {
         stickyBarHiddenOnDesktop: !stickyBar || stickyStyle.display === 'none' || stickyBar.getBoundingClientRect().height === 0,
         canvasWidth: canvas ? Math.round(canvas.getBoundingClientRect().width) : 0,
         canvasHeight: canvas ? Math.round(canvas.getBoundingClientRect().height) : 0,
-        hasMoveAndClickCue: heroText.includes('Move & Click'),
       };
     });
     await deskCtx.close();
 
-    // 2. Mobile 390x844: Hero 3D Stage ("Tap to Blink") + MobileStickyBar visibility lifecycle + Get Quote prefill
+    // 1b. WebGL unavailable fallback check: static organic sculpture SVG renders cleanly
+    const fbCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const fbPage = await fbCtx.newPage();
+    await fbPage.addInitScript(() => {
+      const origGetContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') return null;
+        return origGetContext.call(this, type, ...args);
+      };
+    });
+    await fbPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+    const webglFallbackRendered = await fbPage.locator('#home [data-webgl-fallback="true"] svg').isVisible();
+    await fbCtx.close();
+
+    // 2. Mobile 390x844: 3D sculpture canvas + MobileStickyBar visibility lifecycle (hidden at scrollY=0, visible >220px) + Get Quote prefill
     const mobCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mobPage = await mobCtx.newPage();
     await mobPage.goto(BASE_URL, { waitUntil: 'networkidle' });
     await mobPage.waitForSelector('#home canvas', { timeout: 10000 });
+    await mobPage.waitForTimeout(300);
 
+    const stickyBar = mobPage.locator('aside[aria-label="Quick contact actions"]');
+    const stickyAtHeroTop = await stickyBar.isVisible();
     const mobileHeroState = await mobPage.evaluate(() => {
       const canvas = document.querySelector('#home canvas');
-      const heroText = document.querySelector('#home')?.innerText || '';
       return {
+        scrollY: window.scrollY,
         canvasWidth: canvas ? Math.round(canvas.getBoundingClientRect().width) : 0,
         canvasHeight: canvas ? Math.round(canvas.getBoundingClientRect().height) : 0,
-        hasTapToBlinkCue: heroText.includes('Tap to Blink'),
         overflowAtHero: document.documentElement.scrollWidth > window.innerWidth,
+        stickyAtHeroTop: Boolean(document.querySelector('aside[aria-label="Quick contact actions"]')),
       };
     });
 
-    // Mid-scroll (#services): MobileStickyBar visible
+    // Mid-scroll (#services, scrollY > 220): MobileStickyBar visible
     await mobPage.locator('#services').scrollIntoViewIfNeeded();
-    await mobPage.waitForTimeout(450);
-    const stickyAtMidScroll = await mobPage.locator('aside[aria-label="Quick contact actions"]').isVisible();
-    const stickyBox = await mobPage.locator('aside[aria-label="Quick contact actions"]').boundingBox();
+    await stickyBar.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+    const midScrollY = await mobPage.evaluate(() => Math.round(window.scrollY));
+    const stickyAtMidScroll = await stickyBar.isVisible();
+    const stickyBox = stickyAtMidScroll ? await stickyBar.boundingBox() : null;
 
     // Open mobile menu -> MobileStickyBar auto-hides
     await mobPage.locator('button[aria-label="Toggle Menu"]').click();
-    await mobPage.waitForTimeout(350);
-    const stickyWithMenuOpen = await mobPage.locator('aside[aria-label="Quick contact actions"]').isVisible();
+    await stickyBar.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+    const stickyWithMenuOpen = await stickyBar.isVisible();
 
     // Close mobile menu -> MobileStickyBar reappears
     await mobPage.locator('button[aria-label="Toggle Menu"]').click();
-    await mobPage.waitForTimeout(350);
-    const stickyAfterMenuClose = await mobPage.locator('aside[aria-label="Quick contact actions"]').isVisible();
+    await stickyBar.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+    const stickyAfterMenuClose = await stickyBar.isVisible();
 
     // Scroll to #contact -> MobileStickyBar auto-hides
     await mobPage.locator('#contact').scrollIntoViewIfNeeded();
-    await mobPage.waitForTimeout(450);
-    const stickyAtContact = await mobPage.locator('aside[aria-label="Quick contact actions"]').isVisible();
+    await stickyBar.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+    const stickyAtContact = await stickyBar.isVisible();
 
     // Scroll to footer -> MobileStickyBar auto-hides
     await mobPage.locator('footer').scrollIntoViewIfNeeded();
-    await mobPage.waitForTimeout(450);
-    const stickyAtFooter = await mobPage.locator('aside[aria-label="Quick contact actions"]').isVisible();
+    await stickyBar.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+    const stickyAtFooter = await stickyBar.isVisible();
 
-    // Scroll back to #services, change service in sticky bar & click Get Quote
+    // Scroll back to #services, test minimize/expand dock, open service selector, select "Google Ads", & click Get Quote
     await mobPage.locator('#services').scrollIntoViewIfNeeded();
-    await mobPage.waitForTimeout(450);
-    await mobPage.locator('#mobile-sticky-service').selectOption('Google Ads');
+    await stickyBar.waitFor({ state: 'visible', timeout: 3000 });
+
+    const minimizeBtn = stickyBar.locator('button[aria-label="Minimize quick contact dock"]');
+    await minimizeBtn.click();
+    const expandBtn = stickyBar.locator('button[aria-label="Expand quick contact dock"]');
+    await expandBtn.waitFor({ state: 'visible', timeout: 2500 });
+    const dockMinimizedOk = await expandBtn.isVisible();
+
+    await expandBtn.click();
+    const chooseServiceBtn = stickyBar.locator('button[aria-label="Choose service"]');
+    await chooseServiceBtn.waitFor({ state: 'visible', timeout: 2500 });
+    const dockExpandedOk = await chooseServiceBtn.isVisible();
+
+    await chooseServiceBtn.click();
+    const stickySelect = mobPage.locator('#mobile-sticky-service');
+    await stickySelect.waitFor({ state: 'visible', timeout: 2500 });
+    await stickySelect.selectOption('Google Ads');
     const stickyWaHref = await mobPage
       .locator('aside[aria-label="Quick contact actions"] a', { hasText: 'Chat on WhatsApp' })
       .getAttribute('href');
     await mobPage.locator('aside[aria-label="Quick contact actions"] button', { hasText: 'Get Quote' }).click();
-    await mobPage.waitForTimeout(700);
+    await mobPage.waitForFunction(() => document.activeElement?.id === 'name', { timeout: 3000 });
 
     const stickyQuoteResult = await mobPage.evaluate(() => ({
       selectedService: document.querySelector('#service')?.value || null,
@@ -566,91 +615,149 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
 
     await mobCtx.close();
 
-    // 3. Verify MobileEyeVisual SVG renders cleanly as CanvasErrorBoundary fallback when WebGL is unavailable on 390x844
-    const fallbackCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const fallbackPage = await fallbackCtx.newPage();
-    await fallbackPage.addInitScript(() => {
-      const origGetContext = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
-        if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') return null;
-        return origGetContext.call(this, type, ...args);
-      };
-    });
-    await fallbackPage.goto(BASE_URL, { waitUntil: 'networkidle' });
-    await fallbackPage.waitForTimeout(600);
-    const fallbackEyeState = await fallbackPage.evaluate(() => {
-      const svg = document.querySelector('#home svg[viewBox="0 0 220 220"]');
-      const rect = svg ? svg.getBoundingClientRect() : null;
-      return {
-        mobileEyeSvgRendered: Boolean(svg),
-        svgWidth: rect ? Math.round(rect.width) : 0,
-        svgHeight: rect ? Math.round(rect.height) : 0,
-      };
-    });
-    await fallbackCtx.close();
+    // 2b. Verify MobileStickyBar at 320x568, 360x640, and 390x844 has 0 inner/page overflow and 0 clipping (DEF-014 regression)
+    const dockBreakpointChecks = [];
+    for (const dockVp of [
+      { width: 320, height: 568 },
+      { width: 360, height: 640 },
+      { width: 390, height: 844 },
+    ]) {
+      const dCtx = await browser.newContext({ viewport: dockVp });
+      const dPage = await dCtx.newPage();
+      await dPage.goto(BASE_URL, { waitUntil: 'load' });
+      await dPage.evaluate(() => document.fonts.ready);
+      await dPage.evaluate(() => {
+        const el = document.querySelector('#services');
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' });
+      });
+      const dSticky = dPage.locator('aside[aria-label="Quick contact actions"]');
+      await dSticky.waitFor({ state: 'visible', timeout: 3000 });
+      await dPage.waitForTimeout(350);
+
+      if (dockVp.width === 320) {
+        await dPage.screenshot({ path: screenshotPath('final_mobile_dock_320x568.png') });
+      }
+
+      const state = await dPage.evaluate(() => {
+        const dock = document.querySelector('aside[aria-label="Quick contact actions"]');
+        const card = dock?.firstElementChild;
+        const cardRect = card ? card.getBoundingClientRect() : null;
+        const layoutWrap = card?.lastElementChild;
+        const chooseBtn = dock?.querySelector('button[aria-label="Choose service"]');
+        const minBtn = dock?.querySelector('button[aria-label="Minimize quick contact dock"]');
+        const waLink = [...(dock?.querySelectorAll('a') || [])].find((a) => a.innerText.includes('Chat on WhatsApp'));
+        const quoteBtn = [...(dock?.querySelectorAll('button') || [])].find((b) => b.innerText.includes('Get Quote'));
+
+        const controls = [chooseBtn, minBtn, waLink, quoteBtn].map((el) => {
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return {
+            label: el.getAttribute('aria-label') || el.innerText.trim(),
+            left: Math.round(r.left),
+            right: Math.round(r.right),
+            width: Math.round(r.width),
+            height: Math.round(r.height),
+            textTruncated: el.scrollWidth > el.clientWidth + 1,
+            insideCard: cardRect ? r.left >= cardRect.left - 1 && r.right <= cardRect.right + 1 : false,
+          };
+        });
+
+        return {
+          innerWidth: window.innerWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          pageOverflow: document.documentElement.scrollWidth > window.innerWidth,
+          dockVisible: Boolean(dock && cardRect && cardRect.height > 0),
+          cardWidth: cardRect ? Math.round(cardRect.width) : 0,
+          cardRight: cardRect ? Math.round(cardRect.right) : 0,
+          layoutInnerOverflow: layoutWrap ? layoutWrap.scrollWidth > layoutWrap.clientWidth : true,
+          controls,
+        };
+      });
+      dockBreakpointChecks.push(state);
+      await dCtx.close();
+    }
+    const xsDockState = dockBreakpointChecks[0];
 
     auditData.newUxFeatures.heroAndStickyBar = {
       desktopState,
       mobileHeroState,
       stickyLifecycle: {
+        stickyAtHeroTop,
+        midScrollY,
         stickyAtMidScroll,
         stickyBox,
         stickyWithMenuOpen,
         stickyAfterMenuClose,
         stickyAtContact,
         stickyAtFooter,
+        dockMinimizedOk,
+        dockExpandedOk,
       },
+      xsDockState,
+      dockBreakpointChecks,
       stickyWaHref,
       stickyQuoteResult,
-      fallbackEyeState,
     };
 
     assert.equal(desktopState.stickyBarHiddenOnDesktop, true, 'MobileStickyBar must be hidden on desktop (1440x900)');
     assert.ok(desktopState.canvasWidth > 0 && desktopState.canvasHeight > 0, 'Desktop Hero 3D canvas must render');
-    assert.equal(desktopState.hasMoveAndClickCue, true, 'Desktop Hero stage should show "Move & Click"');
+    assert.equal(webglFallbackRendered, true, 'Hero must render static sculptural SVG fallback when WebGL is unavailable');
 
     assert.ok(mobileHeroState.canvasWidth > 0 && mobileHeroState.canvasHeight > 0, 'Mobile Hero 3D canvas must render cleanly');
-    assert.equal(mobileHeroState.hasTapToBlinkCue, true, 'Mobile Hero stage should show "Tap to Blink"');
     assert.equal(mobileHeroState.overflowAtHero, false, 'Mobile Hero stage must not overflow horizontally');
+    assert.equal(stickyAtHeroTop, false, 'MobileStickyBar must stay hidden at scrollY=0 (pastHero === false)');
 
-    assert.equal(stickyAtMidScroll, true, 'MobileStickyBar must be visible at mid-scroll on 390x844');
+    assert.ok(midScrollY > 220, `Expected mid-scroll Y > 220, got ${midScrollY}`);
+    assert.equal(stickyAtMidScroll, true, 'MobileStickyBar must be visible at mid-scroll (#services, scrollY > 220) on 390x844');
     assert.ok(stickyBox && stickyBox.width <= 390, 'MobileStickyBar must fit inside 390px viewport');
     assert.equal(stickyWithMenuOpen, false, 'MobileStickyBar must hide when mobile menu is open');
     assert.equal(stickyAfterMenuClose, true, 'MobileStickyBar must reappear when mobile menu closes');
     assert.equal(stickyAtContact, false, 'MobileStickyBar must hide when #contact is in view');
     assert.equal(stickyAtFooter, false, 'MobileStickyBar must hide when footer is in view');
-    assert.ok(stickyWaHref && stickyWaHref.includes('Google%20Ads'), `MobileStickyBar WhatsApp href should include selected service, got: ${stickyWaHref}`);
+    assert.equal(dockMinimizedOk, true, 'MobileStickyBar minimize button must collapse dock to Expand button');
+    assert.equal(dockExpandedOk, true, 'MobileStickyBar expand button must restore full dock');
+    for (const d of dockBreakpointChecks) {
+      assert.equal(d.dockVisible, true, `MobileStickyBar must be visible at ${d.innerWidth}px`);
+      assert.equal(d.pageOverflow, false, `MobileStickyBar at ${d.innerWidth}px caused page overflow: scrollWidth=${d.scrollWidth}`);
+      assert.equal(d.layoutInnerOverflow, false, `DEF-014: MobileStickyBar inner layout overflows card at ${d.innerWidth}px`);
+      assert.ok(d.cardRight <= d.innerWidth, `MobileStickyBar card extends beyond ${d.innerWidth}px (right=${d.cardRight})`);
+      for (const c of d.controls) {
+        assert.ok(c && c.width > 0 && c.height > 0, `MobileStickyBar control missing/zero-sized at ${d.innerWidth}px: ${JSON.stringify(c)}`);
+        assert.equal(c.insideCard, true, `DEF-014: Control "${c.label}" clips outside dock card at ${d.innerWidth}px: ${JSON.stringify(c)}`);
+      }
+      const chooseCtrl = d.controls[0];
+      assert.ok(chooseCtrl.width >= 150, `Choose service button too narrow (${chooseCtrl.width}px) at ${d.innerWidth}px`);
+    }
+    assert.equal(stickyWaHref, '#contact', `MobileStickyBar WhatsApp button should route to #contact, got: ${stickyWaHref}`);
     assert.equal(stickyQuoteResult.selectedService, 'Google Ads', 'MobileStickyBar Get Quote must pre-select #service');
     assert.equal(stickyQuoteResult.activeElementId, 'name', 'MobileStickyBar Get Quote must focus #name');
-
-    assert.equal(fallbackEyeState.mobileEyeSvgRendered, true, 'MobileEyeVisual SVG fallback must render when WebGL is unavailable');
-    assert.ok(fallbackEyeState.svgWidth > 0 && fallbackEyeState.svgHeight > 0, 'MobileEyeVisual SVG fallback must have valid dimensions');
   });
 
-  it('Verifies horizontal Services track, Prev/Next controls, counter, progress bar, tab scroll reset & screenshots (Desktop 1440x900 & Mobile 390x844)', async () => {
+  it('Verifies GSAP ScrollTrigger pinned horizontal Services journey (Method A vertical scroll, Method B touch swipe, tab reset & card variation)', async () => {
     const viewports = [
       {
         label: 'desktop1440',
         width: 1440,
         height: 900,
-        counterSelector: '#services .hidden.lg\\:flex .font-display',
-        progressSelector: '#services .hidden.lg\\:flex .rounded-full > div',
-        screenshotName: 'verified_services_horizontal_1440x900.png',
+        hasTouch: false,
+        screenshotName: 'final_directive_services_pinned_1440x900.png',
       },
       {
         label: 'mobile390',
         width: 390,
         height: 844,
-        counterSelector: '#services .lg\\:hidden .font-display',
-        progressSelector: '#services .lg\\:hidden .rounded-full > div',
-        screenshotName: 'verified_services_horizontal_390x844.png',
+        hasTouch: true,
+        screenshotName: 'final_directive_mobile_390x844.png',
       },
     ];
 
     const trackResults = {};
 
     for (const vp of viewports) {
-      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+      const ctx = await browser.newContext({
+        viewport: { width: vp.width, height: vp.height },
+        hasTouch: vp.hasTouch,
+      });
       const page = await ctx.newPage();
       const consoleErrors = [];
       const pageErrors = [];
@@ -659,44 +766,52 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
 
       await page.goto(BASE_URL, { waitUntil: 'networkidle' });
       await scrollThroughPage(page);
-
-      // Frame #services controls and horizontal track cleanly below fixed header
-      await page.evaluate(() => {
-        const header = document.querySelector('header');
-        const headerH = header ? header.getBoundingClientRect().height : 80;
-        const controls = document.querySelector('#services [role="tablist"]');
-        const fallback = document.querySelector('#services');
-        const target = controls || fallback;
-        if (target) {
-          const top = target.getBoundingClientRect().top + window.scrollY - headerH - 24;
-          window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
-        }
-      });
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(350);
 
       const readTrackState = () =>
-        page.evaluate(({ counterSel, progressSel }) => {
+        page.evaluate(() => {
+          const section = document.querySelector('#services');
+          const spacer = section?.closest('.pin-spacer') || section;
+          const wrap = document.querySelector('#services-panel');
           const track = document.querySelector('#services .services-track');
-          const panel = document.querySelector('#services-panel');
+          const processSection = document.querySelector('#process');
           const cards = [...document.querySelectorAll('#services .service-card')];
+          const counterEl = document.querySelector('#services [role="tablist"] ~ div .tabular-nums');
+          const progressEl = document.querySelector('#services [role="tablist"] ~ div [aria-hidden="true"].rounded-full > div');
           const prevBtn = document.querySelector('#services button[aria-label="Previous service"]');
           const nextBtn = document.querySelector('#services button[aria-label="Next service"]');
-          const counterEl = document.querySelector(counterSel);
-          const progressEl = document.querySelector(progressSel);
+
+          const cs = track ? getComputedStyle(track) : null;
+          let tx = 0;
+          if (cs && cs.transform && cs.transform !== 'none') {
+            const m = new DOMMatrixReadOnly(cs.transform);
+            tx = Math.round(m.m41);
+          }
 
           const widths = cards.map((c) => Math.round(c.getBoundingClientRect().width));
           const heights = cards.map((c) => Math.round(c.getBoundingClientRect().height));
-          const trackRect = track ? track.getBoundingClientRect() : null;
-          const panelRect = panel ? panel.getBoundingClientRect() : null;
-          const cs = track ? getComputedStyle(track) : null;
+          const sectionRect = section ? section.getBoundingClientRect() : null;
+          const spacerRect = spacer ? spacer.getBoundingClientRect() : null;
+          const processRect = processSection ? processSection.getBoundingClientRect() : null;
+          const maxScroll = track && wrap ? Math.max(0, track.scrollWidth - wrap.clientWidth) : 0;
+
+          const cardSurfaces = cards.map((c) => ({
+            num: c.querySelector('.tabular-nums')?.innerText.trim() || '',
+            bg: getComputedStyle(c).backgroundColor,
+            badgeBg: c.querySelector('.tabular-nums') ? getComputedStyle(c.querySelector('.tabular-nums')).backgroundColor : null,
+          }));
 
           return {
             display: cs ? cs.display : null,
             scrollWidth: track ? Math.round(track.scrollWidth) : 0,
-            clientWidth: track ? Math.round(track.clientWidth) : 0,
-            scrollLeft: track ? Math.round(track.scrollLeft) : 0,
-            panelWidth: panelRect ? Math.round(panelRect.width) : 0,
-            trackWidth: trackRect ? Math.round(trackRect.width) : 0,
+            wrapClientWidth: wrap ? Math.round(wrap.clientWidth) : 0,
+            maxScroll: Math.round(maxScroll),
+            tx,
+            transformMatrix: cs ? cs.transform : 'none',
+            pinStart: spacerRect ? Math.round(spacerRect.top + window.scrollY) : 0,
+            sectionTop: sectionRect ? Math.round(sectionRect.top) : null,
+            processTop: processRect ? Math.round(processRect.top) : null,
+            scrollY: Math.round(window.scrollY),
             pageOverflow: document.documentElement.scrollWidth > window.innerWidth,
             cardCount: cards.length,
             minWidth: widths.length ? Math.min(...widths) : 0,
@@ -705,89 +820,263 @@ describe('Interactive Controls, FAQ, WhatsApp Form, Keyboard & Accessibility Aud
             minHeight: heights.length ? Math.min(...heights) : 0,
             maxHeight: heights.length ? Math.max(...heights) : 0,
             heightDelta: heights.length ? Math.max(...heights) - Math.min(...heights) : 0,
-            prevDisabled: prevBtn ? prevBtn.disabled : null,
-            nextDisabled: nextBtn ? nextBtn.disabled : null,
+            hasLegacyPrevBtn: Boolean(prevBtn),
+            hasLegacyNextBtn: Boolean(nextBtn),
             counterText: counterEl ? counterEl.innerText.trim() : null,
             progressWidth: progressEl ? progressEl.style.width : null,
+            cardSurfaces,
           };
-        }, { counterSel: vp.counterSelector, progressSel: vp.progressSelector });
+        });
 
+      // Position at top of #services pin-spacer (start: 'top top')
+      const baseMetrics = await readTrackState();
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), baseMetrics.pinStart);
+      await page.waitForTimeout(700);
       const initial = await readTrackState();
+
+      // Method A: Vertical scroll inside pinned zone advances .services-track matrix tx < 0 + counter + progress bar
+      const midTargetY = initial.pinStart + Math.round(initial.maxScroll * 0.5);
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), midTargetY);
+      await page.waitForFunction(
+        () => {
+          const track = document.querySelector('#services .services-track');
+          if (!track) return false;
+          const t = getComputedStyle(track).transform;
+          if (!t || t === 'none') return false;
+          return new DOMMatrixReadOnly(t).m41 < -150;
+        },
+        null,
+        { timeout: 5000 }
+      );
+      await page.waitForTimeout(700);
+      const afterVerticalScroll = await readTrackState();
       await page.screenshot({ path: screenshotPath(vp.screenshotName) });
 
-      // Click Next service twice to verify smooth horizontal scrolling & counter/progress updates
-      const nextBtn = page.locator('#services button[aria-label="Next service"]');
-      const prevBtn = page.locator('#services button[aria-label="Previous service"]');
+      // Method B (mobile): Direct horizontal touch swipe on #services-panel advances ScrollTrigger progress cleanly
+      let afterTouchSwipe = null;
+      if (vp.hasTouch) {
+        const cdp = await ctx.newCDPSession(page);
+        const panelBox = await page.locator('#services-panel').boundingBox();
+        const stickyDockBox = await page.locator('aside[aria-label="Quick contact actions"]').boundingBox().catch(() => null);
+        const maxSafeY = stickyDockBox ? Math.floor(stickyDockBox.y - 16) : Math.floor(vp.height - 20);
+        const y = Math.min(Math.round(panelBox.y + 45), maxSafeY);
+        const startX = Math.round(panelBox.x + panelBox.width * 0.85);
+        const endX = Math.round(panelBox.x + panelBox.width * 0.15);
 
-      await nextBtn.click();
-      await page.waitForTimeout(700);
-      const afterNext1 = await readTrackState();
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchStart',
+          touchPoints: [{ x: startX, y, id: 1 }],
+        });
+        for (let step = 1; step <= 8; step++) {
+          const curX = Math.round(startX + ((endX - startX) * step) / 8);
+          await cdp.send('Input.dispatchTouchEvent', {
+            type: 'touchMove',
+            touchPoints: [{ x: curX, y, id: 1 }],
+          });
+          await page.waitForTimeout(25);
+        }
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchEnd',
+          touchPoints: [],
+        });
+        await page.waitForTimeout(800);
+        afterTouchSwipe = await readTrackState();
+      }
 
-      await nextBtn.click();
-      await page.waitForTimeout(700);
-      const afterNext2 = await readTrackState();
+      // Verify ScrollTrigger unpins cleanly into #process without scroll trapping
+      const pastEndY = initial.pinStart + initial.maxScroll + 350;
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), pastEndY);
+      await page.waitForTimeout(750);
+      const afterRelease = await readTrackState();
 
-      // Click Previous service once to verify backward scroll & counter/progress decrement
-      await prevBtn.click();
-      await page.waitForTimeout(700);
-      const afterPrev1 = await readTrackState();
-
-      // Switch Category Filter tab -> must reset scrollLeft to 0 and counter to 1 / 5
+      // Switch Category Filter tab -> must reset progress to 01 / 05 and tx to ~0
       await page.getByRole('tab', { name: 'Growth & Ads' }).click();
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(700);
       const afterFilterTab = await readTrackState();
 
-      // Switch back to All (13) -> scrollLeft must remain 0 and counter 1 / 13
+      // Switch back to All (13) -> must show 01 / 13 and tx ~0
       await page.getByRole('tab', { name: 'All (13)' }).click();
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(700);
       const afterAllTab = await readTrackState();
 
       await ctx.close();
 
       trackResults[vp.label] = {
         initial,
-        afterNext1,
-        afterNext2,
-        afterPrev1,
+        afterVerticalScroll,
+        afterTouchSwipe,
+        afterRelease,
         afterFilterTab,
         afterAllTab,
         errors: [...consoleErrors, ...pageErrors],
       };
 
+      assert.equal(initial.hasLegacyPrevBtn, false, `${vp.label}: Legacy Previous button must be removed`);
+      assert.equal(initial.hasLegacyNextBtn, false, `${vp.label}: Legacy Next button must be removed`);
       assert.equal(initial.display, 'flex', `${vp.label}: #services .services-track must have display: flex`);
-      assert.ok(initial.scrollWidth > initial.clientWidth, `${vp.label}: .services-track must be horizontally scrollable (scrollWidth=${initial.scrollWidth}, clientWidth=${initial.clientWidth})`);
+      assert.ok(initial.maxScroll > 0, `${vp.label}: .services-track must overflow wrap for horizontal journey (maxScroll=${initial.maxScroll})`);
       assert.equal(initial.pageOverflow, false, `${vp.label}: documentElement must have zero horizontal page overflow`);
       assert.equal(initial.widthDelta, 0, `${vp.label}: all service cards must have uniform width (delta=${initial.widthDelta})`);
       assert.equal(initial.heightDelta, 0, `${vp.label}: all service cards must have uniform height (delta=${initial.heightDelta})`);
-      assert.equal(initial.scrollLeft, 0, `${vp.label}: initial scrollLeft must be 0`);
-      assert.equal(initial.prevDisabled, true, `${vp.label}: Previous button must be disabled at start`);
-      assert.equal(initial.nextDisabled, false, `${vp.label}: Next button must be enabled at start`);
-      assert.equal(initial.counterText, '1 / 13', `${vp.label}: initial counter expected "1 / 13"`);
+      assert.ok(Math.abs(initial.tx) <= 5, `${vp.label}: initial track tx must be ~0, got ${initial.tx}`);
+      assert.equal(initial.counterText, '01 / 13', `${vp.label}: initial counter expected "01 / 13", got "${initial.counterText}"`);
 
-      assert.ok(afterNext1.scrollLeft > 0, `${vp.label}: clicking Next must scroll .services-track right`);
-      assert.equal(afterNext1.prevDisabled, false, `${vp.label}: Previous button must enable after advancing`);
-      assert.notEqual(afterNext1.counterText, initial.counterText, `${vp.label}: slide counter must update after clicking Next`);
+      // Flagship card visual variation (01, 06, 09, 12 crimson #F32E35 with #4E50DE badges; others #181622 obsidian)
+      for (const card of initial.cardSurfaces) {
+        if (['01', '06', '09', '12'].includes(card.num)) {
+          assert.equal(card.bg, 'rgb(243, 46, 53)', `${vp.label}: flagship card ${card.num} must use #F32E35 crimson surface`);
+          assert.equal(card.badgeBg, 'rgb(78, 80, 222)', `${vp.label}: flagship card ${card.num} badge must use #4E50DE indigo accent`);
+        } else {
+          assert.equal(card.bg, 'rgb(24, 22, 34)', `${vp.label}: complementary card ${card.num} must use #181622 obsidian surface`);
+        }
+      }
+
+      // Method A assertions
+      assert.ok(afterVerticalScroll.tx < -150, `${vp.label}: Method A vertical scroll must translate .services-track left (tx=${afterVerticalScroll.tx})`);
+      assert.ok(Math.abs(afterVerticalScroll.sectionTop) <= 8, `${vp.label}: #services must remain pinned at top while scrolling horizontally (sectionTop=${afterVerticalScroll.sectionTop})`);
+      assert.notEqual(afterVerticalScroll.counterText, '01 / 13', `${vp.label}: counter must advance from 01 / 13 during horizontal scroll`);
       assert.ok(
-        parseInt(afterNext1.progressWidth, 10) > parseInt(initial.progressWidth, 10),
-        `${vp.label}: progress bar width must increase after clicking Next (${initial.progressWidth} -> ${afterNext1.progressWidth})`
+        parseInt(afterVerticalScroll.progressWidth, 10) > parseInt(initial.progressWidth, 10),
+        `${vp.label}: progress bar width must increase (${initial.progressWidth} -> ${afterVerticalScroll.progressWidth})`
       );
 
-      assert.ok(afterNext2.scrollLeft > afterNext1.scrollLeft, `${vp.label}: second Next click must advance further`);
-      assert.ok(afterPrev1.scrollLeft < afterNext2.scrollLeft, `${vp.label}: Previous button must scroll back left`);
+      // Method B assertions (mobile touch swipe)
+      if (vp.hasTouch) {
+        assert.ok(afterTouchSwipe, 'Mobile touch swipe state must be captured');
+        assert.ok(
+          afterTouchSwipe.tx < afterVerticalScroll.tx - 40,
+          `${vp.label}: Method B horizontal touch swipe must advance .services-track further left (${afterVerticalScroll.tx} -> ${afterTouchSwipe.tx})`
+        );
+        assert.ok(
+          parseInt(afterTouchSwipe.progressWidth, 10) >= parseInt(afterVerticalScroll.progressWidth, 10),
+          `${vp.label}: Method B touch swipe must advance progress bar (${afterVerticalScroll.progressWidth} -> ${afterTouchSwipe.progressWidth})`
+        );
+      }
+
+      // Release to #process (zero scroll trapping)
       assert.ok(
-        parseInt(afterPrev1.progressWidth, 10) < parseInt(afterNext2.progressWidth, 10),
-        `${vp.label}: progress bar width must decrease after clicking Previous`
+        afterRelease.processTop < vp.height,
+        `${vp.label}: ScrollTrigger must release cleanly into #process without scroll trapping (processTop=${afterRelease.processTop})`
       );
 
-      assert.equal(afterFilterTab.scrollLeft, 0, `${vp.label}: Category Filter tab must reset scrollLeft to 0`);
-      assert.equal(afterFilterTab.counterText, '1 / 5', `${vp.label}: Growth & Ads tab must show "1 / 5"`);
-      assert.equal(afterFilterTab.prevDisabled, true, `${vp.label}: Previous button must disable after tab reset`);
+      // Category Filter tabs reset progress to 01 / N
+      assert.equal(afterFilterTab.cardCount, 5, `${vp.label}: Growth & Ads tab must render 5 cards`);
+      assert.equal(afterFilterTab.counterText, '01 / 05', `${vp.label}: Growth & Ads tab must reset counter to "01 / 05"`);
+      assert.ok(Math.abs(afterFilterTab.tx) <= 10, `${vp.label}: Growth & Ads tab must reset track tx to ~0 (got ${afterFilterTab.tx})`);
 
-      assert.equal(afterAllTab.scrollLeft, 0, `${vp.label}: returning to All (13) tab must keep scrollLeft at 0`);
-      assert.equal(afterAllTab.counterText, '1 / 13', `${vp.label}: All (13) tab must show "1 / 13"`);
+      assert.equal(afterAllTab.cardCount, 13, `${vp.label}: All (13) tab must restore 13 cards`);
+      assert.equal(afterAllTab.counterText, '01 / 13', `${vp.label}: All (13) tab must reset counter to "01 / 13"`);
+      assert.ok(Math.abs(afterAllTab.tx) <= 10, `${vp.label}: All (13) tab must reset track tx to ~0 (got ${afterAllTab.tx})`);
       assert.equal(trackResults[vp.label].errors.length, 0, `${vp.label}: zero console/page errors allowed`);
     }
 
     auditData.newUxFeatures.servicesHorizontalTrack = trackResults;
+  });
+
+  it('Verifies Hero gradient typography, primary/secondary button gradient & magnetic system, and multi-layer Hero parallax', async () => {
+    // 1. Desktop 1440x900: pointer magnetic buttons & multi-layer Hero parallax
+    const deskCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const deskPage = await deskCtx.newPage();
+    await deskPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+    await deskPage.waitForTimeout(600);
+
+    // Move mouse to right side of Hero to trigger parallax + magnetic hover on primary CTA
+    await deskPage.mouse.move(1240, 260, { steps: 8 });
+    await deskPage.waitForTimeout(350);
+
+    const parallaxDesk = await deskPage.evaluate(() => {
+      const bg = document.querySelector('#home [data-parallax-layer="background"]');
+      const mid = document.querySelector('#home [data-parallax-layer="mid-backdrop"]');
+      const copy = document.querySelector('#home [data-parallax-layer="foreground-copy"]');
+      const stage = document.querySelector('#home [data-parallax-layer="stage-3d"]');
+      return {
+        bgTransform: bg?.style.transform || '',
+        midTransform: mid?.style.transform || '',
+        copyTransform: copy?.style.transform || '',
+        stageTransform: stage?.style.transform || '',
+        gradWordsCount: document.querySelectorAll('h1 .hero-gradient-text').length,
+      };
+    });
+
+    const primaryCta = deskPage.locator('#home a.btn-primary-gradient');
+    const secondaryCta = deskPage.locator('#home a.btn-secondary-gradient');
+    const pBox = await primaryCta.boundingBox();
+    const sBox = await secondaryCta.boundingBox();
+    assert.ok(pBox && pBox.height > 36, 'Primary gradient CTA must be immediately sized & clickable');
+    assert.ok(sBox && sBox.height > 36, 'Secondary gradient CTA must be immediately sized & clickable');
+
+    await deskPage.mouse.move(pBox.x + pBox.width * 0.85, pBox.y + pBox.height * 0.25);
+    await deskPage.waitForTimeout(180);
+    const btnHoverState = await deskPage.evaluate(() => {
+      const p = document.querySelector('#home a.btn-primary-gradient');
+      const s = document.querySelector('#home a.btn-secondary-gradient');
+      return {
+        primaryBg: getComputedStyle(p).backgroundImage,
+        secondaryBorderImage: getComputedStyle(s).backgroundImage,
+        magX: p.style.getPropertyValue('--mag-x'),
+        magY: p.style.getPropertyValue('--mag-y'),
+        tiltX: p.style.getPropertyValue('--tilt-x'),
+        tiltY: p.style.getPropertyValue('--tilt-y'),
+      };
+    });
+
+    // Scroll Hero partway to confirm unified scroll interaction runs cleanly with zero errors
+    await deskPage.evaluate(() => window.scrollTo(0, 320));
+    await deskPage.waitForTimeout(250);
+    const deskAfterScroll = await deskPage.evaluate(() => ({
+      scrollY: window.scrollY,
+      canvasHeight: document.querySelector('#home canvas')?.getBoundingClientRect().height || 0,
+    }));
+
+    await deskCtx.close();
+
+    // 1b. Mobile touch parallax + scroll check (390x844, hasTouch: true)
+    const touchCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const touchPage = await touchCtx.newPage();
+    await touchPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+    await touchPage.waitForTimeout(450);
+    await touchPage.evaluate(() => {
+      const hero = document.querySelector('#home');
+      if (!hero) return;
+      hero.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [new Touch({ identifier: 1, target: hero, clientX: 120, clientY: 360 })] }));
+      hero.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, touches: [new Touch({ identifier: 1, target: hero, clientX: 230, clientY: 320 })] }));
+    });
+    await touchPage.waitForTimeout(280);
+    const touchParallax = await touchPage.evaluate(() => ({
+      stageTransform: document.querySelector('#home [data-parallax-layer="stage-3d"]')?.style.transform || '',
+    }));
+    await touchCtx.close();
+
+    // 2. Reduced motion: parallax & magnetic vars remain static
+    const rmCtx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'reduce',
+    });
+    const rmPage = await rmCtx.newPage();
+    await rmPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+    await rmPage.mouse.move(1200, 300, { steps: 5 });
+    await rmPage.waitForTimeout(250);
+    const rmParallax = await rmPage.evaluate(() => ({
+      bgTransform: document.querySelector('#home [data-parallax-layer="background"]')?.style.transform || '',
+      stageTransform: document.querySelector('#home [data-parallax-layer="stage-3d"]')?.style.transform || '',
+    }));
+    await rmCtx.close();
+
+    assert.equal(parallaxDesk.gradWordsCount, 3, 'Hero gradient should apply cleanly to the 3 words "Grow It Digitally."');
+    assert.ok(parallaxDesk.bgTransform.includes('translate3d('), 'Hero background layer must apply GPU translate3d parallax');
+    assert.ok(parallaxDesk.stageTransform.includes('translate3d('), 'Hero 3D stage layer must apply GPU translate3d parallax');
+    assert.notEqual(parallaxDesk.bgTransform, parallaxDesk.stageTransform, 'Hero parallax layers must move at distinct depths');
+    assert.ok(
+      btnHoverState.primaryBg.includes('rgb(243, 46, 53)') && btnHoverState.primaryBg.includes('rgb(78, 80, 222)'),
+      `Primary CTA must use #F32E35 -> #4E50DE gradient (got: ${btnHoverState.primaryBg})`
+    );
+    assert.ok(
+      btnHoverState.magX && btnHoverState.magX !== '0px',
+      `Desktop primary CTA must respond magnetically to mouse movement (got magX=${btnHoverState.magX})`
+    );
+    assert.ok(deskAfterScroll.scrollY > 200 && deskAfterScroll.canvasHeight > 0, 'Hero 3D stage must remain intact on scroll interaction');
+    assert.ok(touchParallax.stageTransform.includes('translate3d('), 'Mobile Hero 3D stage must respond smoothly to touch drag parallax');
+    assert.equal(rmParallax.bgTransform, '', 'Reduced motion must disable Hero background parallax transforms');
+    assert.equal(rmParallax.stageTransform, '', 'Reduced motion must disable Hero 3D stage parallax transforms');
   });
 });
