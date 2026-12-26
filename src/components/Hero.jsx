@@ -221,7 +221,7 @@ export default function Hero() {
                 <a href="#about" aria-label="Best stories move to the top half">
                   <span className="billhed__wide" aria-hidden="true">
                     <span className="fit">
-                      <span className="bill" style={{ '--w': 5.894 }}>
+                      <span className="bill" style={{ '--w': 8.95 }}>
                         Best stories move
                       </span>
                     </span>
@@ -234,11 +234,11 @@ export default function Hero() {
                         <span
                           className="bill"
                           style={{
-                            '--w': 4.65,
+                            '--w': 7.08,
                             '--a': 0.766,
                             '--d': 0.225,
                             '--l': 0.01,
-                            '--r': 4.707,
+                            '--r': 7.18,
                           }}
                         >
                           to the top half
@@ -249,12 +249,12 @@ export default function Hero() {
 
                   <span className="billhed__narrow" aria-hidden="true">
                     <span className="fit">
-                      <span className="bill" style={{ '--w': 3.838 }}>
+                      <span className="bill" style={{ '--w': 5.95 }}>
                         Best stories
                       </span>
                     </span>
                     <span className="fit">
-                      <span className="bill" style={{ '--w': 3.956 }}>
+                      <span className="bill" style={{ '--w': 5.95 }}>
                         move to the
                       </span>
                     </span>
@@ -267,11 +267,11 @@ export default function Hero() {
                         <span
                           className="bill"
                           style={{
-                            '--w': 2.602,
+                            '--w': 3.95,
                             '--a': 0.766,
                             '--d': 0.225,
                             '--l': 0.01,
-                            '--r': 2.659,
+                            '--r': 4.05,
                           }}
                         >
                           top half

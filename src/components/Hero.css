@@ -78,8 +78,9 @@ html[data-press=""] body::after {
 
 .press-status {
   position: fixed;
-  left: 1.25rem;
-  bottom: 1.25rem;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  max-width: calc(100vw - 1.5rem);
   z-index: 61;
   pointer-events: none;
   font-family: var(--font-agate, "Britti Sans", "Arial Narrow", sans-serif);
@@ -87,10 +88,13 @@ html[data-press=""] body::after {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #e0dcd3;
-  background: rgba(16, 15, 14, 0.82);
+  background: rgba(16, 15, 14, 0.86);
   border: 1px solid rgba(224, 220, 211, 0.25);
-  padding: 0.45rem 0.75rem;
+  padding: 0.4rem 0.7rem;
   backdrop-filter: blur(6px);
 }
 
@@ -158,7 +162,7 @@ html[data-press=""] body::after {
   background: var(--paper);
   color: var(--ink);
   min-height: calc(100svh - var(--slug-height));
-  padding-top: 4.5rem;
+  padding-top: 5.75rem;
   overflow-x: clip;
 }
 
@@ -339,7 +343,7 @@ html[data-press=""] body::after {
 .thefold-hero .half--top {
   display: grid;
   grid-template-rows: auto auto 1fr;
-  min-height: calc(100svh - var(--bar-height) - var(--slug-height) - 4.5rem);
+  min-height: calc(100svh - var(--bar-height) - var(--slug-height) - 5.75rem);
 }
 
 /* Typography utilities */
@@ -565,10 +569,15 @@ html[data-press=""] body::after {
 }
 
 @media (max-width: 767px) {
+  .press-status {
+    font-size: 0.6875rem;
+    padding: 0.35rem 0.6rem;
+  }
   .thefold-hero {
     --cols: 2;
     --gutter: 1rem;
     --margin: 1rem;
+    padding-top: 5.25rem;
   }
   .thefold-hero .colour-bar,
   .thefold-hero .colour-bar li {
