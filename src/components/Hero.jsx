@@ -1,405 +1,292 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
-
-const HeroScene3D = lazy(() => import('./HeroScene3D'));
-import { MagneticButton, ScrollLinkedRibbon, SplitTextReveal } from './MotionPrimitives';
-import { SERVICE_OPTIONS } from '../constants/services';
-import { MOTION } from '../constants/motion';
+import { useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { clearPressAttributes, startPressIntro } from './pressIntro';
+import './Hero.css';
 
-const editorialStats = [
-  { value: '13+', label: 'Digital Capabilities' },
-  { value: '360°', label: 'Strategy to Execution' },
-  { value: 'TN', label: 'Chennai & Coimbatore' },
+const COLOUR_BAR_ITEMS = [
+  { href: '#home', story: 'fold', patch: 'patch--k', label: 'Fold' },
+  { href: '#services', story: 'web', patch: 'patch--c', label: 'Web' },
+  { href: '#about', story: 'markup', patch: 'patch--m', label: 'Markup' },
+  { href: '#process', story: 'leading', patch: 'patch--y', label: 'Leading' },
+  { href: '#portfolio', story: 'cut-and-paste', patch: 'patch--cm', label: 'Cut and paste' },
+  { href: '#faq', story: 'puzzles', patch: 'patch--cy', label: 'Puzzles' },
+  { href: '#contact', story: 'colophon', patch: 'patch--my', label: 'Colophon' },
 ];
 
 export default function Hero() {
   const reducedMotion = usePrefersReducedMotion();
   const sectionRef = useRef(null);
-  const bgParallaxRef = useRef(null);
-  const midParallaxRef = useRef(null);
-  const textParallaxRef = useRef(null);
-  const stageParallaxRef = useRef(null);
-  const eyebrowRef = useRef(null);
-  const bodyRef = useRef(null);
-  const taglineRef = useRef(null);
-  const ctaRef = useRef(null);
-  const metaRef = useRef(null);
-
-  const pointerTargetRef = useRef({ x: 0, y: 0 });
-  const scrollProgressRef = useRef(0);
-
-  const [heroInView, setHeroInView] = useState(true);
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
-  );
+  const [slabArriving, setSlabArriving] = useState(false);
+  const [pressStatus, setPressStatus] = useState('');
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const syncMobile = () => setIsMobile(mq.matches);
-    syncMobile();
-    mq.addEventListener('change', syncMobile);
-    return () => mq.removeEventListener('change', syncMobile);
-  }, []);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroInView(entry.isIntersecting),
-      { threshold: 0.02 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // Scroll progress tracking for unified 3D + hero exit choreography
-  useEffect(() => {
-    const updateScrollProgress = () => {
-      const heroEl = sectionRef.current;
-      if (!heroEl) return;
-      const height = Math.max(heroEl.offsetHeight, window.innerHeight, 1);
-      const progress = Math.max(0, Math.min(1, window.scrollY / (height * 0.85)));
-      scrollProgressRef.current = progress;
-    };
-
-    updateScrollProgress();
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    window.addEventListener('resize', updateScrollProgress, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateScrollProgress);
-      window.removeEventListener('resize', updateScrollProgress);
-    };
-  }, []);
-
-  // Coordinated one-time Hero entrance (content & primary CTA immediately accessible)
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return undefined;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: MOTION.ease.gsap } });
-
-      if (bgParallaxRef.current) {
-        tl.fromTo(
-          bgParallaxRef.current,
-          { opacity: 0.4, scale: 0.96 },
-          { opacity: 1, scale: 1, duration: 0.55, clearProps: 'opacity,scale' },
-          0
-        );
-      }
-
-      if (eyebrowRef.current) {
-        tl.fromTo(
-          eyebrowRef.current,
-          { y: 8 },
-          { y: 0, duration: 0.36, clearProps: 'transform' },
-          0.02
-        );
-      }
-
-      if (bodyRef.current) {
-        tl.fromTo(
-          bodyRef.current,
-          { y: 10 },
-          { y: 0, duration: 0.4, clearProps: 'transform' },
-          0.14
-        );
-      }
-
-      if (taglineRef.current) {
-        tl.fromTo(
-          taglineRef.current,
-          { y: 8 },
-          { y: 0, duration: 0.34, clearProps: 'transform' },
-          0.18
-        );
-      }
-
-      if (ctaRef.current) {
-        tl.fromTo(
-          ctaRef.current.children,
-          { y: 8 },
-          { y: 0, duration: 0.34, stagger: 0.05, clearProps: 'transform' },
-          0.05
-        );
-      }
-
-      if (metaRef.current) {
-        tl.fromTo(
-          metaRef.current.children,
-          { y: 8 },
-          { y: 0, duration: 0.35, stagger: 0.05, clearProps: 'transform' },
-          0.24
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  // Unified Hero multi-layer parallax: drives DOM layers & feeds shared pointerRef to 3D rig
-  useEffect(() => {
-    const heroEl = sectionRef.current;
-    const layers = [
-      { el: bgParallaxRef.current, depthX: -12, depthY: -10 },
-      { el: midParallaxRef.current, depthX: -6, depthY: -5 },
-      { el: textParallaxRef.current, depthX: 4, depthY: 3 },
-      { el: stageParallaxRef.current, depthX: 11, depthY: 9 },
-    ];
-
-    const clearLayers = () => {
-      layers.forEach(({ el }) => {
-        if (el) el.style.transform = '';
-      });
-      pointerTargetRef.current = { x: 0, y: 0 };
-    };
-
-    if (reducedMotion || !heroEl || !heroInView) {
-      clearLayers();
+    const root = sectionRef.current;
+    if (reducedMotion || !root) {
+      clearPressAttributes();
       return undefined;
     }
 
-    let currentX = 0;
-    let currentY = 0;
-    let touchOriginX = 0;
-    let touchOriginY = 0;
-    let rafId = 0;
-    let active = true;
+    const styles = getComputedStyle(root);
+    const cyan = styles.getPropertyValue('--cyan').trim() || '#62bddb';
+    const magenta = styles.getPropertyValue('--magenta').trim() || '#e791ad';
 
-    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const animations = [];
+    let slabTimer;
+    let printTimer;
 
-    const onPointerMove = (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const rect = heroEl.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      pointerTargetRef.current.x = clamp(((e.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
-      pointerTargetRef.current.y = clamp(((e.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+    // Exact CMYK registration entrance from thefold.news Base.astro h(e) + slab-block
+    const runPlatePrint = () => {
+      setSlabArriving(true);
+
+      const bills = root.querySelectorAll('.bill');
+      bills.forEach((el) => {
+        const computed = getComputedStyle(el);
+        const inkColor = computed.color;
+        const n = Math.max(2, parseFloat(computed.fontSize) * 0.075);
+        const r = (magColor, t) =>
+          `${(-n * t).toFixed(2)}px ${(-n * 0.5 * t).toFixed(2)}px 0 ${cyan}, ` +
+          `${(n * t).toFixed(2)}px ${(n * 0.5 * t).toFixed(2)}px 0 ${magColor}`;
+
+        el.setAttribute('data-printing', '');
+        const anim = el.animate(
+          [
+            { color: 'transparent', textShadow: r('transparent', 1), easing: 'steps(1, end)' },
+            { offset: 0.24, color: 'transparent', textShadow: r(magenta, 1), easing: 'steps(1, end)' },
+            { offset: 0.48, color: inkColor, textShadow: r(magenta, 1), easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' },
+            { color: inkColor, textShadow: r(magenta, 0) },
+          ],
+          { duration: 680, fill: 'none' }
+        );
+        anim.onfinish = () => el.removeAttribute('data-printing');
+        animations.push(anim);
+      });
+
+      slabTimer = window.setTimeout(() => {
+        setSlabArriving(false);
+      }, 1300);
     };
 
-    const onPointerLeave = () => {
-      pointerTargetRef.current.x = 0;
-      pointerTargetRef.current.y = 0;
-    };
+    // Exact 3D WebGL2 printing-press intro from thefold.news (press.ts + opening.ts)
+    const stopPress = startPressIntro(root, {
+      onStatus: setPressStatus,
+      onComplete: ({ played }) => {
+        printTimer = window.setTimeout(runPlatePrint, played ? 0 : 120);
+      },
+    });
 
-    const onTouchStart = (e) => {
-      if (e.touches.length !== 1) return;
-      touchOriginX = e.touches[0].clientX;
-      touchOriginY = e.touches[0].clientY;
-    };
+    // Exact scroll-velocity CMYK plate slip (--slip) from thefold.news Base.astro Bi()
+    const billEls = [...root.querySelectorAll('.bill')];
+    let lastScrollY = window.scrollY;
+    let slip = 0;
+    let slipping = false;
+    let slipRaf = 0;
 
-    const onTouchMove = (e) => {
-      if (e.touches.length !== 1) return;
-      const dx = (e.touches[0].clientX - touchOriginX) / 140;
-      const dy = (e.touches[0].clientY - touchOriginY) / 140;
-      pointerTargetRef.current.x = clamp(dx, -0.85, 0.85);
-      pointerTargetRef.current.y = clamp(dy, -0.85, 0.85);
-    };
+    const updateSlip = () => {
+      slipRaf = 0;
+      const y = window.scrollY;
+      const delta = y - lastScrollY;
+      lastScrollY = y;
+      const target = Math.max(-5, Math.min(5, delta * 0.09));
+      slip += (target - slip) * 0.22;
 
-    const onTouchEnd = () => {
-      pointerTargetRef.current.x *= 0.25;
-      pointerTargetRef.current.y *= 0.25;
-    };
-
-    const onOrientation = (e) => {
-      if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
-      pointerTargetRef.current.x = clamp(e.gamma / 28, -1, 1);
-      pointerTargetRef.current.y = clamp((e.beta - 45) / 28, -1, 1);
-    };
-
-    heroEl.addEventListener('pointermove', onPointerMove, { passive: true });
-    heroEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
-    heroEl.addEventListener('touchstart', onTouchStart, { passive: true });
-    heroEl.addEventListener('touchmove', onTouchMove, { passive: true });
-    heroEl.addEventListener('touchend', onTouchEnd, { passive: true });
-
-    const canListenSensor =
-      typeof window !== 'undefined' &&
-      'DeviceOrientationEvent' in window &&
-      typeof window.DeviceOrientationEvent.requestPermission !== 'function';
-    if (canListenSensor) {
-      window.addEventListener('deviceorientation', onOrientation, { passive: true });
-    }
-
-    const tick = () => {
-      if (!active) return;
-      if (document.visibilityState === 'visible') {
-        currentX += (pointerTargetRef.current.x - currentX) * 0.08;
-        currentY += (pointerTargetRef.current.y - currentY) * 0.08;
-
-        for (const layer of layers) {
-          if (!layer.el) continue;
-          const tx = (currentX * layer.depthX).toFixed(2);
-          const ty = (currentY * layer.depthY).toFixed(2);
-          layer.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-        }
+      if (Math.abs(slip) > 0.3) {
+        slipping = true;
+        const val = slip.toFixed(2);
+        billEls.forEach((el) => {
+          el.setAttribute('data-slipping', '');
+          el.style.setProperty('--slip', val);
+        });
+      } else if (slipping) {
+        slipping = false;
+        billEls.forEach((el) => {
+          el.removeAttribute('data-slipping');
+          el.style.removeProperty('--slip');
+        });
       }
-      rafId = window.requestAnimationFrame(tick);
+
+      if (slipping || Math.abs(delta) > 0.5) {
+        slipRaf = requestAnimationFrame(updateSlip);
+      }
     };
-    rafId = window.requestAnimationFrame(tick);
+
+    const onScroll = () => {
+      if (!slipRaf) slipRaf = requestAnimationFrame(updateSlip);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
-      active = false;
-      window.cancelAnimationFrame(rafId);
-      heroEl.removeEventListener('pointermove', onPointerMove);
-      heroEl.removeEventListener('pointerleave', onPointerLeave);
-      heroEl.removeEventListener('touchstart', onTouchStart);
-      heroEl.removeEventListener('touchmove', onTouchMove);
-      heroEl.removeEventListener('touchend', onTouchEnd);
-      if (canListenSensor) {
-        window.removeEventListener('deviceorientation', onOrientation);
-      }
-      clearLayers();
+      stopPress();
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(slipRaf);
+      window.clearTimeout(printTimer);
+      window.clearTimeout(slabTimer);
+      animations.forEach((anim) => anim.cancel());
+      root.querySelectorAll('[data-printing]').forEach((el) => el.removeAttribute('data-printing'));
+      billEls.forEach((el) => {
+        el.removeAttribute('data-slipping');
+        el.style.removeProperty('--slip');
+      });
     };
-  }, [heroInView, reducedMotion]);
+  }, [reducedMotion]);
+
+  const isArriving = slabArriving && !reducedMotion;
 
   return (
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-[88vh] lg:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-32 overflow-hidden bg-[#08070B] text-[#FEFEFE]"
+      className="thefold-hero"
+      data-edition="night"
+      aria-label="Above the fold"
     >
-      {/* Parallax Depth Layer 1: Clean Brand Atmospheric Depth */}
-      <div
-        ref={bgParallaxRef}
-        data-parallax-layer="background"
-        aria-hidden="true"
-        className="absolute -top-16 right-0 w-[640px] h-[640px] bg-[radial-gradient(circle,rgba(78,80,222,0.14)_0%,rgba(243,46,53,0.08)_40%,rgba(8,7,11,0)_70%)] pointer-events-none will-change-transform"
-      />
-
-      {/* Parallax Depth Layer 2: Restrained Subtle Ambient Depth Backdrop */}
-      <div
-        ref={midParallaxRef}
-        data-parallax-layer="mid-backdrop"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,rgba(78,80,222,0.06)_0%,rgba(8,7,11,0)_55%)] will-change-transform"
-      />
-
-      {/* Main Reference-Matched Two-Column Hero Composition */}
-      <div className="fluid-container w-full flex-1 flex items-center py-6 sm:py-10 lg:py-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 items-center w-full">
-          {/* LEFT SIDE: Eyebrow, Bold Uppercase Headline, Supporting Copy & Primary CTA */}
-          <div
-            ref={textParallaxRef}
-            data-parallax-layer="foreground-copy"
-            className="md:col-span-6 lg:col-span-7 space-y-5 sm:space-y-6 will-change-transform"
-          >
-            <p
-              ref={eyebrowRef}
-              className="fluid-label font-semibold uppercase tracking-[0.18em] text-[#FEFEFE]"
-            >
-              Your Dedicated Digital{' '}
-              <span className="text-[#F32E35]">Growth Partner</span>
-            </p>
-
-            <h1 className="font-display fluid-hero-title font-extrabold uppercase text-[#FEFEFE]">
-              <span className="block overflow-hidden">
-                <SplitTextReveal text="You Run Your Business." immediate delay={0.04} />
-              </span>
-              <span className="block overflow-hidden">
-                <SplitTextReveal text="We" immediate delay={0.1} />{' '}
-                <SplitTextReveal
-                  text="Grow It Digitally."
-                  wordClassName="hero-gradient-text"
-                  immediate
-                  delay={0.14}
-                />
-              </span>
-            </h1>
-
-            <div className="space-y-2.5 max-w-[48ch]">
-              <p
-                ref={taglineRef}
-                className="fluid-body-lg font-medium text-[#FEFEFE]/92"
-              >
-                One Team. Complete Digital Solutions.
-              </p>
-              <p
-                ref={bodyRef}
-                className="fluid-body text-[#B4B2C2]"
-              >
-                Build a stronger brand, reach the right customers and generate quality
-                leads with <strong className="text-[#FEFEFE] font-semibold">Digital Eyes</strong>. We
-                bring strategy, creativity and technology together to help your
-                business grow in the digital world.
-              </p>
-            </div>
-
-            <div
-              ref={ctaRef}
-              className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-2"
-            >
-              <MagneticButton
-                as="a"
-                variant="primary"
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-[5px] font-semibold fluid-body-sm min-w-[230px] focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2"
-              >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>Let&apos;s Talk on WhatsApp</span>
-              </MagneticButton>
-
-              <MagneticButton
-                as="a"
-                variant="secondary"
-                href="#services"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-[5px] font-medium fluid-body-sm focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-2"
-              >
-                <span>Explore Our Services</span>
-                <ArrowRight className="w-4 h-4 text-[#F32E35] shrink-0" />
-              </MagneticButton>
-            </div>
-          </div>
-
-          {/* RIGHT SIDE: Large Organic Abstract 3D Sculpture */}
-          <div className="md:col-span-6 lg:col-span-5">
-            <div
-              ref={stageParallaxRef}
-              data-parallax-layer="stage-3d"
-              className="relative w-full h-[270px] sm:h-[340px] md:h-[430px] lg:h-[520px] will-change-transform"
-            >
-              <Suspense fallback={null}>
-                <HeroScene3D
-                  isMobile={isMobile}
-                  isInView={heroInView}
-                  pointerRef={pointerTargetRef}
-                  scrollProgressRef={scrollProgressRef}
-                />
-              </Suspense>
-            </div>
-          </div>
+      {pressStatus && (
+        <div className="press-status" aria-live="polite">
+          {pressStatus}
         </div>
+      )}
+      {/* Printer's marks, drawn once and used by reference. */}
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <symbol id="tf-reg" viewBox="0 0 20 20">
+          <circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M10 0v20M0 10h20" stroke="currentColor" strokeWidth="1" />
+        </symbol>
+        <symbol id="tf-crop" viewBox="0 0 20 20">
+          <path d="M0 15.5h12M15.5 0v12" stroke="currentColor" strokeWidth="1" fill="none" />
+        </symbol>
+      </svg>
+
+      {/* Press margin & colour registration bar */}
+      <div className="press-margin">
+        <nav className="colour-bar colour-bar--all" aria-label="Pages">
+          <ul>
+            {COLOUR_BAR_ITEMS.map((item) => (
+              <li key={item.story}>
+                <a href={item.href} data-story={item.story}>
+                  <span className={`patch ${item.patch}`} />
+                  <span className="label">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <svg className="reg" aria-hidden="true">
+          <use href="#tf-reg" />
+        </svg>
       </div>
 
-      {/* Unobtrusive Bottom Trust Strip + Capabilities Ribbon */}
-      <div className="w-full relative z-10">
-        <div className="fluid-container pb-4">
-          <div
-            ref={metaRef}
-            className="pt-4 border-t border-[#2A2738]/75 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5"
-          >
-            <div className="grid grid-cols-3 gap-4 sm:gap-8 shrink-0">
-              {editorialStats.map((stat) => (
-                <div key={stat.label} className="space-y-0.5 min-w-0">
-                  <span className="font-display text-base sm:text-lg font-bold text-[#F32E35] block leading-none">
-                    {stat.value}
-                  </span>
-                  <span className="text-[11px] sm:text-xs text-[#B4B2C2] block leading-tight">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
+      <div className="sheet" data-folded="">
+        <svg className="crop crop--tl" aria-hidden="true"><use href="#tf-crop" /></svg>
+        <svg className="crop crop--tr" aria-hidden="true"><use href="#tf-crop" /></svg>
+        <svg className="crop crop--bl" aria-hidden="true"><use href="#tf-crop" /></svg>
+        <svg className="crop crop--br" aria-hidden="true"><use href="#tf-crop" /></svg>
+
+        {/* Above the fold */}
+        <div className="half--top">
+          <header className="flag">
+            <div className="ear" data-ear="weather">
+              <span className="label">Weather</span>
+              <span className="numeral">27°</span>
+              <span className="agate">Pallāvaram. Clear. No rain in sight.</span>
             </div>
 
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#B4B2C2]">
-              <MapPin className="w-4 h-4 text-[#F32E35] shrink-0" />
-              <span>Serving Chennai, Coimbatore &amp; Across Tamil Nadu.</span>
+            <h1 className="masthead">
+              <a href="#home">
+                <span className="visually-hidden">The Fold</span>
+                <span className="masthead__half masthead__half--top" aria-hidden="true">
+                  The Fold
+                </span>
+                <span className="masthead__half masthead__half--low" aria-hidden="true">
+                  The Fold
+                </span>
+              </a>
+            </h1>
+
+            <div className="ear ear--right">
+              <span className="label">Edition</span>
+              <span className="numeral">No.1</span>
+              <span className="agate">Free. Unfold to read.</span>
             </div>
+          </header>
+
+          <div className="edition-line agate">
+            <span>Saturday 26 December 2026</span>
+            <span className="motto">Every story true. None of it new.</span>
+            <span>First edition</span>
           </div>
-        </div>
 
-        <ScrollLinkedRibbon items={SERVICE_OPTIONS} variant="dark" />
+          <section className="band front" aria-label="Above the fold">
+            <header className="front__head span-6">
+              <h2 id="lead-hed" className="billhed">
+                <a href="#about" aria-label="Best stories move to the top half">
+                  <span className="billhed__wide" aria-hidden="true">
+                    <span className="fit">
+                      <span className="bill" style={{ '--w': 5.894 }}>
+                        Best stories move
+                      </span>
+                    </span>
+                    <span
+                      className="slab"
+                      data-arrive="slab"
+                      {...(isArriving ? { 'data-arriving': '' } : {})}
+                    >
+                      <span className="fit">
+                        <span
+                          className="bill"
+                          style={{
+                            '--w': 4.65,
+                            '--a': 0.766,
+                            '--d': 0.225,
+                            '--l': 0.01,
+                            '--r': 4.707,
+                          }}
+                        >
+                          to the top half
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+
+                  <span className="billhed__narrow" aria-hidden="true">
+                    <span className="fit">
+                      <span className="bill" style={{ '--w': 3.838 }}>
+                        Best stories
+                      </span>
+                    </span>
+                    <span className="fit">
+                      <span className="bill" style={{ '--w': 3.956 }}>
+                        move to the
+                      </span>
+                    </span>
+                    <span
+                      className="slab"
+                      data-arrive="slab"
+                      {...(isArriving ? { 'data-arriving': '' } : {})}
+                    >
+                      <span className="fit">
+                        <span
+                          className="bill"
+                          style={{
+                            '--w': 2.602,
+                            '--a': 0.766,
+                            '--d': 0.225,
+                            '--l': 0.01,
+                            '--r': 2.659,
+                          }}
+                        >
+                          top half
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </h2>
+              <p className="dek">
+                Papers go on sale folded, and editors notice what shows
+              </p>
+            </header>
+          </section>
+        </div>
       </div>
     </section>
   );
