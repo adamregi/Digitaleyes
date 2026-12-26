@@ -115,7 +115,7 @@ export default function Footer() {
   const modalData = activeModal ? legalContent[activeModal] : null;
 
   return (
-    <footer className="bg-[#08070B] text-[#FEFEFE] border-t border-[#2A2738] pt-12 sm:pt-16 pb-8 sm:pb-10">
+    <footer className="bg-[#101010] text-[#F5F5F0] border-t border-[#333333] pt-12 sm:pt-16 pb-8 sm:pb-10">
       <div className="fluid-container space-y-10 sm:space-y-12">
         {/* Multi-column preserved on tablet/mobile (2-col on 420px+, 4-col on lg+) */}
         <div
@@ -125,19 +125,19 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4 min-[420px]:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-[#111017] border border-[#F32E35] flex items-center justify-center font-display font-bold text-[#FEFEFE] text-sm">
+              <span className="w-8 h-8 rounded-lg bg-[#101010] border border-[#D71920] flex items-center justify-center font-display font-bold text-[#F5F5F0] text-sm">
                 DE
               </span>
               <div>
-                <span className="font-display font-bold text-[#FEFEFE] block leading-none">
+                <span className="font-display font-bold text-[#F5F5F0] block leading-none">
                   DIGITAL EYES
                 </span>
-                <span className="text-[11px] text-[#B4B2C2]">
+                <span className="text-[11px] text-[#B8B8B8]">
                   See Beyond. Grow Beyond.
                 </span>
               </div>
             </div>
-            <p className="fluid-body-sm text-[#B4B2C2] max-w-[40ch]">
+            <p className="fluid-body-sm text-[#B8B8B8] max-w-[40ch]">
               Your dedicated digital growth team, bringing strategy, creativity
               and technology together to help businesses build stronger brands,
               reach the right customers and grow online.
@@ -146,21 +146,21 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display font-semibold text-[#FEFEFE] mb-3.5">Quick Links</h4>
-            <ul className="space-y-2 fluid-body-sm text-[#B4B2C2]">
-              <li><a href="#home" className="hover:text-[#F32E35] transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-[#F32E35] transition-colors">About Us</a></li>
-              <li><a href="#services" className="hover:text-[#F32E35] transition-colors">Our Services</a></li>
-              <li><a href="#portfolio" className="hover:text-[#F32E35] transition-colors">Portfolio</a></li>
-              <li><a href="#faq" className="hover:text-[#F32E35] transition-colors">FAQ</a></li>
-              <li><a href="#contact" className="hover:text-[#F32E35] transition-colors">Contact Us</a></li>
+            <h4 className="font-display font-semibold text-[#F5F5F0] mb-3.5">Quick Links</h4>
+            <ul className="space-y-2 fluid-body-sm text-[#B8B8B8]">
+              <li><a href="#home" className="hover:text-[#D71920] transition-colors">Home</a></li>
+              <li><a href="#about" className="hover:text-[#D71920] transition-colors">About Us</a></li>
+              <li><a href="#services" className="hover:text-[#D71920] transition-colors">Our Services</a></li>
+              <li><a href="#portfolio" className="hover:text-[#D71920] transition-colors">Portfolio</a></li>
+              <li><a href="#faq" className="hover:text-[#D71920] transition-colors">FAQ</a></li>
+              <li><a href="#contact" className="hover:text-[#D71920] transition-colors">Contact Us</a></li>
             </ul>
           </div>
 
           {/* Our Services */}
           <div>
-            <h4 className="font-display font-semibold text-[#FEFEFE] mb-3.5">Our Services</h4>
-            <ul className="space-y-1.5 fluid-body-sm text-[#B4B2C2]">
+            <h4 className="font-display font-semibold text-[#F5F5F0] mb-3.5">Our Services</h4>
+            <ul className="space-y-1.5 fluid-body-sm text-[#B8B8B8]">
               <li>Local SEO &amp; Google Business Profile</li>
               <li>Search Engine Optimisation</li>
               <li>Meta Ads &amp; Google Ads</li>
@@ -174,11 +174,11 @@ export default function Footer() {
           {/* Locations & Social */}
           <div className="space-y-6 min-[420px]:col-span-2 lg:col-span-1">
             <div>
-              <h4 className="font-display font-semibold text-[#FEFEFE] mb-2">Service Locations</h4>
-              <p className="fluid-body-sm text-[#B4B2C2]">Chennai | Coimbatore | Tamil Nadu</p>
+              <h4 className="font-display font-semibold text-[#F5F5F0] mb-2">Service Locations</h4>
+              <p className="fluid-body-sm text-[#B8B8B8]">Chennai | Coimbatore | Tamil Nadu</p>
             </div>
             <div>
-              <h4 className="font-display font-semibold text-[#FEFEFE] mb-3">Follow Us</h4>
+              <h4 className="font-display font-semibold text-[#F5F5F0] mb-3">Follow Us</h4>
               <div className="flex flex-wrap items-center gap-3">
                 {socialLinks.map((social) => (
                   <a
@@ -187,7 +187,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Follow Digital Eyes on ${social.name}`}
-                    className="w-10 h-10 rounded-lg border border-[#2A2738] bg-[#111017] flex items-center justify-center text-[#FEFEFE] hover:text-[#FEFEFE] hover:bg-[#4E50DE] hover:border-[#4E50DE] active:scale-[0.95] transition-all focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-2"
+                    className="w-10 h-10 rounded-lg border border-[#333333] bg-[#101010] flex items-center justify-center text-[#F5F5F0] hover:text-[#F5F5F0] hover:bg-[#D71920] hover:border-[#D71920] active:scale-[0.95] transition-all focus-visible:outline-2 focus-visible:outline-[#D71920] focus-visible:outline-offset-2"
                   >
                     {social.icon}
                   </a>
@@ -197,20 +197,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-[#2A2738] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#B4B2C2]">
+        <div className="pt-8 border-t border-[#333333] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#B8B8B8]">
           <p>© 2026 Digital Eyes. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
             <button
               type="button"
               onClick={() => setActiveModal('privacy')}
-              className="hover:text-[#F32E35] transition-colors cursor-pointer"
+              className="hover:text-[#D71920] transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => setActiveModal('terms')}
-              className="hover:text-[#F32E35] transition-colors cursor-pointer"
+              className="hover:text-[#D71920] transition-colors cursor-pointer"
             >
               Terms &amp; Conditions
             </button>
@@ -220,7 +220,7 @@ export default function Footer() {
 
       {modalData && (
         <div
-          className="fixed inset-0 z-[80] bg-[#08070B]/85 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[80] bg-[#101010]/85 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveModal(null)}
         >
           <div
@@ -228,22 +228,22 @@ export default function Footer() {
             aria-modal="true"
             aria-labelledby="legal-modal-title"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl border border-[#2A2738] bg-[#111017] p-6 sm:p-8 space-y-4"
+            className="w-full max-w-lg rounded-2xl border border-[#333333] bg-[#101010] p-6 sm:p-8 space-y-4"
           >
             <div className="flex items-center justify-between gap-4">
-              <h3 id="legal-modal-title" className="font-display text-xl font-bold text-[#FEFEFE]">
+              <h3 id="legal-modal-title" className="font-display text-xl font-bold text-[#F5F5F0]">
                 {modalData.title}
               </h3>
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
                 aria-label="Close modal"
-                className="p-2 rounded-lg text-[#B4B2C2] hover:text-[#FEFEFE] hover:bg-[#2A2738] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4E50DE]"
+                className="p-2 rounded-lg text-[#B8B8B8] hover:text-[#F5F5F0] hover:bg-[#333333] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D71920]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="space-y-3 text-sm text-[#B4B2C2] leading-relaxed">
+            <div className="space-y-3 text-sm text-[#B8B8B8] leading-relaxed">
               {modalData.body.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}

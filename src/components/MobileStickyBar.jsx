@@ -104,14 +104,14 @@ export default function MobileStickyBar({
                 type="button"
                 onClick={() => setMinimized(false)}
                 aria-label="Expand quick contact dock"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#111017] border border-[#4E50DE] text-[#FEFEFE] text-xs font-semibold shadow-lg cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#101010] border border-[#D71920] text-[#F5F5F0] text-xs font-semibold shadow-lg cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 text-[#8B8DF2]" />
+                <MessageCircle className="w-4 h-4 text-[#B8B8B8]" />
                 <span>Quick Connect</span>
               </button>
             </div>
           ) : (
-            <div className="pointer-events-auto rounded-xl bg-[#111017]/96 backdrop-blur-md border border-[#2A2738] shadow-[0_8px_28px_rgba(8,7,11,0.65)] p-2 space-y-1.5 overflow-hidden">
+            <div className="pointer-events-auto rounded-xl bg-[#101010]/96 backdrop-blur-md border border-[#333333] shadow-[0_8px_28px_rgba(16, 16, 16,0.65)] p-2 space-y-1.5 overflow-hidden">
               {/* Expandable Service Selector Drawer */}
               <AnimatePresence>
                 {pickerOpen && (
@@ -120,12 +120,12 @@ export default function MobileStickyBar({
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                     transition={{ duration: reducedMotion ? 0 : 0.2 }}
-                    className="overflow-hidden border-b border-[#2A2738] pb-2"
+                    className="overflow-hidden border-b border-[#333333] pb-2"
                   >
                     <div className="flex items-center justify-between px-1 pb-1.5">
                       <label
                         htmlFor="mobile-sticky-service"
-                        className="text-[11px] font-semibold uppercase tracking-wider text-[#F32E35]"
+                        className="text-[11px] font-semibold uppercase tracking-wider text-[#D71920]"
                       >
                         Select Service
                       </label>
@@ -133,7 +133,7 @@ export default function MobileStickyBar({
                         type="button"
                         onClick={() => setPickerOpen(false)}
                         aria-label="Close service selector"
-                        className="p-1 text-[#B4B2C2] hover:text-[#FEFEFE] cursor-pointer"
+                        className="p-1 text-[#B8B8B8] hover:text-[#F5F5F0] cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -145,10 +145,10 @@ export default function MobileStickyBar({
                         onServiceChange(e.target.value);
                         setPickerOpen(false);
                       }}
-                      className="w-full min-w-0 px-3 py-2 rounded-lg bg-[#08070B] border border-[#2A2738] text-xs font-medium text-[#FEFEFE] focus:outline-none focus:border-[#4E50DE]"
+                      className="w-full min-w-0 px-3 py-2 rounded-lg bg-[#101010] border border-[#333333] text-xs font-medium text-[#F5F5F0] focus:outline-none focus:border-[#D71920]"
                     >
                       {SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} className="bg-[#111017] text-[#FEFEFE]">
+                        <option key={opt} value={opt} className="bg-[#101010] text-[#F5F5F0]">
                           {opt}
                         </option>
                       ))}
@@ -165,11 +165,11 @@ export default function MobileStickyBar({
                     onClick={() => setPickerOpen((prev) => !prev)}
                     aria-expanded={pickerOpen}
                     aria-label="Choose service"
-                    className="flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg bg-[#08070B] border border-[#2A2738] text-[#FEFEFE] text-[11px] font-medium min-w-0 flex-1 cursor-pointer truncate"
+                    className="flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg bg-[#101010] border border-[#333333] text-[#F5F5F0] text-[11px] font-medium min-w-0 flex-1 cursor-pointer truncate"
                   >
                     <span className="truncate">{selectedService}</span>
                     <ChevronUp
-                      className={`w-3.5 h-3.5 text-[#F32E35] shrink-0 transition-transform ${
+                      className={`w-3.5 h-3.5 text-[#D71920] shrink-0 transition-transform ${
                         pickerOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -179,7 +179,7 @@ export default function MobileStickyBar({
                     type="button"
                     onClick={() => setMinimized(true)}
                     aria-label="Minimize quick contact dock"
-                    className="sm:order-last p-2 rounded-lg text-[#B4B2C2] hover:text-[#FEFEFE] shrink-0 cursor-pointer"
+                    className="sm:order-last p-2 rounded-lg text-[#B8B8B8] hover:text-[#F5F5F0] shrink-0 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -192,7 +192,7 @@ export default function MobileStickyBar({
                       e.preventDefault();
                       onGetQuote(selectedService);
                     }}
-                    className="btn-primary-gradient inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-semibold focus-visible:outline-2 focus-visible:outline-[#FEFEFE] min-w-0"
+                    className="btn-primary-gradient inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-semibold focus-visible:outline-2 focus-visible:outline-[#F5F5F0] min-w-0"
                   >
                     <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">Chat on WhatsApp</span>
@@ -200,10 +200,10 @@ export default function MobileStickyBar({
                   <button
                     type="button"
                     onClick={() => onGetQuote(selectedService)}
-                    className="btn-secondary-gradient inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4E50DE] min-w-0"
+                    className="btn-secondary-gradient inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D71920] min-w-0"
                   >
                     <span className="truncate">Get Quote</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#F32E35] shrink-0" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#D71920] shrink-0" />
                   </button>
                 </div>
               </div>

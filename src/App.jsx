@@ -135,10 +135,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#08070B] text-[#FEFEFE] selection:bg-[#4E50DE] selection:text-[#FEFEFE]">
+      <div className="min-h-screen bg-[#101010] text-[#F5F5F0] selection:bg-[#D71920] selection:text-[#F5F5F0]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#4E50DE] focus:text-[#FEFEFE] focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#D71920] focus:text-[#F5F5F0] focus:font-semibold"
         >
           Skip to main content
         </a>

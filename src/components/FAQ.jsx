@@ -90,19 +90,19 @@ export default function FAQ() {
   }, [reducedMotion]);
 
   return (
-    <SmoothSection id="faq" className="fluid-section bg-[#F32E35] text-[#08070B] border-t border-[#2A2738] overflow-x-clip">
+    <SmoothSection id="faq" className="fluid-section bg-[#D71920] text-[#101010] border-t border-[#333333] overflow-x-clip">
       <div ref={sectionRef} className="fluid-container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Sticky Left Heading & CTA (Preserved 2-col on md+) */}
           <div className="md:col-span-4 md:sticky md:top-24 space-y-4 sm:space-y-5">
-            <p className="fluid-label font-semibold uppercase text-[#08070B]">
+            <p className="fluid-label font-semibold uppercase text-[#101010]">
               FAQ
             </p>
-            <h2 className="font-display fluid-section-title font-bold text-[#08070B]">
+            <h2 className="font-display fluid-section-title font-bold text-[#101010]">
               <SplitTextReveal text="Frequently Asked Questions" />
             </h2>
             <BlurSharpReveal>
-              <p className="text-[#08070B] fluid-body">
+              <p className="text-[#101010] fluid-body">
                 Clear answers about our digital marketing workflow, pricing, timelines,
                 and how we partner with businesses across Tamil Nadu.
               </p>
@@ -112,10 +112,10 @@ export default function FAQ() {
                 as="a"
                 variant="secondary"
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg fluid-body-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#08070B] focus-visible:outline-offset-2"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg fluid-body-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#101010] focus-visible:outline-offset-2"
               >
                 <span>Ask Your Question</span>
-                <ArrowRight className="w-4 h-4 text-[#8B8DF2] shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#B8B8B8] shrink-0" />
               </MagneticButton>
             </div>
           </div>
@@ -129,8 +129,8 @@ export default function FAQ() {
                   key={item.q}
                   className={`faq-item rounded-xl border transition-colors ${
                     isOpen
-                      ? 'border-[#4E50DE] bg-[#08070B]'
-                      : 'border-[#2A2738] bg-[#111017] hover:border-[#4E50DE]/70'
+                      ? 'border-[#D71920] bg-[#101010]'
+                      : 'border-[#333333] bg-[#101010] hover:border-[#D71920]/70'
                   }`}
                 >
                   <button
@@ -139,14 +139,14 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${idx}`}
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-2 rounded-xl"
+                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D71920] focus-visible:outline-offset-2 rounded-xl"
                   >
-                    <span className="font-display font-semibold fluid-body-lg text-[#FEFEFE]">
+                    <span className="font-display font-semibold fluid-body-lg text-[#F5F5F0]">
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#F32E35] shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180 text-[#8B8DF2]' : ''
+                      className={`w-5 h-5 text-[#D71920] shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180 text-[#B8B8B8]' : ''
                       }`}
                     />
                   </button>
@@ -163,7 +163,7 @@ export default function FAQ() {
                         transition={{ duration: MOTION.durations.fast, ease: MOTION.ease.framer }}
                         className="overflow-hidden"
                       >
-                        <p className="px-4 sm:px-6 pb-4 sm:pb-5 fluid-body-sm text-[#B4B2C2]">
+                        <p className="px-4 sm:px-6 pb-4 sm:pb-5 fluid-body-sm text-[#B8B8B8]">
                           {item.a}
                         </p>
                       </motion.div>

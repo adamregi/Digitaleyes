@@ -31,7 +31,7 @@ function smoothstep(edge0, edge1, x) {
 /**
  * Generates an organic multi-lobed 3D sculptural starburst geometry inspired by the
  * visual reference silhouette, with continuous non-intersecting radial deformation
- * and a baked #F32E35 -> #4E50DE brand vertex-color gradient.
+ * and a baked #D71920 -> #D71920 brand vertex-color gradient.
  */
 function createOrganicSculptureGeometry(isMobile) {
   const detail = isMobile ? 4 : 5;
@@ -46,9 +46,9 @@ function createOrganicSculptureGeometry(isMobile) {
   const colors = new Float32Array(pos.count * 3);
   const uvs = new Float32Array(pos.count * 2);
 
-  const colorCrimson = new THREE.Color('#F32E35');
-  const colorBridge = new THREE.Color('#9F389B');
-  const colorViolet = new THREE.Color('#4E50DE');
+  const colorCrimson = new THREE.Color('#D71920');
+  const colorBridge = new THREE.Color('#D71920');
+  const colorViolet = new THREE.Color('#D71920');
   const tempColor = new THREE.Color();
 
   for (let i = 0; i < pos.count; i++) {
@@ -84,7 +84,7 @@ function createOrganicSculptureGeometry(isMobile) {
     uvs[i * 2] = x * 0.28 + z * 0.12 + 0.5;
     uvs[i * 2 + 1] = y * 0.28 + z * 0.12 + 0.5;
 
-    // Sweeping brand gradient from Electric Violet (#4E50DE) to Crimson (#F32E35)
+    // Sweeping brand gradient from Electric Violet (#D71920) to Crimson (#D71920)
     const gradT = smoothstep(-1.38, 1.38, x * 0.76 - y * 0.58 + z * 0.26);
     if (gradT < 0.5) {
       tempColor.lerpColors(colorViolet, colorBridge, gradT * 2);
@@ -152,21 +152,21 @@ export function HeroSculptureFallback({ className = '' }) {
     >
       <svg
         viewBox="0 0 360 360"
-        className="w-[82%] h-[82%] max-w-[380px] max-h-[380px] drop-shadow-[0_18px_38px_rgba(78,80,222,0.22)]"
+        className="w-[82%] h-[82%] max-w-[380px] max-h-[380px] drop-shadow-[0_18px_38px_rgba(215, 25, 32,0.22)]"
       >
         <defs>
           <linearGradient id="de-sculpture-grad" x1="12%" y1="78%" x2="88%" y2="18%">
-            <stop offset="0%" stopColor="#4E50DE" />
-            <stop offset="52%" stopColor="#9F389B" />
-            <stop offset="100%" stopColor="#F32E35" />
+            <stop offset="0%" stopColor="#D71920" />
+            <stop offset="52%" stopColor="#D71920" />
+            <stop offset="100%" stopColor="#D71920" />
           </linearGradient>
         </defs>
         <path
           d="M180 28 C206 28 214 82 238 86 C262 90 292 48 310 66 C328 84 288 122 296 146 C304 170 342 180 338 206 C334 232 288 224 278 248 C268 272 298 310 276 326 C254 342 222 296 196 300 C170 304 162 344 136 336 C110 328 128 282 106 268 C84 254 44 276 32 252 C20 228 66 202 64 176 C62 150 22 132 34 106 C46 80 90 104 108 86 C126 68 112 28 138 24 C164 20 154 28 180 28 Z"
           fill="url(#de-sculpture-grad)"
         />
-        <circle cx="52" cy="74" r="10" fill="#111017" stroke="#F32E35" strokeWidth="1.5" />
-        <circle cx="308" cy="288" r="14" fill="none" stroke="#4E50DE" strokeWidth="4" />
+        <circle cx="52" cy="74" r="10" fill="#101010" stroke="#D71920" strokeWidth="1.5" />
+        <circle cx="308" cy="288" r="14" fill="none" stroke="#D71920" strokeWidth="4" />
       </svg>
     </div>
   );
@@ -282,7 +282,7 @@ function OrganicSculptureRig({ isMobile, reducedMotion, pointerRef, scrollProgre
 
   return (
     <group>
-      <pointLight ref={rimLightRef} position={[-4.2, -2.6, 3.6]} intensity={2.4} color="#4E50DE" />
+      <pointLight ref={rimLightRef} position={[-4.2, -2.6, 3.6]} intensity={2.4} color="#D71920" />
 
       {/* Primary Custom Sculptural Starburst */}
       <mesh ref={sculptureRef} geometry={sculptureGeo} castShadow receiveShadow>
@@ -297,7 +297,7 @@ function OrganicSculptureRig({ isMobile, reducedMotion, pointerRef, scrollProgre
           clearcoatRoughness={0.38}
           sheen={0.45}
           sheenRoughness={0.45}
-          sheenColor="#4E50DE"
+          sheenColor="#D71920"
         />
       </mesh>
 
@@ -305,7 +305,7 @@ function OrganicSculptureRig({ isMobile, reducedMotion, pointerRef, scrollProgre
       <mesh ref={satARef} position={[-1.45, 1.15, -0.55]}>
         <capsuleGeometry args={[0.1, 0.28, 12, 24]} />
         <meshPhysicalMaterial
-          color="#161422"
+          color="#101010"
           metalness={0.65}
           roughness={0.28}
           clearcoat={0.8}
@@ -317,8 +317,8 @@ function OrganicSculptureRig({ isMobile, reducedMotion, pointerRef, scrollProgre
       <mesh ref={satBRef} position={[-1.22, -1.28, 0.72]}>
         <capsuleGeometry args={[0.075, 0.2, 12, 24]} />
         <meshPhysicalMaterial
-          color="#F32E35"
-          emissive="#F32E35"
+          color="#D71920"
+          emissive="#D71920"
           emissiveIntensity={0.14}
           roughness={0.38}
           metalness={0.18}
@@ -330,8 +330,8 @@ function OrganicSculptureRig({ isMobile, reducedMotion, pointerRef, scrollProgre
       <mesh ref={satCRef} position={[1.42, 1.18, -0.75]}>
         <torusGeometry args={[0.22, 0.048, 18, 48]} />
         <meshPhysicalMaterial
-          color="#4E50DE"
-          emissive="#4E50DE"
+          color="#D71920"
+          emissive="#D71920"
           emissiveIntensity={0.2}
           roughness={0.26}
           metalness={0.45}
@@ -376,7 +376,7 @@ export default function HeroScene3D({
       {/* Subtle brand studio backlight halo behind the sculpture */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(78,80,222,0.16)_0%,rgba(243,46,53,0.1)_44%,rgba(8,7,11,0)_74%)]"
+        className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(215, 25, 32,0.16)_0%,rgba(215, 25, 32,0.1)_44%,rgba(16, 16, 16,0)_74%)]"
       />
 
       <CanvasErrorBoundary fallback={<HeroSculptureFallback />}>
@@ -394,8 +394,8 @@ export default function HeroScene3D({
           }}
         >
           <ambientLight intensity={0.42} />
-          <directionalLight position={[4.5, 5.5, 5.5]} intensity={2.15} color="#FEFEFE" />
-          <directionalLight position={[4.5, -2.5, 2.5]} intensity={1.75} color="#F32E35" />
+          <directionalLight position={[4.5, 5.5, 5.5]} intensity={2.15} color="#F5F5F0" />
+          <directionalLight position={[4.5, -2.5, 2.5]} intensity={1.75} color="#D71920" />
 
           <Suspense fallback={null}>
             <OrganicSculptureRig
@@ -409,21 +409,21 @@ export default function HeroScene3D({
                 <Lightformer
                   form="rect"
                   intensity={2.2}
-                  color="#FEFEFE"
+                  color="#F5F5F0"
                   scale={[9, 3.5, 1]}
                   position={[0, 5, -4]}
                 />
                 <Lightformer
                   form="circle"
                   intensity={1.7}
-                  color="#4E50DE"
+                  color="#D71920"
                   scale={3.5}
                   position={[-5, 2, 3]}
                 />
                 <Lightformer
                   form="rect"
                   intensity={1.5}
-                  color="#F32E35"
+                  color="#D71920"
                   scale={[7, 2.5, 1]}
                   position={[5, -2, 3]}
                 />

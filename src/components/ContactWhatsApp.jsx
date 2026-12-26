@@ -178,21 +178,21 @@ export default function ContactWhatsApp({
   return (
     <SmoothSection
       id="contact"
-      className="fluid-section bg-[#08070B] text-[#FEFEFE] border-t border-[#2A2738] relative overflow-hidden"
+      className="fluid-section bg-[#101010] text-[#F5F5F0] border-t border-[#333333] relative overflow-hidden"
     >
       <div ref={sectionRef} className="max-w-5xl mx-auto px-[var(--space-container-x)] relative z-10 space-y-10 sm:space-y-14">
         {/* Final Conversion Banner */}
         <div className="text-center space-y-3 sm:space-y-4">
-          <p className="inline-flex items-center gap-2 fluid-label font-semibold uppercase text-[#F32E35]">
+          <p className="inline-flex items-center gap-2 fluid-label font-semibold uppercase text-[#D71920]">
             <MessageCircle className="w-4 h-4" />
             <span>Your Vision. Our Strategy. Real Growth.</span>
           </p>
-          <h2 className="font-display fluid-section-title font-bold text-[#FEFEFE]">
+          <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
             <BlurSharpReveal>
               <SplitTextReveal text="Your Search for the Right Digital Marketing Team Ends Here." />
             </BlurSharpReveal>
           </h2>
-          <p className="text-[#B4B2C2] fluid-body-lg max-w-2xl mx-auto">
+          <p className="text-[#B8B8B8] fluid-body-lg max-w-2xl mx-auto">
             More Visibility. Better Connections. New Opportunities. Let&apos;s
             turn your business goals into a powerful digital strategy.
           </p>
@@ -200,42 +200,42 @@ export default function ContactWhatsApp({
 
         <div ref={cardGridRef} className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Contact Info (Preserved 2-col on md+) */}
-          <div className="contact-panel md:col-span-5 p-6 sm:p-7 rounded-2xl border border-[#2A2738] bg-[#111017] space-y-6">
-            <h3 className="font-display fluid-subhead font-bold text-[#FEFEFE]">
+          <div className="contact-panel md:col-span-5 p-6 sm:p-7 rounded-2xl border border-[#333333] bg-[#101010] space-y-6">
+            <h3 className="font-display fluid-subhead font-bold text-[#F5F5F0]">
               Let&apos;s Build Something Bigger Together.
             </h3>
-            <p className="fluid-body-sm text-[#B4B2C2]">
+            <p className="fluid-body-sm text-[#B8B8B8]">
               Have a project in mind? Looking for a reliable digital marketing
               team? Want to improve your online presence?
             </p>
 
-            <div className="space-y-4 pt-2 fluid-body-sm text-[#FEFEFE]">
+            <div className="space-y-4 pt-2 fluid-body-sm text-[#F5F5F0]">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#F32E35] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#D71920] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-[#FEFEFE]">Service Locations</div>
-                  <div className="text-[#B4B2C2]">Chennai, Coimbatore &amp; Across Tamil Nadu</div>
+                  <div className="font-semibold text-[#F5F5F0]">Service Locations</div>
+                  <div className="text-[#B8B8B8]">Chennai, Coimbatore &amp; Across Tamil Nadu</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#F32E35] shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-[#D71920] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-[#FEFEFE]">Phone / WhatsApp</div>
+                  <div className="font-semibold text-[#F5F5F0]">Phone / WhatsApp</div>
                   <a
                     href={PUBLIC_CONTACT.phoneHref}
-                    className="text-[#B4B2C2] hover:text-[#8B8DF2] transition-colors inline-block"
+                    className="text-[#B8B8B8] hover:text-[#B8B8B8] transition-colors inline-block"
                   >
                     {PUBLIC_CONTACT.phoneDisplay}
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#F32E35] shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-[#D71920] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-[#FEFEFE]">Email</div>
+                  <div className="font-semibold text-[#F5F5F0]">Email</div>
                   <a
                     href={`mailto:${PUBLIC_CONTACT.email}`}
-                    className="text-[#B4B2C2] hover:text-[#8B8DF2] transition-colors inline-block"
+                    className="text-[#B8B8B8] hover:text-[#B8B8B8] transition-colors inline-block"
                   >
                     {PUBLIC_CONTACT.email}
                   </a>
@@ -247,7 +247,7 @@ export default function ContactWhatsApp({
           {/* WhatsApp Form */}
           <form
             onSubmit={handleSubmit}
-            className="contact-panel md:col-span-7 p-6 sm:p-8 rounded-2xl border border-[#2A2738] bg-[#111017] space-y-5"
+            className="contact-panel md:col-span-7 p-6 sm:p-8 rounded-2xl border border-[#333333] bg-[#101010] space-y-5"
           >
             <div className="sr-only" aria-hidden="true">
               <label htmlFor="contact-website">Website</label>
@@ -263,7 +263,7 @@ export default function ContactWhatsApp({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div>
-                <label htmlFor="name" className="block fluid-body-sm font-medium text-[#FEFEFE] mb-2">
+                <label htmlFor="name" className="block fluid-body-sm font-medium text-[#F5F5F0] mb-2">
                   Your Name
                 </label>
                 <input
@@ -285,33 +285,33 @@ export default function ContactWhatsApp({
                     }
                   }}
                   placeholder="Your Name"
-                  className={`w-full px-4 py-3 rounded-lg bg-[#08070B] border text-[#FEFEFE] placeholder-[#B4B2C2]/70 focus:outline-none focus:border-[#4E50DE] focus:ring-1 focus:ring-[#4E50DE] transition-colors ${
+                  className={`w-full px-4 py-3 rounded-lg bg-[#101010] border text-[#F5F5F0] placeholder-[#B8B8B8]/70 focus:outline-none focus:border-[#D71920] focus:ring-1 focus:ring-[#D71920] transition-colors ${
                     ringPulse
                       ? reducedMotion
-                        ? 'border-[#4E50DE] ring-2 ring-[#4E50DE]'
-                        : 'border-[#4E50DE] animate-ring-pulse'
-                      : 'border-[#2A2738]'
+                        ? 'border-[#D71920] ring-2 ring-[#D71920]'
+                        : 'border-[#D71920] animate-ring-pulse'
+                      : 'border-[#333333]'
                   }`}
                 />
                 {errors.name && (
-                  <p id="name-error" role="alert" className="mt-1.5 text-xs font-medium text-[#FF6B70]">
+                  <p id="name-error" role="alert" className="mt-1.5 text-xs font-medium text-[#D71920]">
                     {errors.name}
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="service" className="block fluid-body-sm font-medium text-[#FEFEFE] mb-2">
+                <label htmlFor="service" className="block fluid-body-sm font-medium text-[#F5F5F0] mb-2">
                   Service Needed
                 </label>
                 <select
                   id="service"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
-                  className="w-full px-4 py-3 rounded-lg bg-[#08070B] border border-[#2A2738] text-[#FEFEFE] focus:outline-none focus:border-[#4E50DE] focus:ring-1 focus:ring-[#4E50DE] transition-colors"
+                  className="w-full px-4 py-3 rounded-lg bg-[#101010] border border-[#333333] text-[#F5F5F0] focus:outline-none focus:border-[#D71920] focus:ring-1 focus:ring-[#D71920] transition-colors"
                 >
                   {SERVICE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt} className="bg-[#111017] text-[#FEFEFE]">
+                    <option key={opt} value={opt} className="bg-[#101010] text-[#F5F5F0]">
                       {opt}
                     </option>
                   ))}
@@ -320,7 +320,7 @@ export default function ContactWhatsApp({
             </div>
 
             <div>
-              <label htmlFor="message" className="block fluid-body-sm font-medium text-[#FEFEFE] mb-2">
+              <label htmlFor="message" className="block fluid-body-sm font-medium text-[#F5F5F0] mb-2">
                 Business Requirements
               </label>
               <textarea
@@ -339,17 +339,17 @@ export default function ContactWhatsApp({
                   }
                 }}
                 placeholder="Tell us about your business, goals, and what you'd like to achieve..."
-                className="w-full px-4 py-3 rounded-lg bg-[#08070B] border border-[#2A2738] text-[#FEFEFE] placeholder-[#B4B2C2]/70 focus:outline-none focus:border-[#4E50DE] focus:ring-1 focus:ring-[#4E50DE] transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-lg bg-[#101010] border border-[#333333] text-[#F5F5F0] placeholder-[#B8B8B8]/70 focus:outline-none focus:border-[#D71920] focus:ring-1 focus:ring-[#D71920] transition-colors resize-none"
               />
               {errors.message && (
-                <p id="message-error" role="alert" className="mt-1.5 text-xs font-medium text-[#FF6B70]">
+                <p id="message-error" role="alert" className="mt-1.5 text-xs font-medium text-[#D71920]">
                   {errors.message}
                 </p>
               )}
             </div>
 
             {errors.form && (
-              <p role="alert" className="text-xs sm:text-sm font-medium text-[#FF6B70] bg-[#08070B] border border-[#F32E35]/50 rounded-lg px-3.5 py-2.5">
+              <p role="alert" className="text-xs sm:text-sm font-medium text-[#D71920] bg-[#101010] border border-[#D71920]/50 rounded-lg px-3.5 py-2.5">
                 {errors.form}
               </p>
             )}
@@ -359,7 +359,7 @@ export default function ContactWhatsApp({
               variant="primary"
               type="submit"
               disabled={submitting}
-              className="w-full py-4 px-6 rounded-lg disabled:opacity-75 font-semibold text-base flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2"
+              className="w-full py-4 px-6 rounded-lg disabled:opacity-75 font-semibold text-base flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F5F5F0] focus-visible:outline-offset-2"
             >
               {submitted ? (
                 <>

@@ -320,21 +320,21 @@ export default function Services({ onSelectService }) {
     <section
       ref={sectionRef}
       id="services"
-      className="pt-[70px] pb-4 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20 bg-[#111017] text-[#FEFEFE] border-t border-[#2A2738] relative overflow-x-clip"
+      className="pt-[70px] pb-4 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20 bg-[#101010] text-[#F5F5F0] border-t border-[#333333] relative overflow-x-clip"
     >
       <div className="fluid-container space-y-2 sm:space-y-6">
         {/* Editorial Header Row (Preserves desktop 2-col proportion on md+) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-4 lg:gap-10 items-end">
           <div className="md:col-span-7 space-y-1 sm:space-y-2.5">
-            <p className="fluid-label font-semibold uppercase text-[#F32E35]">
+            <p className="fluid-label font-semibold uppercase text-[#D71920]">
               Our Services
             </p>
-            <h2 className="font-display fluid-section-title font-bold text-[#FEFEFE]">
+            <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
               <SplitTextReveal text="Everything You Need to" />{' '}
-              <span className="text-[#F32E35]">Grow Digitally.</span>
+              <span className="text-[#D71920]">Grow Digitally.</span>
             </h2>
             <BlurSharpReveal>
-              <p className="text-[#B4B2C2] fluid-body-sm sm:text-base lg:text-lg max-w-2xl leading-snug sm:leading-relaxed">
+              <p className="text-[#B8B8B8] fluid-body-sm sm:text-base lg:text-lg max-w-2xl leading-snug sm:leading-relaxed">
                 <ScrollScrubHighlight
                   text="Powerful strategies. Creative solutions. Meaningful results."
                   accentStartIndex={4}
@@ -349,11 +349,11 @@ export default function Services({ onSelectService }) {
           </div>
 
           <div className="md:col-span-5 flex flex-row md:flex-col items-center md:items-end justify-between gap-2.5 sm:gap-3.5">
-            <div className="py-1.5 sm:py-2.5 pl-3 sm:pl-4 border-l-2 border-[#4E50DE] space-y-0.5 flex-1 min-w-0 md:flex-none md:w-full md:max-w-sm">
-              <span className="font-display fluid-body-sm font-bold text-[#8B8DF2] block">
+            <div className="py-1.5 sm:py-2.5 pl-3 sm:pl-4 border-l-2 border-[#D71920] space-y-0.5 flex-1 min-w-0 md:flex-none md:w-full md:max-w-sm">
+              <span className="font-display fluid-body-sm font-bold text-[#B8B8B8] block">
                 13 Specialised Services
               </span>
-              <p className="text-[11px] sm:text-sm text-[#B4B2C2] leading-snug">
+              <p className="text-[11px] sm:text-sm text-[#B8B8B8] leading-snug">
                 Choose a single capability or combine multiple channels into one unified growth engine.
               </p>
             </div>
@@ -368,16 +368,16 @@ export default function Services({ onSelectService }) {
                   onSelectService();
                 }
               }}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#FEFEFE] focus-visible:outline-offset-2 shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#F5F5F0] focus-visible:outline-offset-2 shrink-0"
             >
               <span>Find the Right Solution</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FEFEFE] shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F5F5F0] shrink-0" />
             </MagneticButton>
           </div>
         </div>
 
         {/* Category Filter Tabs + Minimal Progress Indicator */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-4 border-t border-[#2A2738]">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-4 pt-2 sm:pt-4 border-t border-[#333333]">
           <div
             role="tablist"
             aria-label="Filter services by category"
@@ -394,10 +394,10 @@ export default function Services({ onSelectService }) {
                   aria-selected={isActive}
                   aria-controls="services-panel"
                   onClick={() => handleSelectCategory(tab.id)}
-                  className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#4E50DE] focus-visible:outline-offset-2 ${
+                  className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm border transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#D71920] focus-visible:outline-offset-2 ${
                     isActive
-                      ? 'bg-[#4E50DE] text-[#FEFEFE] border-[#4E50DE] font-semibold'
-                      : 'bg-[#181622] text-[#FEFEFE] border-[#2A2738] hover:border-[#F32E35]'
+                      ? 'bg-[#D71920] text-[#F5F5F0] border-[#D71920] font-semibold'
+                      : 'bg-[#333333] text-[#F5F5F0] border-[#333333] hover:border-[#D71920]'
                   }`}
                 >
                   {tab.label}
@@ -407,22 +407,22 @@ export default function Services({ onSelectService }) {
           </div>
 
           <div className="flex items-center justify-between lg:justify-end gap-4">
-            <span className="inline-flex items-center gap-1.5 text-xs text-[#B4B2C2]">
-              <MoveHorizontal className="w-3.5 h-3.5 text-[#F32E35]" />
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#B8B8B8]">
+              <MoveHorizontal className="w-3.5 h-3.5 text-[#D71920]" />
               <span className="lg:hidden">Swipe or scroll</span>
               <span className="hidden lg:inline">Scroll to explore</span>
             </span>
 
-            <span className="font-display text-xs font-semibold text-[#8B8DF2] tabular-nums shrink-0">
+            <span className="font-display text-xs font-semibold text-[#B8B8B8] tabular-nums shrink-0">
               {String(activeSlide + 1).padStart(2, '0')} / {String(filteredServices.length).padStart(2, '0')}
             </span>
 
             <div
               aria-hidden="true"
-              className="h-1.5 w-28 sm:w-36 rounded-full bg-[#2A2738] overflow-hidden shrink-0"
+              className="h-1.5 w-28 sm:w-36 rounded-full bg-[#333333] overflow-hidden shrink-0"
             >
               <div
-                className="h-full bg-[#4E50DE] transition-[width] duration-150 rounded-full"
+                className="h-full bg-[#D71920] transition-[width] duration-150 rounded-full"
                 style={{ width: progressWidth }}
               />
             </div>
@@ -455,22 +455,22 @@ export default function Services({ onSelectService }) {
                   variant={isFeatured ? 'light' : 'dark'}
                   className={`service-card rounded-xl border p-4 sm:p-6 lg:p-7 transition-colors duration-200 flex flex-col justify-between shrink-0 w-[82vw] max-w-[330px] sm:w-[340px] lg:w-[390px] min-h-[210px] sm:min-h-[300px] ${
                     isFeatured
-                      ? 'bg-[#F32E35] text-[#08070B] border-[#F32E35]'
-                      : 'bg-[#181622] text-[#FEFEFE] border-[#2A2738] hover:border-[#F32E35]'
+                      ? 'bg-[#D71920] text-[#101010] border-[#D71920]'
+                      : 'bg-[#333333] text-[#F5F5F0] border-[#333333] hover:border-[#D71920]'
                   }`}
                 >
                   <div className="relative z-10">
                     <div
                       className={`flex items-center justify-between mb-3 sm:mb-5 pb-2.5 sm:pb-4 border-b ${
-                        isFeatured ? 'border-[#08070B]/20' : 'border-[#2A2738]'
+                        isFeatured ? 'border-[#101010]/20' : 'border-[#333333]'
                       }`}
                     >
                       <div className="inline-flex items-center gap-2.5 sm:gap-3">
                         <div
                           className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg border flex items-center justify-center transition-colors duration-200 ${
                             isFeatured
-                              ? 'bg-[#08070B] border-[#08070B] text-[#F32E35]'
-                              : 'bg-[#111017] border-[#2A2738] text-[#F32E35] group-hover:bg-[#4E50DE] group-hover:border-[#4E50DE] group-hover:text-[#FEFEFE]'
+                              ? 'bg-[#101010] border-[#101010] text-[#D71920]'
+                              : 'bg-[#101010] border-[#333333] text-[#D71920] group-hover:bg-[#D71920] group-hover:border-[#D71920] group-hover:text-[#F5F5F0]'
                           }`}
                         >
                           <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -478,8 +478,8 @@ export default function Services({ onSelectService }) {
                         <span
                           className={`font-display text-xs font-bold px-2.5 py-0.5 rounded tabular-nums ${
                             isFeatured
-                              ? 'bg-[#4E50DE] text-[#FEFEFE]'
-                              : 'bg-[#111017] text-[#8B8DF2]'
+                              ? 'bg-[#D71920] text-[#F5F5F0]'
+                              : 'bg-[#101010] text-[#B8B8B8]'
                           }`}
                         >
                           {service.num}
@@ -487,7 +487,7 @@ export default function Services({ onSelectService }) {
                       </div>
                       <span
                         className={`text-[11px] font-medium ${
-                          isFeatured ? 'text-[#08070B]' : 'text-[#B4B2C2]'
+                          isFeatured ? 'text-[#101010]' : 'text-[#B8B8B8]'
                         }`}
                       >
                         {service.categories[0]}
@@ -496,7 +496,7 @@ export default function Services({ onSelectService }) {
 
                     <h3
                       className={`font-display fluid-card-title font-semibold mb-1.5 sm:mb-3 ${
-                        isFeatured ? 'text-[#08070B]' : 'text-[#FEFEFE]'
+                        isFeatured ? 'text-[#101010]' : 'text-[#F5F5F0]'
                       }`}
                     >
                       {service.title}
@@ -504,7 +504,7 @@ export default function Services({ onSelectService }) {
 
                     <p
                       className={`fluid-body-sm ${
-                        isFeatured ? 'text-[#08070B]' : 'text-[#B4B2C2]'
+                        isFeatured ? 'text-[#101010]' : 'text-[#B8B8B8]'
                       }`}
                     >
                       {service.description}
@@ -513,7 +513,7 @@ export default function Services({ onSelectService }) {
 
                   <div
                     className={`mt-3.5 sm:mt-6 pt-3 sm:pt-4 border-t flex items-center justify-between relative z-10 ${
-                      isFeatured ? 'border-[#08070B]/20' : 'border-[#2A2738]'
+                      isFeatured ? 'border-[#101010]/20' : 'border-[#333333]'
                     }`}
                   >
                     <a
@@ -526,8 +526,8 @@ export default function Services({ onSelectService }) {
                       }}
                       className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 rounded ${
                         isFeatured
-                          ? 'text-[#08070B] hover:text-[#181622] focus-visible:outline-[#08070B]'
-                          : 'text-[#8B8DF2] group-hover:text-[#FEFEFE] focus-visible:outline-[#4E50DE]'
+                          ? 'text-[#101010] hover:text-[#333333] focus-visible:outline-[#101010]'
+                          : 'text-[#B8B8B8] group-hover:text-[#F5F5F0] focus-visible:outline-[#D71920]'
                       }`}
                     >
                       Find the Right Solution

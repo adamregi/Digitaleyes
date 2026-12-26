@@ -27,8 +27,8 @@ export default function Hero() {
     }
 
     const styles = getComputedStyle(root);
-    const cyan = styles.getPropertyValue('--cyan').trim() || '#62bddb';
-    const magenta = styles.getPropertyValue('--magenta').trim() || '#e791ad';
+    const cyan = styles.getPropertyValue('--cyan').trim() || '#B8B8B8';
+    const magenta = styles.getPropertyValue('--magenta').trim() || '#D71920';
 
     const animations = [];
     let slabTimer;
@@ -137,7 +137,7 @@ export default function Hero() {
       ref={sectionRef}
       id="home"
       className="thefold-hero"
-      data-edition="night"
+      data-edition="day"
       aria-label="Above the fold"
     >
       {pressStatus && (

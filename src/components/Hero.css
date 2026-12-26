@@ -37,7 +37,7 @@ html[data-press] body::before {
   content: "";
   z-index: 59;
   pointer-events: none;
-  background: #100f0e;
+  background: #101010;
   animation: 1ms 8s forwards press-cover;
   position: fixed;
   inset: 0;
@@ -50,10 +50,10 @@ html[data-press=""] body::after {
   visibility: hidden;
   background-color: transparent;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23eeeae3'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23eeeae3'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%2362bddb'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%2362bddb'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23e791ad'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23e791ad'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23d4c14f'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23d4c14f'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23F5F5F0'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23F5F5F0'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23B8B8B8'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23B8B8B8'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23D71920'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23D71920'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23333333'/%3E%3Cpath d='M10 0v20M0 10h20' stroke='%23333333'/%3E%3C/svg%3E");
   background-position: 12px 12px;
   background-repeat: no-repeat;
   background-size: 40px 40px;
@@ -91,9 +91,9 @@ html[data-press=""] body::after {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #e0dcd3;
-  background: rgba(16, 15, 14, 0.86);
-  border: 1px solid rgba(224, 220, 211, 0.25);
+  color: #F5F5F0;
+  background: rgba(16, 16, 16, 0.86);
+  border: 1px solid rgba(245, 245, 240, 0.25);
   padding: 0.4rem 0.7rem;
   backdrop-filter: blur(6px);
 }
@@ -109,17 +109,17 @@ html[data-press=""] body::after {
 /* Scoped strictly to the Hero section (.thefold-hero) */
 .thefold-hero {
   color-scheme: dark;
-  --paper: #252628;
-  --paper-shade: #303134;
-  --newsprint: #ceccc6;
-  --ink: #e0dcd3;
-  --ink-soft: #a9a59d;
-  --rule: #5c5b58;
-  --cyan: #62bddb;
-  --cyan-ink: #62bddb;
-  --magenta: #e791ad;
-  --magenta-ink: #e791ad;
-  --yellow: #e4d265;
+  --paper: #101010;
+  --paper-shade: #333333;
+  --newsprint: #F5F5F0;
+  --ink: #F5F5F0;
+  --ink-soft: #B8B8B8;
+  --rule: #333333;
+  --cyan: #B8B8B8;
+  --cyan-ink: #B8B8B8;
+  --magenta: #D71920;
+  --magenta-ink: #D71920;
+  --yellow: #F5F5F0;
   --plate-ink: var(--cyan);
   --overprint: screen;
 
@@ -168,17 +168,17 @@ html[data-press=""] body::after {
 
 .thefold-hero[data-edition="day"] {
   color-scheme: light;
-  --paper: #eeeae3;
-  --paper-shade: #e1dcd3;
-  --ink: #2d2926;
-  --ink-soft: #58544e;
-  --rule: #92908b;
-  --cyan: #2295b7;
-  --cyan-ink: #1e617d;
-  --magenta: #c45f86;
-  --magenta-ink: #903d58;
-  --yellow: #d4c14f;
-  --plate-ink: var(--cyan);
+  --paper: #F5F5F0;
+  --paper-shade: #F5F5F0;
+  --ink: #101010;
+  --ink-soft: #333333;
+  --rule: #B8B8B8;
+  --cyan: #B8B8B8;
+  --cyan-ink: #333333;
+  --magenta: #D71920;
+  --magenta-ink: #D71920;
+  --yellow: #333333;
+  --plate-ink: #D71920;
   --overprint: multiply;
 }
 

@@ -19,7 +19,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#4E50DE] origin-left z-[60] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#D71920] origin-left z-[60] pointer-events-none"
     />
   );
 }
@@ -246,9 +246,9 @@ export function ScrollScrubHighlight({
   const words = text.split(' ');
 
   const isLight = variant === 'light';
-  const restColor = isLight ? '#14121D' : '#B4B2C2';
-  const activeTextColor = isLight ? '#08070B' : '#FEFEFE';
-  const accentColor = isLight ? '#08070B' : '#F32E35';
+  const restColor = isLight ? '#101010' : '#B8B8B8';
+  const activeTextColor = isLight ? '#101010' : '#F5F5F0';
+  const accentColor = isLight ? '#101010' : '#D71920';
 
   useEffect(() => {
     if (!containerRef.current) return undefined;
@@ -366,7 +366,7 @@ export function SpotlightTiltCard({
   };
 
   const spotlightColor =
-    variant === 'light' ? 'rgba(78, 80, 222, 0.14)' : 'rgba(78, 80, 222, 0.22)';
+    variant === 'light' ? 'rgba(215, 25, 32, 0.14)' : 'rgba(215, 25, 32, 0.22)';
 
   return (
     <div
@@ -441,12 +441,12 @@ export function ScrollLinkedRibbon({ items, className = '', variant = 'light' })
         <span
           key={`${copyIndex}-${idx}`}
           className={`inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-tight ${
-            isLight ? 'text-[#08070B]' : 'text-[#FEFEFE]'
+            isLight ? 'text-[#101010]' : 'text-[#F5F5F0]'
           }`}
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              isLight ? 'bg-[#08070B]' : 'bg-[#4E50DE]'
+              isLight ? 'bg-[#101010]' : 'bg-[#D71920]'
             }`}
           />
           {item}
@@ -461,8 +461,8 @@ export function ScrollLinkedRibbon({ items, className = '', variant = 'light' })
       onMouseLeave={() => tweenRef.current?.resume()}
       className={`relative overflow-hidden py-3.5 border-y ${
         isLight
-          ? 'border-[#08070B]/20 bg-[#F32E35]'
-          : 'border-[#2A2738] bg-[#111017]'
+          ? 'border-[#101010]/20 bg-[#D71920]'
+          : 'border-[#333333] bg-[#101010]'
       } ${className}`}
     >
       <div

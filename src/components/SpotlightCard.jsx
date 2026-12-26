@@ -3,13 +3,13 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 /**
  * Adapted from React Bits Spotlight Card (https://www.reactbits.dev/components/spotlight-card)
- * Customized with Digital Eyes tokens (#08070B, #F32E35, #4E50DE) and reduced-motion support.
+ * Customized with Digital Eyes tokens (#101010, #D71920, #D71920) and reduced-motion support.
  */
 export default function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(78, 80, 222, 0.22)',
-  borderColor = 'rgba(243, 46, 53, 0.65)',
+  spotlightColor = 'rgba(215, 25, 32, 0.22)',
+  borderColor = 'rgba(215, 25, 32, 0.65)',
   spotlightSize = 280,
   ambient = true,
   ...rest
@@ -70,7 +70,7 @@ export default function SpotlightCard({
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`group relative overflow-hidden rounded-3xl border border-[#2A2738] bg-[#111017]/90 backdrop-blur-md shadow-[0_20px_60px_rgba(8,7,11,0.75)] ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-[#333333] bg-[#101010]/90 backdrop-blur-md shadow-[0_20px_60px_rgba(16, 16, 16,0.75)] ${className}`}
       {...rest}
     >
       {/* Dynamic border glow following cursor */}
@@ -99,19 +99,19 @@ export default function SpotlightCard({
       {/* Crisp HUD corner accents */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-[#4E50DE]/70 rounded-tl-md z-20"
+        className="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-[#D71920]/70 rounded-tl-md z-20"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-[#4E50DE]/70 rounded-tr-md z-20"
+        className="pointer-events-none absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-[#D71920]/70 rounded-tr-md z-20"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-[#F32E35]/70 rounded-bl-md z-20"
+        className="pointer-events-none absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-[#D71920]/70 rounded-bl-md z-20"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-[#F32E35]/70 rounded-br-md z-20"
+        className="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-[#D71920]/70 rounded-br-md z-20"
       />
 
       {children}

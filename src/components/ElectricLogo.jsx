@@ -575,8 +575,8 @@ void main() {
 
 const ElectricLogo = ({
   src = BOLT,
-  color = '#ecc7ff',
-  glowColor = '#ad6dff',
+  color = '#F5F5F0',
+  glowColor = '#D71920',
   scale = 0.7,
   intensity = 1,
   glow = 1,
