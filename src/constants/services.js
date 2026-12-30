@@ -1,17 +1,15 @@
 export const SERVICE_OPTIONS = [
-  'Local SEO & Google Business Profile',
-  'Search Engine Optimisation (SEO)',
-  'Meta Ads – Facebook & Instagram Advertising',
+  'Local SEO & GBP',
+  'Search Engine Optimisation',
+  'Meta Ads',
   'Google Ads',
   'Social Media Management',
-  'Website Design & Development',
-  'E-commerce Website Development',
+  'Website Development',
+  'E-commerce Development',
   'Lead Generation',
-  'Video Editing & AI Video Creation',
+  'AI Video & Editing',
   'Personal Branding',
   'Graphic Design',
-  'AI Chatbot and AI Agent for Business Support',
-  'Mobile App Development',
 ];
 
 export const PUBLIC_CONTACT = {

@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   BlurSharpReveal,
   EditorialMaskReveal,
-  ScrollScrubHighlight,
   SmoothSection,
   SplitTextReveal,
 } from './MotionPrimitives';
@@ -15,44 +14,28 @@ gsap.registerPlugin(ScrollTrigger);
 
 const whyChoose = [
   {
-    title: 'Your Extended Digital Marketing Team',
-    description:
-      'Get professional digital marketing support without the complexity of hiring and managing an entire in-house marketing team.',
+    title: 'Strategy First',
+    description: 'Every action has a purpose.',
   },
   {
-    title: 'Complete Digital Solutions',
-    description:
-      'From branding and website development to SEO, paid advertising and creative content, everything your business needs is available under one roof.',
+    title: 'Performance Focused',
+    description: 'Beyond likes and impressions.',
   },
   {
-    title: 'Customised Marketing Strategies',
-    description:
-      'Every business is different. We create marketing strategies based on your business objectives, target audience, industry and budget.',
+    title: 'Creatively Driven',
+    description: 'Stand out from the ordinary.',
   },
   {
-    title: 'Quality Over Quantity',
-    description:
-      'We focus on relevant audiences, meaningful engagement and quality enquiries rather than simply increasing numbers.',
+    title: 'Technology Powered',
+    description: 'Smarter tools. Better execution.',
   },
   {
-    title: 'Creativity Meets Technology',
-    description:
-      'We combine innovative thinking, modern marketing tools, AI-powered content creation and data-driven strategies to help your brand stand out.',
+    title: 'Local Expertise',
+    description: 'Understand your market.',
   },
   {
-    title: 'Transparent Communication',
-    description:
-      'We believe in clear communication, performance insights and collaborative working relationships throughout your digital marketing journey.',
-  },
-  {
-    title: 'Local Market Understanding',
-    description:
-      'With a focus on Chennai, Coimbatore and Tamil Nadu, we develop marketing strategies that connect businesses with their relevant audiences.',
-  },
-  {
-    title: 'Growth-Focused Approach',
-    description:
-      'Every campaign, creative and strategy is developed with your business objectives in mind.',
+    title: 'Dedicated Team',
+    description: 'Your extended marketing team.',
   },
 ];
 
@@ -60,32 +43,27 @@ const steps = [
   {
     number: '01 — Discover',
     title: 'Discover',
-    description:
-      'We understand your business, target audience, competitors, challenges and growth opportunities.',
+    description: 'Understand your business.',
   },
   {
     number: '02 — Strategise',
     title: 'Strategise',
-    description:
-      'We develop a customised digital marketing roadmap aligned with your business objectives and budget.',
+    description: 'Plan your growth.',
   },
   {
     number: '03 — Create',
     title: 'Create',
-    description:
-      'We bring your strategy to life through engaging content, creative designs, websites and advertising campaigns.',
+    description: 'Bring ideas to life.',
   },
   {
     number: '04 — Execute',
     title: 'Execute',
-    description:
-      'We implement your digital marketing strategy across the most relevant platforms to connect with your audience.',
+    description: 'Reach the right audience.',
   },
   {
-    number: '05 — Analyse & Optimise',
-    title: 'Analyse & Optimise',
-    description:
-      'We monitor performance, identify opportunities and continuously refine our strategies to support your business growth.',
+    number: '05 — Optimise',
+    title: 'Optimise',
+    description: 'Measure and improve.',
   },
 ];
 
@@ -191,27 +169,19 @@ export default function Process() {
         <div>
           <div className="max-w-2xl mb-10 sm:mb-12 space-y-3">
             <p className="fluid-label font-semibold uppercase text-[#D71920]">
-              Why Choose Digital Eyes?
+              The Digital Eyes Difference
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
               <BlurSharpReveal>
-                <span>One Team.</span>{' '}
-                <span className="text-[#D71920]">Endless Possibilities.</span>
+                <span>Not Just Marketing.</span>{' '}
+                <span className="text-[#D71920]">Meaningful Growth.</span>
               </BlurSharpReveal>
             </h2>
-            <p className="text-[#B8B8B8] fluid-body-lg">
-              <ScrollScrubHighlight
-                text="We don't just offer digital marketing services. We work towards becoming a reliable growth partner for your business."
-                accentStartIndex={11}
-                variant="dark"
-                className="font-medium"
-              />
-            </p>
           </div>
 
           <div
             ref={whyRef}
-            className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-8 gap-y-7 sm:gap-y-8 border-t border-[#333333] pt-8"
+            className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-7 sm:gap-y-8 border-t border-[#333333] pt-8"
           >
             {whyChoose.map((item, idx) => (
               <div
@@ -236,14 +206,11 @@ export default function Process() {
         <div className="pt-8 border-t border-[#333333]">
           <EditorialMaskReveal className="max-w-2xl mb-10 sm:mb-12 space-y-3">
             <p className="fluid-label font-semibold uppercase text-[#D71920]">
-              Our Working Process
+              How We Work
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
-              <SplitTextReveal text="From Vision to Results." />
+              <SplitTextReveal text="From Ideas to Impact." />
             </h2>
-            <p className="text-[#B8B8B8] fluid-body-lg">
-              A simple, structured and strategic approach to digital marketing.
-            </p>
           </EditorialMaskReveal>
 
           <div ref={timelineRef} className="relative pl-8 sm:pl-10 lg:pl-0">

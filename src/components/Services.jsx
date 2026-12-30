@@ -13,8 +13,6 @@ import {
   Video,
   UserCheck,
   Palette,
-  Bot,
-  Smartphone,
   ArrowUpRight,
   ArrowRight,
   MoveHorizontal,
@@ -31,121 +29,92 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORY_TABS = [
-  { id: 'All', label: 'All (13)' },
+  { id: 'All', label: 'All (11)' },
   { id: 'Growth & Ads', label: 'Growth & Ads' },
-  { id: 'Web & Mobile', label: 'Web & Mobile' },
+  { id: 'Web & E-commerce', label: 'Web & E-commerce' },
   { id: 'Branding & Video', label: 'Branding & Video' },
-  { id: 'AI & Automation', label: 'AI & Automation' },
 ];
 
 const services = [
   {
     num: '01',
-    title: 'Local SEO & Google Business Profile',
-    description:
-      'Be visible where your customers are searching. Improve your local search visibility, strengthen your Google Business Profile and attract more relevant local enquiries.',
+    title: 'Local SEO & GBP',
+    description: 'Get discovered locally.',
     icon: MapPin,
     categories: ['Growth & Ads'],
     featured: true,
   },
   {
     num: '02',
-    title: 'Search Engine Optimisation (SEO)',
-    description:
-      'Get discovered by the right audience. Our strategic SEO solutions help improve search engine visibility, attract organic traffic and build long-term online authority.',
+    title: 'Search Engine Optimisation',
+    description: 'Rank higher. Reach further.',
     icon: Search,
     categories: ['Growth & Ads'],
   },
   {
     num: '03',
-    title: 'Meta Ads – Facebook & Instagram Advertising',
-    description:
-      'Turn scrolling into business opportunities. Reach your ideal customers with targeted advertising campaigns, compelling creatives and performance-focused strategies designed to generate quality leads.',
+    title: 'Meta Ads',
+    description: 'Turn attention into enquiries.',
     icon: Megaphone,
     categories: ['Growth & Ads'],
   },
   {
     num: '04',
     title: 'Google Ads',
-    description:
-      'Connect with customers actively searching for your products and services. We create and optimise targeted Google Ads campaigns to maximise the value of your advertising investment.',
+    description: 'Reach customers actively searching.',
     icon: MousePointerClick,
     categories: ['Growth & Ads'],
   },
   {
     num: '05',
     title: 'Social Media Management',
-    description:
-      'Build a brand that people remember. From content planning and creative design to publishing and audience engagement, we help your business maintain a strong and consistent social media presence.',
+    description: 'Build connections that matter.',
     icon: Share2,
     categories: ['Branding & Video'],
   },
   {
     num: '06',
-    title: 'Website Design & Development',
-    description:
-      'Your website is your digital first impression. We create modern, responsive, user-friendly and conversion-focused websites that represent your brand and encourage visitors to take action.',
+    title: 'Website Development',
+    description: 'Designed to engage and convert.',
     icon: Code2,
-    categories: ['Web & Mobile'],
+    categories: ['Web & E-commerce'],
     featured: true,
   },
   {
     num: '07',
-    title: 'E-commerce Website Development',
-    description:
-      'Transform your business into an online shopping destination. We develop professional e-commerce websites with seamless navigation, engaging product displays and user-friendly shopping experiences.',
+    title: 'E-commerce Development',
+    description: 'Build. Launch. Sell online.',
     icon: ShoppingBag,
-    categories: ['Web & Mobile'],
+    categories: ['Web & E-commerce'],
   },
   {
     num: '08',
     title: 'Lead Generation',
-    description:
-      'More than just leads — meaningful business opportunities. We combine targeted advertising, optimised lead forms and conversion-focused strategies to connect your business with relevant potential customers.',
+    description: 'Connect with relevant customers.',
     icon: Target,
     categories: ['Growth & Ads'],
   },
   {
     num: '09',
-    title: 'Video Editing & AI Video Creation',
-    description:
-      'Bring your brand to life through powerful visual storytelling. From engaging social media reels and promotional videos to cinematic AI-generated commercials, we create content designed to capture attention.',
+    title: 'AI Video & Editing',
+    description: 'Create content worth watching.',
     icon: Video,
-    categories: ['Branding & Video', 'AI & Automation'],
+    categories: ['Branding & Video'],
     featured: true,
   },
   {
     num: '10',
     title: 'Personal Branding',
-    description:
-      'Turn your expertise into a powerful personal brand. We help entrepreneurs, professionals and business leaders establish credibility, build authority and connect with their target audience through strategic content.',
+    description: 'Turn expertise into influence.',
     icon: UserCheck,
     categories: ['Branding & Video'],
   },
   {
     num: '11',
     title: 'Graphic Design',
-    description:
-      'Make your brand impossible to overlook. We create professional social media creatives, promotional posters, advertising designs and compelling visual content that reflects your brand identity.',
+    description: 'Make every visual count.',
     icon: Palette,
     categories: ['Branding & Video'],
-  },
-  {
-    num: '12',
-    title: 'AI Chatbot and AI Agent for Business Support',
-    description:
-      '24/7 custom-trained AI chatbots and autonomous agents integrated into your website and WhatsApp to qualify leads, answer queries, and automate customer support.',
-    icon: Bot,
-    categories: ['AI & Automation'],
-    featured: true,
-  },
-  {
-    num: '13',
-    title: 'Mobile App Development',
-    description:
-      'High-performance iOS and Android mobile applications engineered with intuitive UX, seamless API integrations, and scalable architecture for growing businesses.',
-    icon: Smartphone,
-    categories: ['Web & Mobile'],
   },
 ];
 
@@ -327,23 +296,20 @@ export default function Services({ onSelectService }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-4 lg:gap-10 items-end">
           <div className="md:col-span-7 space-y-1 sm:space-y-2.5">
             <p className="fluid-label font-semibold uppercase text-[#D71920]">
-              Our Services
+              What We Do
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
-              <SplitTextReveal text="Everything You Need to" />{' '}
-              <span className="text-[#D71920]">Grow Digitally.</span>
+              <SplitTextReveal text="Everything Digital." />{' '}
+              <span className="text-[#D71920]">Under One Roof.</span>
             </h2>
             <BlurSharpReveal>
               <p className="text-[#B8B8B8] fluid-body-sm sm:text-base lg:text-lg max-w-2xl leading-snug sm:leading-relaxed">
                 <ScrollScrubHighlight
-                  text="Powerful strategies. Creative solutions. Meaningful results."
-                  accentStartIndex={4}
+                  text="Strategy. Creativity. Technology. Growth."
+                  accentStartIndex={2}
                   variant="dark"
                   className="font-semibold"
-                />{' '}
-                Discover our complete range of digital marketing services designed to
-                strengthen your brand, increase visibility and generate business
-                opportunities.
+                />
               </p>
             </BlurSharpReveal>
           </div>
@@ -351,10 +317,10 @@ export default function Services({ onSelectService }) {
           <div className="md:col-span-5 flex flex-row md:flex-col items-center md:items-end justify-between gap-2.5 sm:gap-3.5">
             <div className="py-1.5 sm:py-2.5 pl-3 sm:pl-4 border-l-2 border-[#D71920] space-y-0.5 flex-1 min-w-0 md:flex-none md:w-full md:max-w-sm">
               <span className="font-display fluid-body-sm font-bold text-[#B8B8B8] block">
-                13 Specialised Services
+                11 Core Services
               </span>
               <p className="text-[11px] sm:text-sm text-[#B8B8B8] leading-snug">
-                Choose a single capability or combine multiple channels into one unified growth engine.
+                One team. Complete digital solutions built for measurable growth.
               </p>
             </div>
 

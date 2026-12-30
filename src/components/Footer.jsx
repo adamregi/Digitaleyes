@@ -138,9 +138,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="fluid-body-sm text-[#B8B8B8] max-w-[40ch]">
-              Your dedicated digital growth team, bringing strategy, creativity
-              and technology together to help businesses build stronger brands,
-              reach the right customers and grow online.
+              Your dedicated digital marketing partner in Chennai, Coimbatore and across Tamil Nadu.
             </p>
           </div>
 
@@ -149,11 +147,11 @@ export default function Footer() {
             <h4 className="font-display font-semibold text-[#F5F5F0] mb-3.5">Quick Links</h4>
             <ul className="space-y-2 fluid-body-sm text-[#B8B8B8]">
               <li><a href="#home" className="hover:text-[#D71920] transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-[#D71920] transition-colors">About Us</a></li>
-              <li><a href="#services" className="hover:text-[#D71920] transition-colors">Our Services</a></li>
+              <li><a href="#about" className="hover:text-[#D71920] transition-colors">About</a></li>
+              <li><a href="#services" className="hover:text-[#D71920] transition-colors">Services</a></li>
               <li><a href="#portfolio" className="hover:text-[#D71920] transition-colors">Portfolio</a></li>
               <li><a href="#faq" className="hover:text-[#D71920] transition-colors">FAQ</a></li>
-              <li><a href="#contact" className="hover:text-[#D71920] transition-colors">Contact Us</a></li>
+              <li><a href="#contact" className="hover:text-[#D71920] transition-colors">Contact</a></li>
             </ul>
           </div>
 

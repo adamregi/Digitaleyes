@@ -384,7 +384,65 @@ html[data-press=""] body::after {
   font-size: calc(clamp(1.125rem, 1.5vw, 1.375rem) * var(--text-scale));
   text-wrap: balance;
   line-height: 1.3;
-  margin-top: var(--space-2);
+  margin-top: 0;
+}
+
+.thefold-hero .hero-bottom-bar {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.thefold-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.thefold-hero .hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  font-family: var(--font-agate);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.thefold-hero .hero-btn--primary {
+  background: #D71920;
+  color: #F5F5F0;
+  border: 1px solid #D71920;
+}
+
+.thefold-hero .hero-btn--primary:hover {
+  background: #101010;
+  border-color: #101010;
+  color: #F5F5F0;
+  transform: translateY(-1px);
+}
+
+.thefold-hero .hero-btn--secondary {
+  background: transparent;
+  color: #101010;
+  border: 1px solid #101010;
+}
+
+.thefold-hero .hero-btn--secondary:hover {
+  background: #101010;
+  color: #F5F5F0;
+  transform: translateY(-1px);
 }
 
 /* Masthead Flag & Ears */
@@ -603,7 +661,7 @@ html[data-press=""] body::after {
     padding-top: var(--space-1);
   }
   .thefold-hero .masthead {
-    font-size: calc(clamp(3.75rem, 24vw, 7rem) * var(--mast-scale));
+    font-size: calc(clamp(2.85rem, 16.5vw, 5.5rem) * var(--mast-scale));
     grid-area: 1 / 1 / auto / -1;
   }
   .thefold-hero .ear {

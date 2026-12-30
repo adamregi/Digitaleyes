@@ -16,32 +16,27 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 gsap.registerPlugin(ScrollTrigger);
 
 const industries = [
-  'Healthcare & Physiotherapy Clinics',
-  'Dental Clinics',
-  'Construction Companies',
+  'Healthcare',
+  'Construction',
   'Real Estate',
-  'Interior Designers',
-  'Tiles & Retail Showrooms',
-  'Travel & Tourism',
-  'Wedding & Photography',
-  'Education & Training',
-  'E-commerce Brands',
-  'Local Service Businesses',
-  'Food & Hospitality',
-  'Fashion & Lifestyle',
-  'Startups & Small Businesses',
-  'Professional Services',
+  'Retail',
+  'E-commerce',
+  'Education',
+  'Travel',
+  'Hospitality',
+  'Fashion',
+  'Photography',
+  'Startups',
+  'Local Businesses',
 ];
 
 const portfolioItems = [
-  { title: 'Performance Marketing Campaigns', tag: 'Paid Media & ROI' },
-  { title: 'Local SEO & Google Rankings', tag: 'Maps & Search' },
-  { title: 'Website Design & Development', tag: 'Web Engineering' },
-  { title: 'Social Media Management', tag: 'Brand Presence' },
-  { title: 'Creative Graphic Designs', tag: 'Visual Identity' },
-  { title: 'AI Video Commercials', tag: 'AI Production' },
-  { title: 'Lead Generation Campaigns', tag: 'Conversion Funnel' },
-  { title: 'Personal Branding', tag: 'Executive Authority' },
+  { title: 'Performance Marketing', tag: 'Paid Media' },
+  { title: 'Local SEO', tag: 'Search & Maps' },
+  { title: 'Website Development', tag: 'Web Engineering' },
+  { title: 'AI Commercials', tag: 'AI Production' },
+  { title: 'Creative Design', tag: 'Visual Identity' },
+  { title: 'Social Media', tag: 'Brand Presence' },
 ];
 
 export default function IndustriesAndPortfolio() {
@@ -115,16 +110,11 @@ export default function IndustriesAndPortfolio() {
           <div className="fluid-container">
             <div className="max-w-2xl space-y-3">
               <p className="fluid-label font-semibold uppercase text-[#D71920]">
-                Industries We Serve
+                Who We Work With
               </p>
               <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
                 <SplitTextReveal text="Different Industries. One Growth Mindset." />
               </h2>
-              <p className="text-[#B8B8B8] fluid-body-lg">
-                Every business has unique challenges, audiences and opportunities.
-                Our digital marketing solutions are tailored to the needs of your
-                industry.
-              </p>
             </div>
           </div>
 
@@ -170,17 +160,13 @@ export default function IndustriesAndPortfolio() {
         <div className="fluid-container pt-10 border-t border-[#333333]">
           <EditorialMaskReveal className="max-w-3xl mb-10 sm:mb-12 space-y-3">
             <p className="fluid-label font-semibold uppercase text-[#D71920]">
-              Our Portfolio
+              Selected Work
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
-              <BlurSharpReveal>Ideas in Action. Strategies With Purpose.</BlurSharpReveal>
+              <BlurSharpReveal>Creativity in Action.</BlurSharpReveal>
             </h2>
             <p className="text-[#B8B8B8] fluid-body-lg">
-              Explore how we bring creativity, strategy and technology together to
-              solve real business challenges. From building brand visibility and
-              generating enquiries to developing websites and creating cinematic
-              AI-powered content, every project is built around a clear business
-              objective.
+              Real businesses. Strategic ideas. Meaningful impact.
             </p>
           </EditorialMaskReveal>
 
@@ -219,7 +205,7 @@ export default function IndustriesAndPortfolio() {
             href="#contact"
             className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-lg font-semibold fluid-body-sm focus-visible:outline-2 focus-visible:outline-[#F5F5F0] focus-visible:outline-offset-2"
           >
-            <span>Explore Our Portfolio</span>
+            <span>Explore Our Work ↗</span>
             <ArrowRight className="w-4 h-4 text-[#F5F5F0] shrink-0" />
           </MagneticButton>
         </div>

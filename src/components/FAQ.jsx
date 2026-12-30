@@ -11,44 +11,28 @@ gsap.registerPlugin(ScrollTrigger);
 
 const faqs = [
   {
-    q: 'What is Digital Eyes?',
-    a: 'Digital Eyes is a full-service digital marketing agency offering SEO, local SEO, Meta Ads, Google Ads, social media management, website development, lead generation, graphic design, personal branding and AI video creation services.',
-  },
-  {
-    q: 'Can Digital Eyes manage my entire digital marketing?',
-    a: 'Yes. We can work as your extended digital marketing team, managing multiple aspects of your digital presence based on your business requirements.',
-  },
-  {
-    q: 'Do you work with small businesses and startups?',
-    a: 'Yes. We provide customised digital marketing solutions for startups, small businesses, local service providers and established brands.',
+    q: 'What services do you offer?',
+    a: 'Local SEO & GBP, Search Engine Optimisation, Meta Ads, Google Ads, Social Media Management, Website Development, E-commerce Development, Lead Generation, AI Video & Editing, Personal Branding, and Graphic Design.',
   },
   {
     q: 'Which locations do you serve?',
-    a: 'We provide digital marketing services in Chennai, Coimbatore and across Tamil Nadu.',
+    a: 'We serve businesses in Chennai, Coimbatore and across Tamil Nadu.',
   },
   {
-    q: 'How much do your digital marketing services cost?',
-    a: 'Our pricing depends on your business requirements, marketing objectives, selected services and campaign scope. Contact us for a customised quotation.',
+    q: 'How much does digital marketing cost?',
+    a: 'Pricing depends on your goals, selected services and campaign scope. Contact us on WhatsApp for a customised quotation.',
   },
   {
-    q: 'How long does it take to see results?',
-    a: 'Results depend on your industry, competition, budget and marketing strategy. Paid advertising can generate enquiries relatively quickly, while SEO and organic brand growth require consistent effort over time.',
+    q: 'Do you work with small businesses?',
+    a: 'Yes. We partner with startups, small businesses, local service providers and established brands.',
   },
   {
-    q: 'Can I choose individual digital marketing services?',
-    a: 'Yes. You can choose individual services or a complete digital marketing solution based on your business requirements.',
-  },
-  {
-    q: 'Do you provide performance reports?',
-    a: 'Our approach includes performance monitoring and communication to help you understand how your digital marketing activities are progressing.',
-  },
-  {
-    q: 'Do you guarantee Google rankings or sales?',
-    a: 'No agency can guarantee specific Google rankings, sales or advertising results. We focus on strategic planning, continuous optimisation and measurable improvements.',
+    q: 'Do you guarantee Google rankings?',
+    a: 'No agency can guarantee specific Google rankings or sales. We focus on sound strategy, continuous optimisation and measurable improvements.',
   },
   {
     q: 'How do I get started?',
-    a: "Simply connect with us on WhatsApp, share your business requirements and we'll discuss the right digital marketing solutions for your business.",
+    a: 'Message us on WhatsApp with your business goals and we will map out the right growth plan.',
   },
 ];
 
@@ -99,12 +83,11 @@ export default function FAQ() {
               FAQ
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#101010]">
-              <SplitTextReveal text="Frequently Asked Questions" />
+              <SplitTextReveal text="Good Questions. Clear Answers." />
             </h2>
             <BlurSharpReveal>
               <p className="text-[#101010] fluid-body">
-                Clear answers about our digital marketing workflow, pricing, timelines,
-                and how we partner with businesses across Tamil Nadu.
+                Quick answers about our services, pricing, locations and how to get started.
               </p>
             </BlurSharpReveal>
             <div className="pt-1">

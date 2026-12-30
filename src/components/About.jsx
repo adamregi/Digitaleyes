@@ -17,32 +17,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 const painPoints = [
   {
-    question: 'Struggling to find a reliable digital marketing team?',
-    solution: 'One dedicated team accountable for strategy, execution, and reporting.',
+    question: 'Low Google visibility?',
+    solution: 'Local SEO & GBP built to get your business discovered locally.',
   },
   {
-    question: 'Spending money on advertisements without getting quality leads?',
-    solution: 'Conversion-focused targeting, creatives, and lead qualification built for ROI.',
+    question: 'Poor-quality leads?',
+    solution: 'Targeted campaigns designed to connect with relevant customers.',
   },
   {
-    question: 'Not getting enough visibility on Google?',
-    solution: 'Local SEO, Google Business Profile optimisation, and search authority.',
+    question: 'Wasted advertising budget?',
+    solution: 'Strategy-first Meta and Google Ads focused on real enquiries.',
   },
   {
-    question: 'Finding it difficult to manage social media consistently?',
-    solution: 'End-to-end content calendars, reels, graphics, and consistent publishing.',
+    question: 'Inconsistent social media?',
+    solution: 'End-to-end content and management that builds connections.',
   },
   {
-    question: "Having a website that doesn't generate enquiries?",
-    solution: 'Fast, mobile-first, conversion-engineered websites with clear enquiry paths.',
-  },
-  {
-    question: 'Tired of coordinating with multiple freelancers?',
-    solution: 'Designers, developers, ad specialists, and AI creators under one roof.',
-  },
-  {
-    question: 'Unsure which digital marketing strategy works for your business?',
-    solution: 'Customised roadmaps tailored to your industry, market, and budget.',
+    question: 'Website not converting?',
+    solution: 'Fast, responsive sites engineered to engage and convert.',
   },
 ];
 
@@ -50,17 +42,12 @@ const pillars = [
   {
     index: '01',
     title: 'Our Mission',
-    text: 'To empower businesses with reliable, creative and performance-focused digital marketing solutions that simplify their journey towards online growth.',
+    text: 'Simplify digital marketing. Empower business growth.',
   },
   {
     index: '02',
     title: 'Our Vision',
-    text: 'To become a trusted digital growth partner for businesses across Tamil Nadu and beyond, helping brands unlock their full digital potential through creativity, technology and strategic marketing.',
-  },
-  {
-    index: '03',
-    title: 'Our Philosophy',
-    text: "Digital marketing is not just about being seen. It's about being discovered by the right people, building meaningful connections and creating opportunities for business growth. We believe in creativity with purpose, strategies backed by data and partnerships built on trust.",
+    text: 'Become the trusted digital growth partner for businesses across Tamil Nadu and beyond.',
   },
 ];
 
@@ -135,16 +122,16 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-start">
           <div className="md:col-span-5 md:sticky md:top-24 space-y-4 sm:space-y-5">
             <p className="fluid-label font-semibold uppercase text-[#101010]">
-              About Us
+              Who We Are
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#101010]">
               <BlurSharpReveal>
-                <span>More Than an Agency.</span>{' '}
-                <span className="underline decoration-[#D71920] decoration-2 underline-offset-4">Your Digital Growth Team.</span>
+                <span>You Run Your Business.</span>{' '}
+                <span className="underline decoration-[#101010] decoration-2 underline-offset-4">We Grow It Digitally.</span>
               </BlurSharpReveal>
             </h2>
             <p className="text-[#101010] font-medium fluid-body-lg">
-              Finding the right digital marketing team shouldn&apos;t be a challenge.
+              One Team. Complete Digital Solutions.
             </p>
             <div className="pt-1">
               <MagneticButton
@@ -153,7 +140,7 @@ export default function About() {
                 href="#contact"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg fluid-body-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#101010] focus-visible:outline-offset-2"
               >
-                <span>Get to Know Us</span>
+                <span>Let&apos;s Change That ↗</span>
                 <ArrowRight className="w-4 h-4 text-[#B8B8B8] shrink-0" />
               </MagneticButton>
             </div>
@@ -163,28 +150,14 @@ export default function About() {
             {/* Paragraph-staggered editorial copy */}
             <LineStaggerGroup className="space-y-4 sm:space-y-5 text-[#101010] fluid-body-lg max-w-[62ch]">
               <p>
-                <strong className="text-[#101010] font-semibold">Digital Eyes</strong> is a full-service
-                digital marketing agency dedicated to helping businesses establish a
-                powerful online presence, connect with the right audience and unlock
-                new growth opportunities.
-              </p>
-              <p>
-                We understand that business owners often struggle to find reliable
-                marketing professionals, manage multiple freelancers and achieve
-                meaningful results from their digital investments.
-              </p>
-              <p>
-                That&apos;s why we bring everything your business needs under one
-                roof. From strategic marketing and performance advertising to website
-                development, creative design and AI-powered content, we provide
-                customised solutions aligned with your business goals.
+                <strong className="text-[#101010] font-semibold">Digital Eyes</strong> combines
+                marketing, creativity and technology to build stronger brands, generate quality
+                leads and drive digital growth.
               </p>
               <p className="text-[#101010] font-medium pt-5 border-t border-[#101010]/20">
-                Whether you&apos;re a startup, a growing business or an established
-                brand, we work as an extension of your team.{' '}
                 <ScrollScrubHighlight
-                  text="You focus on running your business. We'll focus on your digital growth."
-                  accentStartIndex={6}
+                  text="One Team. Complete Digital Solutions."
+                  accentStartIndex={2}
                   variant="light"
                   className="font-semibold"
                 />
@@ -194,13 +167,12 @@ export default function About() {
             {/* Hairline Editorial Pain Points Stack */}
             <div className="space-y-5 pt-4">
               <div className="space-y-2">
-                <h3 className="font-display fluid-subhead font-bold text-[#101010]">
-                  <SplitTextReveal text="Great Business. Struggling With Digital Marketing?" />
-                </h3>
-                <p className="text-[#101010] fluid-body-sm max-w-[58ch]">
-                  Running a business is already a full-time responsibility. Managing
-                  your digital marketing shouldn&apos;t become another challenge.
+                <p className="fluid-label font-semibold uppercase text-[#101010]">
+                  The Problem
                 </p>
+                <h3 className="font-display fluid-subhead font-bold text-[#101010]">
+                  <SplitTextReveal text="Great Business. Invisible Online?" />
+                </h3>
               </div>
 
               <div ref={painListRef} className="divide-y divide-[#101010]/20 border-y border-[#101010]/20">
@@ -246,7 +218,7 @@ export default function About() {
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p className="fluid-body-sm text-[#101010] font-medium">
-                  One reliable team. One clear strategy. Complete digital marketing support.
+                  Your business deserves better.
                 </p>
                 <MagneticButton
                   as="a"
@@ -254,7 +226,7 @@ export default function About() {
                   href="#contact"
                   className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-lg fluid-body-sm font-semibold shrink-0 focus-visible:outline-2 focus-visible:outline-[#101010] focus-visible:outline-offset-2"
                 >
-                  <span>Let&apos;s Solve Your Marketing Challenges</span>
+                  <span>Let&apos;s Change That ↗</span>
                   <ArrowRight className="w-4 h-4 text-[#B8B8B8] shrink-0" />
                 </MagneticButton>
               </div>
@@ -262,7 +234,7 @@ export default function About() {
           </div>
         </div>
 
-        {/* Asymmetric Editorial Composition for Mission, Vision, Philosophy (Preserves 2-col on sm+/md+ & 12-col on lg+) */}
+        {/* Mission & Vision */}
         <div
           ref={pillarsRef}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 lg:gap-10 pt-10 border-t border-[#101010]/20"
@@ -279,7 +251,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="pillar-card lg:col-span-7 pt-5 border-t-2 border-[#D71920] space-y-2.5">
+          <div className="pillar-card lg:col-span-7 pt-5 border-t-2 border-[#101010] space-y-2.5">
             <span className="font-display text-xs font-semibold text-[#101010] tabular-nums block">
               {pillars[1].index}
             </span>
@@ -288,20 +260,6 @@ export default function About() {
             </h3>
             <p className="fluid-body-sm text-[#101010] max-w-[60ch]">
               {pillars[1].text}
-            </p>
-          </div>
-
-          <div className="pillar-card sm:col-span-2 lg:col-span-12 pt-6 border-t border-[#101010]/20 grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-10 items-baseline">
-            <div className="md:col-span-4 space-y-1">
-              <span className="font-display text-xs font-semibold text-[#101010] tabular-nums block">
-                {pillars[2].index}
-              </span>
-              <h3 className="font-display fluid-subhead font-bold text-[#101010]">
-                {pillars[2].title}
-              </h3>
-            </div>
-            <p className="md:col-span-8 fluid-body-lg text-[#101010] max-w-[65ch]">
-              {pillars[2].text}
             </p>
           </div>
         </div>

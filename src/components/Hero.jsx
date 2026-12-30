@@ -4,13 +4,13 @@ import { clearPressAttributes, startPressIntro } from './pressIntro';
 import './Hero.css';
 
 const COLOUR_BAR_ITEMS = [
-  { href: '#home', story: 'fold', patch: 'patch--k', label: 'Fold' },
-  { href: '#services', story: 'web', patch: 'patch--c', label: 'Web' },
-  { href: '#about', story: 'markup', patch: 'patch--m', label: 'Markup' },
-  { href: '#process', story: 'leading', patch: 'patch--y', label: 'Leading' },
-  { href: '#portfolio', story: 'cut-and-paste', patch: 'patch--cm', label: 'Cut and paste' },
-  { href: '#faq', story: 'puzzles', patch: 'patch--cy', label: 'Puzzles' },
-  { href: '#contact', story: 'colophon', patch: 'patch--my', label: 'Colophon' },
+  { href: '#home', story: 'home', patch: 'patch--k', label: 'Home' },
+  { href: '#about', story: 'about', patch: 'patch--c', label: 'About' },
+  { href: '#services', story: 'services', patch: 'patch--m', label: 'Services' },
+  { href: '#process', story: 'process', patch: 'patch--y', label: 'Process' },
+  { href: '#portfolio', story: 'portfolio', patch: 'patch--cm', label: 'Portfolio' },
+  { href: '#faq', story: 'faq', patch: 'patch--cy', label: 'FAQ' },
+  { href: '#contact', story: 'contact', patch: 'patch--my', label: 'Contact' },
 ];
 
 export default function Hero() {
@@ -184,45 +184,45 @@ export default function Hero() {
         {/* Above the fold */}
         <div className="half--top">
           <header className="flag">
-            <div className="ear" data-ear="weather">
-              <span className="label">Weather</span>
-              <span className="numeral">27°</span>
-              <span className="agate">Pallāvaram. Clear. No rain in sight.</span>
+            <div className="ear" data-ear="region">
+              <span className="label">Serving</span>
+              <span className="numeral">TN</span>
+              <span className="agate">Chennai, Coimbatore &amp; Tamil Nadu.</span>
             </div>
 
             <h1 className="masthead">
               <a href="#home">
-                <span className="visually-hidden">The Fold</span>
+                <span className="visually-hidden">Digital Eyes</span>
                 <span className="masthead__half masthead__half--top" aria-hidden="true">
-                  The Fold
+                  Digital Eyes
                 </span>
                 <span className="masthead__half masthead__half--low" aria-hidden="true">
-                  The Fold
+                  Digital Eyes
                 </span>
               </a>
             </h1>
 
             <div className="ear ear--right">
-              <span className="label">Edition</span>
+              <span className="label">Agency</span>
               <span className="numeral">No.1</span>
-              <span className="agate">Free. Unfold to read.</span>
+              <span className="agate">Growth. Creativity. Technology.</span>
             </div>
           </header>
 
           <div className="edition-line agate">
-            <span>Saturday 26 December 2026</span>
-            <span className="motto">Every story true. None of it new.</span>
-            <span>First edition</span>
+            <span>Strategy. Creativity. Technology. Growth.</span>
+            <span className="motto">SEE BEYOND. GROW BEYOND.</span>
+            <span>Tamil Nadu</span>
           </div>
 
-          <section className="band front" aria-label="Above the fold">
+          <section className="band front" aria-label="Digital Eyes hero introduction">
             <header className="front__head span-6">
               <h2 id="lead-hed" className="billhed">
-                <a href="#about" aria-label="Best stories move to the top half">
+                <a href="#contact" aria-label="Marketing That Evolves. Businesses That Grow.">
                   <span className="billhed__wide" aria-hidden="true">
                     <span className="fit">
-                      <span className="bill" style={{ '--w': 8.95 }}>
-                        Best stories move
+                      <span className="bill" style={{ '--w': 12.35 }}>
+                        Marketing That Evolves.
                       </span>
                     </span>
                     <span
@@ -234,14 +234,14 @@ export default function Hero() {
                         <span
                           className="bill"
                           style={{
-                            '--w': 7.08,
+                            '--w': 11.58,
                             '--a': 0.766,
                             '--d': 0.225,
                             '--l': 0.01,
-                            '--r': 7.18,
+                            '--r': 11.65,
                           }}
                         >
-                          to the top half
+                          Businesses That Grow.
                         </span>
                       </span>
                     </span>
@@ -249,13 +249,18 @@ export default function Hero() {
 
                   <span className="billhed__narrow" aria-hidden="true">
                     <span className="fit">
-                      <span className="bill" style={{ '--w': 5.95 }}>
-                        Best stories
+                      <span className="bill" style={{ '--w': 7.95 }}>
+                        Marketing That
                       </span>
                     </span>
                     <span className="fit">
-                      <span className="bill" style={{ '--w': 5.95 }}>
-                        move to the
+                      <span className="bill" style={{ '--w': 4.25 }}>
+                        Evolves.
+                      </span>
+                    </span>
+                    <span className="fit">
+                      <span className="bill" style={{ '--w': 8.25 }}>
+                        Businesses That
                       </span>
                     </span>
                     <span
@@ -267,23 +272,34 @@ export default function Hero() {
                         <span
                           className="bill"
                           style={{
-                            '--w': 3.95,
+                            '--w': 3.2,
                             '--a': 0.766,
                             '--d': 0.225,
                             '--l': 0.01,
-                            '--r': 4.05,
+                            '--r': 3.25,
                           }}
                         >
-                          top half
+                          Grow.
                         </span>
                       </span>
                     </span>
                   </span>
                 </a>
               </h2>
-              <p className="dek">
-                Papers go on sale folded, and editors notice what shows
-              </p>
+
+              <div className="hero-bottom-bar">
+                <p className="dek">
+                  Your digital marketing agency serving Chennai, Coimbatore and across Tamil Nadu.
+                </p>
+                <div className="hero-actions">
+                  <a href="#contact" className="hero-btn hero-btn--primary">
+                    Let&apos;s Grow Together ↗
+                  </a>
+                  <a href="#services" className="hero-btn hero-btn--secondary">
+                    Explore Services
+                  </a>
+                </div>
+              </div>
             </header>
           </section>
         </div>

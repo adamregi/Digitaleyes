@@ -185,16 +185,15 @@ export default function ContactWhatsApp({
         <div className="text-center space-y-3 sm:space-y-4">
           <p className="inline-flex items-center gap-2 fluid-label font-semibold uppercase text-[#D71920]">
             <MessageCircle className="w-4 h-4" />
-            <span>Your Vision. Our Strategy. Real Growth.</span>
+            <span>Your Next Move</span>
           </p>
           <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
             <BlurSharpReveal>
-              <SplitTextReveal text="Your Search for the Right Digital Marketing Team Ends Here." />
+              <SplitTextReveal text="Ready to Grow Beyond?" />
             </BlurSharpReveal>
           </h2>
           <p className="text-[#B8B8B8] fluid-body-lg max-w-2xl mx-auto">
-            More Visibility. Better Connections. New Opportunities. Let&apos;s
-            turn your business goals into a powerful digital strategy.
+            Your vision. Our strategy. Let&apos;s build something bigger.
           </p>
         </div>
 
@@ -374,7 +373,7 @@ export default function ContactWhatsApp({
               ) : (
                 <>
                   <Send className="w-5 h-5" />
-                  Get a Customised Quotation on WhatsApp
+                  Let&apos;s Talk on WhatsApp ↗
                 </>
               )}
             </MagneticButton>
