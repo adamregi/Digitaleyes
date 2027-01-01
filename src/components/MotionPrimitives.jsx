@@ -446,7 +446,7 @@ export function ScrollLinkedRibbon({ items, className = '', variant = 'light' })
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              isLight ? 'bg-[#101010]' : 'bg-[#D71920]'
+              isLight ? 'bg-[#D71920]' : 'bg-[#D71920]'
             }`}
           />
           {item}
@@ -461,7 +461,7 @@ export function ScrollLinkedRibbon({ items, className = '', variant = 'light' })
       onMouseLeave={() => tweenRef.current?.resume()}
       className={`relative overflow-hidden py-3.5 border-y ${
         isLight
-          ? 'border-[#101010]/20 bg-[#D71920]'
+          ? 'border-[#101010]/15 bg-[#F5F5F0]'
           : 'border-[#333333] bg-[#101010]'
       } ${className}`}
     >

@@ -162,7 +162,7 @@ export default function Process() {
   return (
     <SmoothSection
       id="process"
-      className="fluid-section bg-[#101010] text-[#F5F5F0] border-t border-[#333333] relative overflow-x-clip"
+      className="fluid-section bg-[#F5F5F0] text-[#101010] border-t border-[#101010]/15 relative overflow-x-clip"
     >
       <div ref={sectionRef} className="fluid-container space-y-14 sm:space-y-20 lg:space-y-24">
         {/* Why Choose Digital Eyes: 2-col mobile (420px+) / 4-col desktop hairline matrix */}
@@ -171,7 +171,7 @@ export default function Process() {
             <p className="fluid-label font-semibold uppercase text-[#D71920]">
               The Digital Eyes Difference
             </p>
-            <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
+            <h2 className="font-display fluid-section-title font-bold text-[#101010]">
               <BlurSharpReveal>
                 <span>Not Just Marketing.</span>{' '}
                 <span className="text-[#D71920]">Meaningful Growth.</span>
@@ -181,20 +181,20 @@ export default function Process() {
 
           <div
             ref={whyRef}
-            className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-7 sm:gap-y-8 border-t border-[#333333] pt-8"
+            className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-7 sm:gap-y-8 border-t border-[#101010]/15 pt-8"
           >
             {whyChoose.map((item, idx) => (
               <div
                 key={item.title}
-                className="why-card pt-4 border-t border-[#333333] space-y-2"
+                className="why-card pt-4 border-t border-[#101010]/15 space-y-2"
               >
-                <span className="font-display text-xs font-semibold text-[#B8B8B8] tabular-nums block">
+                <span className="font-display text-xs font-semibold text-[#D71920] tabular-nums block">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <h3 className="font-display fluid-card-title font-semibold text-[#F5F5F0]">
+                <h3 className="font-display fluid-card-title font-semibold text-[#101010]">
                   {item.title}
                 </h3>
-                <p className="fluid-body-sm text-[#B8B8B8]">
+                <p className="fluid-body-sm text-[#333333]">
                   {item.description}
                 </p>
               </div>
@@ -203,12 +203,12 @@ export default function Process() {
         </div>
 
         {/* Working Process: GSAP ScrollTrigger Animated Vertical Timeline */}
-        <div className="pt-8 border-t border-[#333333]">
+        <div className="pt-8 border-t border-[#101010]/15">
           <EditorialMaskReveal className="max-w-2xl mb-10 sm:mb-12 space-y-3">
             <p className="fluid-label font-semibold uppercase text-[#D71920]">
               How We Work
             </p>
-            <h2 className="font-display fluid-section-title font-bold text-[#F5F5F0]">
+            <h2 className="font-display fluid-section-title font-bold text-[#101010]">
               <SplitTextReveal text="From Ideas to Impact." />
             </h2>
           </EditorialMaskReveal>
@@ -216,7 +216,7 @@ export default function Process() {
           <div ref={timelineRef} className="relative pl-8 sm:pl-10 lg:pl-0">
             <div
               aria-hidden="true"
-              className="absolute left-3 sm:left-4 lg:left-1/2 top-2 bottom-2 w-[2px] -translate-x-1/2 bg-[#333333]"
+              className="absolute left-3 sm:left-4 lg:left-1/2 top-2 bottom-2 w-[2px] -translate-x-1/2 bg-[#101010]/15"
             />
             <div
               ref={railRef}
@@ -234,18 +234,18 @@ export default function Process() {
                   >
                     <span
                       aria-hidden="true"
-                      className="timeline-dot absolute -left-[25px] sm:-left-[30px] lg:left-1/2 top-6 lg:top-1/2 -translate-y-1/2 lg:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#101010] border-2 border-[#D71920] z-10"
+                      className="timeline-dot absolute -left-[25px] sm:-left-[30px] lg:left-1/2 top-6 lg:top-1/2 -translate-y-1/2 lg:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#F5F5F0] border-2 border-[#D71920] z-10"
                     />
 
                     <div
-                      className={`milestone-card p-5 sm:p-6 rounded-xl border border-[#333333] bg-[#101010] transition-colors ${
+                      className={`milestone-card p-5 sm:p-6 rounded-xl border border-[#101010]/15 bg-[#F5F5F0] transition-colors ${
                         isEven ? 'lg:col-start-1' : 'lg:col-start-2'
                       }`}
                     >
                       <span className="inline-block font-display fluid-body-sm font-bold text-[#D71920] mb-2">
                         {step.number}
                       </span>
-                      <p className="fluid-body-sm text-[#B8B8B8]">
+                      <p className="fluid-body-sm text-[#333333]">
                         {step.description}
                       </p>
                     </div>

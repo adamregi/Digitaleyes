@@ -115,19 +115,19 @@ export default function About() {
   return (
     <SmoothSection
       id="about"
-      className="fluid-section bg-[#D71920] text-[#101010] border-t border-[#333333] relative overflow-x-clip"
+      className="fluid-section bg-[#F5F5F0] text-[#101010] border-t border-[#333333] relative overflow-x-clip"
     >
       <div ref={sectionRef} className="fluid-container space-y-14 sm:space-y-20 lg:space-y-24">
         {/* Split Sticky-Left / Editorial Right Layout (Preserves 2-col on md+) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-start">
           <div className="md:col-span-5 md:sticky md:top-24 space-y-4 sm:space-y-5">
-            <p className="fluid-label font-semibold uppercase text-[#101010]">
+            <p className="fluid-label font-semibold uppercase text-[#D71920]">
               Who We Are
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#101010]">
               <BlurSharpReveal>
                 <span>You Run Your Business.</span>{' '}
-                <span className="underline decoration-[#101010] decoration-2 underline-offset-4">We Grow It Digitally.</span>
+                <span className="underline decoration-[#D71920] decoration-2 underline-offset-4">We Grow It Digitally.</span>
               </BlurSharpReveal>
             </h2>
             <p className="text-[#101010] font-medium fluid-body-lg">
@@ -141,7 +141,7 @@ export default function About() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg fluid-body-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#101010] focus-visible:outline-offset-2"
               >
                 <span>Let&apos;s Change That ↗</span>
-                <ArrowRight className="w-4 h-4 text-[#B8B8B8] shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#D71920] shrink-0" />
               </MagneticButton>
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function About() {
             {/* Hairline Editorial Pain Points Stack */}
             <div className="space-y-5 pt-4">
               <div className="space-y-2">
-                <p className="fluid-label font-semibold uppercase text-[#101010]">
+                <p className="fluid-label font-semibold uppercase text-[#D71920]">
                   The Problem
                 </p>
                 <h3 className="font-display fluid-subhead font-bold text-[#101010]">
@@ -227,7 +227,7 @@ export default function About() {
                   className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-lg fluid-body-sm font-semibold shrink-0 focus-visible:outline-2 focus-visible:outline-[#101010] focus-visible:outline-offset-2"
                 >
                   <span>Let&apos;s Change That ↗</span>
-                  <ArrowRight className="w-4 h-4 text-[#B8B8B8] shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#D71920] shrink-0" />
                 </MagneticButton>
               </div>
             </div>
@@ -239,8 +239,8 @@ export default function About() {
           ref={pillarsRef}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 lg:gap-10 pt-10 border-t border-[#101010]/20"
         >
-          <div className="pillar-card lg:col-span-5 pt-5 border-t-2 border-[#101010] space-y-2.5">
-            <span className="font-display text-xs font-semibold text-[#101010] tabular-nums block">
+          <div className="pillar-card lg:col-span-5 pt-5 border-t-2 border-[#D71920] space-y-2.5">
+            <span className="font-display text-xs font-semibold text-[#D71920] tabular-nums block">
               {pillars[0].index}
             </span>
             <h3 className="font-display fluid-subhead font-bold text-[#101010]">
@@ -251,8 +251,8 @@ export default function About() {
             </p>
           </div>
 
-          <div className="pillar-card lg:col-span-7 pt-5 border-t-2 border-[#101010] space-y-2.5">
-            <span className="font-display text-xs font-semibold text-[#101010] tabular-nums block">
+          <div className="pillar-card lg:col-span-7 pt-5 border-t-2 border-[#D71920] space-y-2.5">
+            <span className="font-display text-xs font-semibold text-[#D71920] tabular-nums block">
               {pillars[1].index}
             </span>
             <h3 className="font-display fluid-subhead font-bold text-[#101010]">

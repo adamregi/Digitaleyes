@@ -74,12 +74,12 @@ export default function FAQ() {
   }, [reducedMotion]);
 
   return (
-    <SmoothSection id="faq" className="fluid-section bg-[#D71920] text-[#101010] border-t border-[#333333] overflow-x-clip">
+    <SmoothSection id="faq" className="fluid-section bg-[#F5F5F0] text-[#101010] border-t border-[#333333] overflow-x-clip">
       <div ref={sectionRef} className="fluid-container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Sticky Left Heading & CTA (Preserved 2-col on md+) */}
           <div className="md:col-span-4 md:sticky md:top-24 space-y-4 sm:space-y-5">
-            <p className="fluid-label font-semibold uppercase text-[#101010]">
+            <p className="fluid-label font-semibold uppercase text-[#D71920]">
               FAQ
             </p>
             <h2 className="font-display fluid-section-title font-bold text-[#101010]">
@@ -98,7 +98,7 @@ export default function FAQ() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg fluid-body-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#101010] focus-visible:outline-offset-2"
               >
                 <span>Ask Your Question</span>
-                <ArrowRight className="w-4 h-4 text-[#B8B8B8] shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#D71920] shrink-0" />
               </MagneticButton>
             </div>
           </div>

@@ -421,7 +421,7 @@ export default function Services({ onSelectService }) {
                   variant={isFeatured ? 'light' : 'dark'}
                   className={`service-card rounded-xl border p-4 sm:p-6 lg:p-7 transition-colors duration-200 flex flex-col justify-between shrink-0 w-[82vw] max-w-[330px] sm:w-[340px] lg:w-[390px] min-h-[210px] sm:min-h-[300px] ${
                     isFeatured
-                      ? 'bg-[#D71920] text-[#101010] border-[#D71920]'
+                      ? 'bg-[#F5F5F0] text-[#101010] border-[#D71920]'
                       : 'bg-[#333333] text-[#F5F5F0] border-[#333333] hover:border-[#D71920]'
                   }`}
                 >
@@ -492,7 +492,7 @@ export default function Services({ onSelectService }) {
                       }}
                       className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 rounded ${
                         isFeatured
-                          ? 'text-[#101010] hover:text-[#333333] focus-visible:outline-[#101010]'
+                          ? 'text-[#101010] hover:text-[#D71920] focus-visible:outline-[#D71920]'
                           : 'text-[#B8B8B8] group-hover:text-[#F5F5F0] focus-visible:outline-[#D71920]'
                       }`}
                     >
